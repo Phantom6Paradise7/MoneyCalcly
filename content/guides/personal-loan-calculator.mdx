@@ -1,0 +1,97 @@
+export const faqs = [
+  {
+    question: "What is an origination fee?",
+    answer:
+      "An origination fee is a one-time charge some lenders make for processing a personal loan. It's usually a percentage of the loan amount, and it's often deducted from the money you receive, so you get less than you borrow but repay the full amount.",
+  },
+  {
+    question: "What is the difference between the interest rate and the APR?",
+    answer:
+      "The interest rate is the cost of borrowing the principal. The APR (annual percentage rate) also includes fees such as an origination fee, so it reflects the full yearly cost. Under the federal Truth in Lending Act, lenders must disclose the APR, which makes it the best number for comparing offers.",
+  },
+  {
+    question: "How is the APR with the fee calculated?",
+    answer:
+      "The calculator finds the annual rate at which your monthly payments exactly repay the amount you actually receive after the fee. Because you repay the full loan but receive less, that rate is higher than the stated interest rate.",
+  },
+  {
+    question: "Is a loan with no fee always better?",
+    answer:
+      "Not always, but compare the APR or total cost to find out. A loan with a slightly higher rate and no fee can cost less overall than a lower-rate loan with a fee, especially on shorter terms.",
+  },
+  {
+    question: "What if I need the full amount after the fee?",
+    answer:
+      "If the fee is deducted from the loan, borrow enough that the amount after the fee covers what you need. Some lenders add the fee to the balance instead; in that case, enter the larger balance as the loan amount and a fee of 0.",
+  },
+  {
+    question: "Can I pay off a personal loan early?",
+    answer:
+      "Many personal loans allow early repayment without a penalty, which saves interest you haven't been charged yet. Check your loan agreement for prepayment fees before making extra payments. An origination fee is not refunded if you pay early.",
+  },
+];
+
+## How to use this personal loan calculator
+
+1. **Loan amount**: how much you're borrowing.
+2. **Interest rate and term**: the rate offered and the repayment period, from one to seven years.
+3. **Origination fee**: as a percentage or a dollar amount. Enter 0 if your loan has no fee.
+
+You'll see your monthly payment, the APR including the fee, how much you actually receive, the total interest and the total cost of borrowing, plus a year-by-year amortization schedule.
+
+## How the payment and APR are calculated
+
+The monthly payment uses the standard formula for a fixed-rate installment loan, based on the full loan amount:
+
+<Callout type="formula" title="Monthly payment">
+
+**M = P × r ÷ (1 − (1 + r)<sup>−n</sup>)**
+
+- **P** is the loan amount, **r** the interest rate ÷ 12, **n** the number of months
+
+</Callout>
+
+If the origination fee is deducted from the loan, you repay the full amount but only receive the loan minus the fee. The **APR** is the annual rate at which your payments exactly repay that smaller amount. That's why it's higher than the interest rate whenever there's a fee.
+
+### Worked example
+
+<Callout type="example" title="$10,000 at 10% for 36 months with a 5% origination fee">
+
+- Monthly payment: **$322.67**
+- Origination fee: 5% × $10,000 = **$500**, so you receive **$9,500**
+- Total interest over 36 months: **$1,616.20**
+- Total cost of borrowing: $1,616.20 + $500 = **$2,116.20**
+- APR including the fee: about **13.56%**
+
+</Callout>
+
+The stated rate is 10%, but because you only receive $9,500 while repaying as if you had $10,000, the true yearly cost is about 13.56%.
+
+## Comparing loan offers
+
+Suppose a second lender offers the same $10,000 over 36 months at **12% with no fee**:
+
+| Offer        | Monthly payment | Total interest | Fee  | Total cost | APR    |
+| ------------ | --------------- | -------------- | ---- | ---------- | ------ |
+| 10% + 5% fee | $322.67         | $1,616.20      | $500 | $2,116.20  | 13.56% |
+| 12%, no fee  | $332.14         | $1,957.18      | $0   | $1,957.18  | 12.00% |
+
+The 12% loan has the higher rate and the higher monthly payment, yet it costs about $159 less overall and gives you the full $10,000. Comparing APRs, or the total cost, shows the better deal at a glance.
+
+<Callout type="tip" title="Longer terms spread the fee">
+
+The same 10% loan with a 5% fee over 60 months has a payment of $212.47 and an APR of about 12.24%, because the fee is spread over more years. But total interest rises to $2,748.26, so the total cost is higher. Compare the total cost, not just the APR or the payment.
+
+</Callout>
+
+## What to check before you borrow
+
+- **Your credit.** Rates on personal loans depend heavily on credit history and income. Check your credit report for errors before applying.
+- **Prequalification.** Many lenders show estimated rates with a soft credit check that doesn't affect your score.
+- **How the fee is charged.** Ask whether it's deducted from the loan or added to the balance, and enter it accordingly.
+- **Prepayment terms.** Check for prepayment penalties if you plan to pay early.
+- **The purpose.** If you're consolidating credit cards, compare the new loan's APR with your cards' APRs; our debt snowball calculator shows what your current plan costs.
+
+## What this calculator doesn't include
+
+The results assume a fixed rate, equal monthly payments and an origination fee deducted when the loan is funded. They don't include late fees, insurance products or other charges. If your lender adds the fee to the balance rather than deducting it, enter the larger balance as the loan amount and set the fee to 0. Always compare the result with the APR and total cost on the lender's official disclosure.

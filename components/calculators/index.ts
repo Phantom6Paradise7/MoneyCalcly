@@ -30,4 +30,16 @@ export const calculators: Record<string, ComponentType> = {
     import("./OvertimeCalculator").then((m) => m.OvertimeCalculator),
   ),
   "raise-calculator": dynamic(() => import("./RaiseCalculator").then((m) => m.RaiseCalculator)),
+  "credit-card-payoff-calculator": dynamic(() =>
+    import("./CreditCardPayoffCalculator").then((m) => m.CreditCardPayoffCalculator),
+  ),
+  "debt-snowball-calculator": dynamic(() =>
+    import("./DebtSnowballCalculator").then((m) => m.DebtSnowballCalculator),
+  ),
+  "personal-loan-calculator": dynamic(() =>
+    import("./PersonalLoanCalculator").then((m) => m.PersonalLoanCalculator),
+  ),
+  "student-loan-calculator": dynamic(() =>
+    import("./StudentLoanCalculator").then((m) => m.StudentLoanCalculator),
+  ),
 };

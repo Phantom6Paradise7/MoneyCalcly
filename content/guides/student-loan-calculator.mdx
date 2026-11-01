@@ -1,0 +1,100 @@
+export const faqs = [
+  {
+    question: "How is a student loan payment calculated?",
+    answer:
+      "On a standard fixed plan, the payment uses the same amortization formula as other installment loans: the balance, the interest rate divided by 12, and the number of monthly payments. A $30,000 balance at 6.5% over 10 years works out to $340.64 a month.",
+  },
+  {
+    question: "Is there a penalty for paying student loans early?",
+    answer:
+      "No. There is no prepayment penalty on federal student loans, and federal law also bans prepayment penalties on private education loans. Extra payments reduce the interest you pay and can shorten your repayment.",
+  },
+  {
+    question: "How do I make sure an extra payment goes to principal?",
+    answer:
+      "Tell your loan servicer how to apply it. By default, an extra payment may cover upcoming interest or advance your next due date. Ask the servicer to apply extra amounts to principal, and to your highest-rate loan if you have several.",
+  },
+  {
+    question: "Should I pay extra or choose a shorter term?",
+    answer:
+      "Both reduce interest. A shorter term locks in a higher required payment, while extra payments on a longer term give you flexibility to pay less in a tight month. If you're disciplined about extra payments, you can get most of the savings and keep that flexibility.",
+  },
+  {
+    question: "Should I pay extra if I'm going for loan forgiveness?",
+    answer:
+      "Usually not. If you're working toward Public Service Loan Forgiveness or forgiveness under an income-driven plan, paying extra can reduce the amount forgiven without shortening the time to forgiveness. Check the rules for your program on StudentAid.gov.",
+  },
+  {
+    question: "Does this calculator work for private student loans?",
+    answer:
+      "Yes, for fixed-rate private loans with fixed monthly payments. For variable-rate loans, the payment and interest change when the rate changes, so try the calculator at a few different rates to see a range.",
+  },
+];
+
+## How to use this student loan calculator
+
+1. **Loan balance**: what you owe now. If you have several federal loans, you can add them together and use a weighted average rate, or run each loan separately.
+2. **Interest rate**: the fixed rate on your loan.
+3. **Repayment term**: 10, 20 or 25 years.
+4. **Extra payment**: any amount you'd like to pay each month on top of the required payment.
+
+You'll see the standard monthly payment and total interest, the same figures with your extra payment, and how many months and how much interest the extra saves.
+
+## How the payment is calculated
+
+<Callout type="formula" title="Standard student loan payment">
+
+**M = P × r ÷ (1 − (1 + r)<sup>−n</sup>)**
+
+- **P** is the balance, **r** is the annual rate ÷ 12, **n** is the number of monthly payments (10 years = 120)
+
+</Callout>
+
+With an extra payment, the calculator adds it to every payment and works month by month: interest is charged on the remaining balance, and everything above the interest reduces the principal. A lower balance means less interest next month, so extra payments compound in your favor.
+
+### Worked example
+
+<Callout type="example" title="$30,000 at 6.5% on a 10-year term, plus $100 a month extra">
+
+- Standard payment: **$340.64** a month for 120 months, with **$10,877.41** total interest
+- Paying **$440.64** a month instead, the loan is paid off in **86 months** (7 years 2 months)
+- Total interest falls to **$7,530.37**
+- You save **$3,347.04** and finish **34 months** sooner
+
+</Callout>
+
+Doubling the extra to $200 a month saves **$5,099.50** and finishes **53 months** early.
+
+## Longer terms cost more
+
+Longer terms lower the monthly payment but greatly increase total interest. Here's the same $30,000 at 6.5%:
+
+| Term     | Monthly payment | Total interest | Saved by paying $100 extra |
+| -------- | --------------- | -------------- | -------------------------- |
+| 10 years | $340.64         | $10,877.41     | $3,347.04                  |
+| 20 years | $223.67         | $23,681.74     | $11,904.18                 |
+| 25 years | $202.56         | $30,769.58     | $17,631.15                 |
+
+On a 25-year term, an extra $100 a month cuts the repayment from 300 months to 143 months. The longer the term, the more an extra payment saves.
+
+## Federal repayment plans in brief
+
+For federal Direct Loans, the Standard Repayment Plan uses fixed payments over up to 10 years. Borrowers with larger balances may qualify for an Extended plan of up to 25 years, which is why this calculator offers 10, 20 and 25-year terms. Income-driven repayment plans base the payment on income instead of a fixed schedule, and their rules have changed in recent years, so check the current options on StudentAid.gov or with your loan servicer.
+
+<Callout type="note" title="Pursuing loan forgiveness?">
+
+If you're working toward Public Service Loan Forgiveness or forgiveness under an income-driven plan, extra payments may simply reduce the amount forgiven. In that case, paying only what's required can be the better strategy.
+
+</Callout>
+
+## Tips for paying off student loans faster
+
+- **Target the highest rate first.** If you have several loans, direct extra payments to the one with the highest interest rate.
+- **Give your servicer instructions.** Ask for extra payments to go to principal, not to prepay future months.
+- **Use automatic payments.** Federal loan servicers offer a small interest rate reduction for enrolling in auto-pay; check the current discount with your servicer.
+- **Put raises to work.** When your income rises, increase the extra payment before your spending grows to match.
+- **Compare refinancing carefully.** Refinancing federal loans into a private loan can lower your rate, but you lose federal benefits such as income-driven plans and forgiveness programs.
+
+## What this calculator doesn't include
+
+The calculator assumes a fixed rate, fixed monthly payments and interest calculated monthly. Federal student loans accrue simple interest daily, so actual figures can differ by small amounts. It doesn't model income-driven plans, deferment, forbearance, capitalized interest or forgiveness. Use your servicer's statements and StudentAid.gov for the exact details of your loans.

@@ -21,7 +21,8 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            <li className="ml-auto sm:ml-2 sm:border-l sm:border-zinc-200 sm:pl-2">
+            {/* About is in the footer too; hidden on phones so all five categories fit at 375px. */}
+            <li className="ml-auto hidden sm:ml-2 sm:block sm:border-l sm:border-zinc-200 sm:pl-2">
               <Link
                 href="/about"
                 className="block rounded-lg px-2.5 py-2 transition-colors hover:bg-zinc-100 hover:text-zinc-900"

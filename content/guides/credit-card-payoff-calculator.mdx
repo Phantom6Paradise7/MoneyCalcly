@@ -1,0 +1,105 @@
+export const faqs = [
+  {
+    question: "How long will it take to pay off my credit card?",
+    answer:
+      "It depends on your balance, APR and how much you pay each month. Enter all three and the calculator shows the number of months, your payoff date and the total interest. For example, $6,000 at 22.99% APR takes 46 months at $200 a month, but only 26 months at $300.",
+  },
+  {
+    question: "Why does my payment barely reduce my balance?",
+    answer:
+      "Each month, part of your payment covers that month's interest and only the rest reduces the balance. At a high APR on a large balance, interest can take most of a small payment. If your payment is less than or equal to the monthly interest, the balance never goes down, and the calculator warns you.",
+  },
+  {
+    question: "Is it better to pay the minimum or a fixed amount?",
+    answer:
+      "A fixed amount is almost always better. Minimum payments usually shrink as your balance falls, which stretches the payoff over many years and adds interest. Paying the same fixed amount every month, ideally more than the minimum, clears the card much faster.",
+  },
+  {
+    question: "Does this calculator account for new purchases?",
+    answer:
+      "No. It assumes you stop using the card while you pay it off. New purchases add to the balance and push the payoff date back, so if you keep using the card, pay those purchases in full each month.",
+  },
+  {
+    question: "How is credit card interest calculated?",
+    answer:
+      "Most US card issuers charge interest using a daily periodic rate (the APR divided by 365) on your average daily balance. This calculator uses the APR divided by 12 on the monthly balance, which gives a very close estimate. Your statement shows the exact interest charged.",
+  },
+  {
+    question: "Can a balance transfer help me pay off debt faster?",
+    answer:
+      "It can, if you move the balance to a card with a 0% introductory APR and pay it off before the offer ends. Most transfers charge a fee, usually a percentage of the amount moved, and the rate rises when the offer expires. Enter 0% here to see the monthly payment needed to clear it in time.",
+  },
+];
+
+## How to use this credit card payoff calculator
+
+1. **Card balance**: the amount you owe today. You'll find it on your latest statement or in your card's app.
+2. **APR**: your card's purchase APR, also on the statement. If you have a promotional rate, use that and remember when it ends.
+3. **Choose how to pay it off**:
+   - **A fixed monthly payment**: see how many months it takes, your debt-free date and the total interest.
+   - **A set number of months**: see the monthly payment you need to be debt-free by then.
+
+The results show the totals and a year-by-year schedule. Open any year to see each payment split between interest and balance.
+
+## How credit card payoff is calculated
+
+Each month, interest is charged on what you still owe, and your payment covers that interest first. Only the rest of the payment reduces your balance.
+
+<Callout type="formula" title="One month on a credit card">
+
+- **Interest this month** = balance × (APR ÷ 12)
+- **New balance** = balance + interest − payment
+
+The process repeats until the balance reaches zero. The final payment is just what's left.
+
+</Callout>
+
+### Worked example
+
+<Callout type="example" title="$6,000 balance at 22.99% APR, paying $200 a month">
+
+- Monthly rate: 22.99% ÷ 12 ≈ 1.916%
+- First month's interest: $6,000 × 0.01916 ≈ **$114.95**, so only $85.05 of the first $200 reduces the balance
+- Debt-free in **46 months** (3 years 10 months), with a final payment of $11.81
+- Total interest: **$3,011.81**, so you repay $9,011.81 in total
+
+</Callout>
+
+As the balance falls, less of each payment goes to interest and more goes to the balance, so progress speeds up in the later months.
+
+## How much difference a bigger payment makes
+
+Here is the same $6,000 balance at 22.99% APR with different fixed payments:
+
+| Monthly payment | Time to pay off | Total interest |
+| --------------- | --------------- | -------------- |
+| $150            | 77 months       | $5,492.03      |
+| $200            | 46 months       | $3,011.81      |
+| $300            | 26 months       | $1,638.67      |
+| $400            | 18 months       | $1,141.68      |
+| $500            | 14 months       | $883.72        |
+
+Going from $150 to $300 a month cuts more than four years off the payoff and saves more than $3,800 in interest. If you prefer to work from a deadline, choose the "set time" option: clearing this balance in 24 months takes **$314.21** a month, and in 36 months **$232.23**.
+
+## When a payment is too low
+
+If your payment is less than or equal to the interest charged each month, the balance never goes down. In the example above, the first month's interest is $114.95, so a $100 payment would never pay the card off. The calculator shows a warning instead of an endless result. Payments only slightly above the interest technically work, but can take decades, which is why paying well above the interest matters.
+
+<Callout type="note" title="Minimum payments are designed to be small">
+
+Under the federal Credit CARD Act, card statements must show how long it would take to pay off your balance making only minimum payments, and how much you'd pay in total. Compare that with this calculator's result for a fixed payment you can afford.
+
+</Callout>
+
+## Tips to pay off credit card debt faster
+
+- **Pay a fixed amount, not the minimum.** Set up an automatic payment for the same amount every month.
+- **Stop adding to the balance.** Use a debit card or cash while you pay the card down.
+- **Ask for a lower APR.** Some issuers will reduce the rate for customers with a good payment history; it costs nothing to ask.
+- **Consider a 0% balance transfer.** Compare the transfer fee with the interest you'd save, and plan to pay it off before the offer ends.
+- **Put windfalls toward the card.** Tax refunds and bonuses applied to a high-APR balance save interest every following month.
+- **Have more than one card?** Use our debt snowball vs avalanche calculator to decide which to pay first.
+
+## What this calculator doesn't include
+
+The calculator assumes a fixed APR, no new purchases, no fees and that each payment arrives on time. Real card interest is usually calculated on your average daily balance, and late payments can trigger fees or a higher penalty APR. Promotional rates also change when they expire. Use the result as a plan, and check your statement each month to see your actual progress.

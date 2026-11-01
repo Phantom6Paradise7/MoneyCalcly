@@ -79,7 +79,7 @@ export const tools: readonly Tool[] = [
       "Enter a loan amount, interest rate and term to see your monthly payment, how much interest you'll pay in total, and how each payment splits between principal and interest over the life of the loan.",
     methodology:
       "Uses the standard amortization formula for fixed-rate loans with monthly payments and monthly compounding. Fees, insurance and taxes are not included.",
-    related: ["car-loan-calculator", "mortgage-calculator", "compound-interest-calculator"],
+    related: ["personal-loan-calculator", "car-loan-calculator", "mortgage-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -135,7 +135,7 @@ export const tools: readonly Tool[] = [
       "Enter your goal, what you've already saved, your savings rate and a target date to see the monthly amount you need to put aside, how much you'll deposit in total and how much interest helps.",
     methodology:
       "Assumes monthly compounding at a constant rate and a deposit at the end of each month until the target month. Taxes on interest and changes in the rate are not included.",
-    related: ["compound-interest-calculator", "inflation-calculator", "mortgage-calculator"],
+    related: ["compound-interest-calculator", "inflation-calculator", "debt-snowball-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -206,6 +206,66 @@ export const tools: readonly Tool[] = [
     methodology:
       "New salary = current salary + raise, where a percentage raise is salary × percent. Monthly figures are yearly ÷ 12 and bi-weekly figures are yearly ÷ 26. Amounts are before tax and deductions.",
     related: ["salary-to-hourly-calculator", "inflation-calculator", "savings-goal-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "credit-card-payoff-calculator",
+    category: "debt",
+    name: "Credit Card Payoff Calculator",
+    metaTitle: "Credit Card Payoff Calculator",
+    description:
+      "See how long it will take to pay off a credit card and how much interest you'll pay, or find the monthly payment to be debt-free by a set date.",
+    intro:
+      "Enter your card balance and APR, then either a fixed monthly payment to see when you'll be debt-free, or a number of months to see the payment you need. If a payment can't keep up with the interest, the calculator tells you.",
+    methodology:
+      "Interest is the APR ÷ 12 charged on the remaining balance each month, rounded to the cent, with no new purchases. Card issuers usually charge interest on the average daily balance, so real statements can differ slightly.",
+    related: ["debt-snowball-calculator", "personal-loan-calculator", "loan-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "debt-snowball-calculator",
+    category: "debt",
+    name: "Debt Snowball vs Avalanche Calculator",
+    metaTitle: "Debt Snowball vs Avalanche Calculator",
+    description:
+      "Compare the debt snowball and debt avalanche methods for your own debts: payoff date, total interest, interest saved and the order each debt is paid off.",
+    intro:
+      "List your debts with their balances, APRs and minimum payments, add any extra you can pay each month, and compare paying the smallest balance first (snowball) with paying the highest rate first (avalanche).",
+    methodology:
+      "Each month every debt is charged APR ÷ 12 interest, all minimums are paid, and the extra plus any freed-up minimums goes to the target debt. The total monthly payment stays the same until every debt is paid. Amounts are rounded to the cent.",
+    related: [
+      "credit-card-payoff-calculator",
+      "personal-loan-calculator",
+      "savings-goal-calculator",
+    ],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "personal-loan-calculator",
+    category: "loans",
+    name: "Personal Loan Calculator",
+    metaTitle: "Personal Loan Calculator with Fee & APR",
+    description:
+      "Calculate a personal loan's monthly payment, total interest and true APR including an origination fee, so you can compare offers fairly.",
+    intro:
+      "Enter the loan amount, interest rate, term and any origination fee to see your monthly payment, how much you actually receive, the APR including the fee and the total cost of borrowing.",
+    methodology:
+      "The payment uses the standard fixed-rate amortization formula. The fee is assumed to be deducted from the loan, so the APR is the rate at which your payments equal the amount you actually receive.",
+    related: ["loan-calculator", "credit-card-payoff-calculator", "debt-snowball-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "student-loan-calculator",
+    category: "loans",
+    name: "Student Loan Calculator",
+    metaTitle: "Student Loan Calculator: Extra Payments",
+    description:
+      "Estimate your student loan payment on a 10, 20 or 25-year term and see how many months and how much interest you save by paying extra each month.",
+    intro:
+      "Enter your student loan balance, interest rate and repayment term to see the standard monthly payment, then add an extra monthly amount to see how much sooner you'd be debt-free and how much interest you'd save.",
+    methodology:
+      "Uses fixed monthly payments on a fixed-rate loan with interest at the rate ÷ 12 each month, rounded to the cent. Federal student loans accrue interest daily and offer other repayment plans, so actual figures can differ slightly.",
+    related: ["loan-calculator", "personal-loan-calculator", "debt-snowball-calculator"],
     updated: "2026-11-01",
   },
 ];

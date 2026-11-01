@@ -1,13 +1,22 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense } from "react";
 import { MonthInput } from "@/components/ui/MonthInput";
 import { NumberInput } from "@/components/ui/NumberInput";
 import { ResultCard } from "@/components/ui/ResultCard";
 import { monthsBetween, requiredMonthlySaving } from "@/lib/formulas/growth";
 import { formatCurrency } from "@/lib/utils/format";
 import { defaultValues, type ParamValues } from "@/lib/utils/searchParams";
+import {
+  addMonths,
+  formatYearMonth as monthLabel,
+  parseYearMonth,
+  toYearMonthValue as toValue,
+  YEAR_MONTH_PATTERN,
+  type YearMonth,
+} from "@/lib/utils/yearMonth";
 import { CalculatorShell, inRange } from "./CalculatorShell";
+import { useToday } from "./useToday";
 import { useUrlState } from "./useUrlState";
 
 const LIMITS = {
@@ -25,37 +34,10 @@ const schema = {
   saved: { type: "number", default: 2_000, ...LIMITS.money },
   rate: { type: "number", default: 4, ...LIMITS.rate },
   // "YYYY-MM"; empty means DEFAULT_MONTHS from today, so the default never goes stale.
-  date: { type: "string", default: "", pattern: /^\d{4}-(0[1-9]|1[0-2])$/ },
+  date: { type: "string", default: "", pattern: YEAR_MONTH_PATTERN },
 } as const;
 
 type Values = ParamValues<typeof schema>;
-
-interface YearMonth {
-  year: number;
-  month: number;
-}
-
-function parseYearMonth(value: string): YearMonth | null {
-  const m = /^(\d{4})-(\d{2})$/.exec(value);
-  return m ? { year: Number(m[1]), month: Number(m[2]) } : null;
-}
-
-function addMonths({ year, month }: YearMonth, n: number): YearMonth {
-  const total = year * 12 + (month - 1) + n;
-  return { year: Math.floor(total / 12), month: (total % 12) + 1 };
-}
-
-function toValue({ year, month }: YearMonth): string {
-  return `${year}-${String(month).padStart(2, "0")}`;
-}
-
-function monthLabel(ym: YearMonth): string {
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(ym.year, ym.month - 1, 1)));
-}
 
 export function SavingsGoalCalculator() {
   return (
@@ -77,10 +59,7 @@ export function SavingsGoalCalculator() {
 function ConnectedSavingsGoalCalculator() {
   const [values, update] = useUrlState(schema);
   // Only ever rendered in the browser (useSearchParams suspends during prerender).
-  const [today] = useState<YearMonth>(() => {
-    const d = new Date();
-    return { year: d.getFullYear(), month: d.getMonth() + 1 };
-  });
+  const today = useToday();
   return <SavingsGoalCalculatorView values={values} today={today} onChange={update} />;
 }
 
