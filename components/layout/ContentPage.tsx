@@ -1,24 +1,34 @@
 import type { ReactNode } from "react";
-import { Breadcrumb } from "./Breadcrumb";
+import { Icon } from "@/components/ui/Icon";
+import { PageHero } from "./PageHero";
 
-/** Shell for text pages (About, Privacy, Terms...): breadcrumb, title, prose body. */
+/** Shell for text pages (About, Privacy, Terms...): hero band, then a readable prose column. */
 export function ContentPage({
   title,
   path,
+  description,
   updated,
   children,
 }: {
   title: string;
   path: string;
+  description?: string;
   updated?: string;
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
-      <Breadcrumb items={[{ name: title, href: path }]} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight text-zinc-900">{title}</h1>
-      {updated && <p className="mt-2 text-sm text-zinc-500">Last updated: {updated}</p>}
-      <div className="prose-content mt-6">{children}</div>
+    <main className="flex-1">
+      <PageHero crumbs={[{ name: title, href: path }]} title={title} description={description}>
+        {updated && (
+          <p className="mt-4 flex items-center gap-1.5 text-sm text-zinc-500">
+            <Icon name="calendar" className="size-4" />
+            Last updated {updated}
+          </p>
+        )}
+      </PageHero>
+      <div className="container-page py-12">
+        <div className="prose-content max-w-3xl">{children}</div>
+      </div>
     </main>
   );
 }

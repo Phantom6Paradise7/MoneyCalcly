@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { PageHero } from "@/components/layout/PageHero";
 import { ToolCard } from "@/components/layout/ToolCard";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl } from "@/lib/site";
@@ -41,7 +41,7 @@ export default async function CategoryPage({ params }: PageProps<"/[category]">)
   const crumbs = [{ name: category.name, href: categoryPath(category.slug) }];
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <main className="flex-1">
       <JsonLd
         data={[
           breadcrumbJsonLd(crumbs),
@@ -58,16 +58,21 @@ export default async function CategoryPage({ params }: PageProps<"/[category]">)
           },
         ]}
       />
-      <Breadcrumb items={crumbs} />
-      <h1 className="mt-4 text-3xl font-bold tracking-tight text-zinc-900">{category.title}</h1>
-      <p className="mt-2 max-w-2xl text-lg text-zinc-600">{category.description}</p>
-      <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {categoryTools.map((t) => (
-          <li key={t.slug}>
-            <ToolCard tool={t} headingLevel="h2" />
-          </li>
-        ))}
-      </ul>
+      <PageHero crumbs={crumbs} title={category.title} description={category.description}>
+        <p className="mt-4 text-sm text-zinc-500">
+          {categoryTools.length} {categoryTools.length === 1 ? "calculator" : "calculators"} · Free
+          · No sign-up
+        </p>
+      </PageHero>
+      <div className="container-page py-12">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {categoryTools.map((t) => (
+            <li key={t.slug}>
+              <ToolCard tool={t} headingLevel="h2" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </main>
   );
 }

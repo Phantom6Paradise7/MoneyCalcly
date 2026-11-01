@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { calculators } from "@/components/calculators";
-import { Breadcrumb } from "@/components/layout/Breadcrumb";
+import { PageHero } from "@/components/layout/PageHero";
+import { TableOfContents } from "@/components/layout/TableOfContents";
 import { ToolCard } from "@/components/layout/ToolCard";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
+import { Icon } from "@/components/ui/Icon";
 import { guides } from "@/content/guides";
 import { absoluteUrl, SITE_NAME } from "@/lib/site";
 import {
@@ -15,6 +18,7 @@ import {
   toolPath,
   tools,
 } from "@/lib/tools";
+import { formatDate } from "@/lib/utils/format";
 
 export function generateStaticParams() {
   return tools.map((t) => ({ category: t.category, tool: t.slug }));
@@ -56,6 +60,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
   }
   const { default: Guide, faqs } = await loadGuide();
   const related = getRelatedTools(tool);
+  const updated = formatDate(tool.updated);
 
   const crumbs = [
     { name: category.name, href: categoryPath(category.slug) },
@@ -63,7 +68,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
   ];
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
+    <main className="flex-1">
       <JsonLd
         data={[
           {
@@ -76,6 +81,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
             operatingSystem: "Any",
             browserRequirements: "Requires JavaScript",
             isAccessibleForFree: true,
+            dateModified: tool.updated,
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
           },
@@ -92,74 +98,107 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
         ]}
       />
 
-      {/* 1. Breadcrumb */}
-      <Breadcrumb items={crumbs} />
+      {/* 1. Breadcrumb + 2. H1 and intro */}
+      <PageHero crumbs={crumbs} title={tool.name} description={tool.intro}>
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600">
+          <li className="flex items-center gap-1.5">
+            <Icon name="calendar" className="size-4 text-accent" />
+            Updated <time dateTime={tool.updated}>{updated}</time>
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Icon name="beaker" className="size-4 text-accent" />
+            Formula tested
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Icon name="lock" className="size-4 text-accent" />
+            Private: runs in your browser
+          </li>
+        </ul>
+      </PageHero>
 
-      {/* 2. H1 + intro */}
-      <h1 className="mt-4 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl">
-        {tool.name}
-      </h1>
-      <p className="mt-2 max-w-3xl text-lg text-zinc-600">{tool.intro}</p>
+      <div className="container-page">
+        {/* 3. Calculator */}
+        <div className="-mt-4 sm:-mt-6">
+          <Calculator />
+        </div>
+        <p className="mt-4 flex items-start gap-1.5 text-xs leading-5 text-zinc-500">
+          <Icon name="info" className="mt-0.5 size-3.5 shrink-0" />
+          Results are estimates for educational purposes and are not financial advice.
+        </p>
 
-      {/* 3. Calculator */}
-      <div className="mt-8">
-        <Calculator />
-      </div>
-      <p className="mt-4 text-xs text-zinc-500">
-        Results are estimates for educational purposes and are not financial advice.
-      </p>
+        {/* 4. Ad slot */}
+        <AdSlot />
 
-      {/* 4. Ad slot */}
-      <AdSlot />
+        <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <div id="guide" className="min-w-0">
+            {/* 5. Guide */}
+            <article className="prose-content max-w-3xl">
+              <Guide />
+            </article>
 
-      <div className="max-w-3xl">
-        {/* 5. Guide */}
-        <article className="prose-content mt-12">
-          <Guide />
-        </article>
-
-        {/* 6. FAQs */}
-        <section aria-labelledby="faq-heading" className="mt-12">
-          <h2 id="faq-heading" className="text-xl font-semibold tracking-tight text-zinc-900">
-            Frequently asked questions
-          </h2>
-          <div className="mt-4 divide-y divide-zinc-200 rounded-xl border border-zinc-200">
-            {faqs.map((f) => (
-              <details key={f.question} className="group px-4 py-3">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-1 font-medium text-zinc-900 [&::-webkit-details-marker]:hidden">
-                  {f.question}
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 text-zinc-400 transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="mt-2 pb-1 text-zinc-700">{f.answer}</p>
-              </details>
-            ))}
+            {/* 6. FAQs */}
+            <section aria-labelledby="faq" className="mt-14 max-w-3xl">
+              <h2 id="faq" className="text-2xl font-bold tracking-tight text-zinc-900">
+                Frequently asked questions
+              </h2>
+              <div className="mt-5 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white">
+                {faqs.map((f) => (
+                  <details key={f.question} className="group px-5 py-1 open:bg-zinc-50/60">
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-semibold text-zinc-900 [&::-webkit-details-marker]:hidden">
+                      {f.question}
+                      <span
+                        aria-hidden="true"
+                        className="grid size-6 shrink-0 place-items-center rounded-full bg-zinc-100 text-zinc-500 transition-transform group-open:rotate-45 group-open:bg-accent-soft group-open:text-accent"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <p className="pb-5 leading-7 text-zinc-700">{f.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
           </div>
-        </section>
+
+          <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+            <div className="hidden lg:block">
+              <TableOfContents containerId="guide" />
+            </div>
+            <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-sm leading-6">
+              <p className="flex items-center gap-2 font-semibold text-zinc-900">
+                <Icon name="beaker" className="size-4 text-accent" />
+                How we calculate
+              </p>
+              <p className="mt-2 text-zinc-600">{tool.methodology}</p>
+              <p className="mt-3 text-xs text-zinc-500">
+                Last reviewed <time dateTime={tool.updated}>{updated}</time>.{" "}
+                <Link href="/about" className="font-medium text-accent hover:underline">
+                  Our process
+                </Link>
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        {/* 7. Ad slot */}
+        <AdSlot />
+
+        {/* 8. Related tools */}
+        {related.length > 0 && (
+          <section aria-labelledby="related" className="mt-16">
+            <h2 id="related" className="text-2xl font-bold tracking-tight text-zinc-900">
+              Related calculators
+            </h2>
+            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((t) => (
+                <li key={t.slug}>
+                  <ToolCard tool={t} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-
-      {/* 7. Ad slot */}
-      <AdSlot />
-
-      {/* 8. Related tools */}
-      {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="mt-12">
-          <h2 id="related-heading" className="text-xl font-semibold tracking-tight text-zinc-900">
-            Related calculators
-          </h2>
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((t) => (
-              <li key={t.slug}>
-                <ToolCard tool={t} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </main>
   );
 }

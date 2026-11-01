@@ -10,7 +10,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <ContentPage title="Privacy Policy" path="/privacy-policy" updated="November 1, 2026">
+    <ContentPage
+      title="Privacy Policy"
+      path="/privacy-policy"
+      description="What we collect, how advertising cookies work and the choices you have."
+      updated="November 1, 2026"
+    >
       <p>
         This policy explains what information is collected when you use {SITE_NAME}{" "}
         (&ldquo;we&rdquo;, &ldquo;us&rdquo;), how it is used and the choices you have.

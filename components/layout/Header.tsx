@@ -1,38 +1,34 @@
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/site";
+import { Icon } from "@/components/ui/Icon";
 import { categoryPath, getActiveCategories } from "@/lib/tools";
+import { Logo } from "./Logo";
 
 export function Header() {
   return (
-    <header className="border-b border-zinc-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <Link
-          href="/"
-          className="flex items-center gap-2 text-lg font-bold tracking-tight text-zinc-900"
-        >
-          <span
-            aria-hidden="true"
-            className="grid size-7 place-items-center rounded-md bg-accent text-sm text-white"
-          >
-            $
-          </span>
-          {SITE_NAME}
-        </Link>
-        <nav
-          aria-label="Calculator categories"
-          className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
-        >
-          <ul className="flex justify-between gap-1 text-sm font-medium whitespace-nowrap text-zinc-600 sm:justify-start">
+    <header className="relative z-40 border-b border-zinc-200/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75 sm:sticky sm:top-0">
+      <div className="container-page flex flex-col gap-1 py-3 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:py-0">
+        <Logo />
+        <nav aria-label="Main" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <ul className="flex items-center gap-1 text-sm font-medium whitespace-nowrap text-zinc-600">
             {getActiveCategories().map((c) => (
               <li key={c.slug}>
                 <Link
                   href={categoryPath(c.slug)}
-                  className="block rounded-md px-2 py-2 hover:bg-accent-soft hover:text-accent-strong sm:px-3"
+                  className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-accent-soft hover:text-accent-strong"
                 >
+                  <Icon name={c.slug} className="size-4 text-accent" />
                   {c.name}
                 </Link>
               </li>
             ))}
+            <li className="ml-auto sm:ml-2 sm:border-l sm:border-zinc-200 sm:pl-2">
+              <Link
+                href="/about"
+                className="block rounded-lg px-2.5 py-2 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
+              >
+                About
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>

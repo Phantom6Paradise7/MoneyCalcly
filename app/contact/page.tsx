@@ -11,9 +11,13 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <ContentPage title="Contact Us" path="/contact">
+    <ContentPage
+      title="Contact Us"
+      path="/contact"
+      description="Questions, bug reports or ideas for a new calculator. We read every message."
+    >
       <p>
-        We read every message. The quickest way to reach us is by email:{" "}
+        The quickest way to reach us is by email:{" "}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We usually reply within a few
         working days.
       </p>

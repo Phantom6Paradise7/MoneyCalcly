@@ -11,7 +11,11 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <ContentPage title="About Us" path="/about">
+    <ContentPage
+      title="About Us"
+      path="/about"
+      description="Free, private calculators that show their working, so you can understand the numbers behind every money decision."
+    >
       <p>
         {SITE_NAME} is a collection of free, straightforward money calculators. We build tools that
         answer everyday questions like &ldquo;What will my monthly loan payment be?&rdquo;,

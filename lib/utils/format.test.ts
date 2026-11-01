@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatCurrency, formatNumber, formatPercent, parseNumber } from "./format";
+import { formatCurrency, formatDate, formatNumber, formatPercent, parseNumber } from "./format";
 
 describe("format helpers", () => {
   it("formats currency with two decimals by default", () => {
@@ -22,5 +22,12 @@ describe("format helpers", () => {
     expect(parseNumber(" 6.5 ")).toBe(6.5);
     expect(parseNumber("")).toBeNaN();
     expect(parseNumber("abc")).toBeNaN();
+  });
+});
+
+describe("formatDate", () => {
+  it("formats ISO dates without timezone drift", () => {
+    expect(formatDate("2026-11-01")).toBe("November 1, 2026");
+    expect(formatDate("2026-01-31")).toBe("January 31, 2026");
   });
 });

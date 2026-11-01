@@ -11,7 +11,12 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <ContentPage title="Terms of Use" path="/terms" updated="November 1, 2026">
+    <ContentPage
+      title="Terms of Use"
+      path="/terms"
+      description="The rules for using our calculators and content, including our disclaimer."
+      updated="November 1, 2026"
+    >
       <p>
         By using {SITE_NAME} (the &ldquo;site&rdquo;) you agree to these terms. If you don&rsquo;t
         agree, please don&rsquo;t use the site.

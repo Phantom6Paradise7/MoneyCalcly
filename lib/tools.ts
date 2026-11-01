@@ -24,6 +24,8 @@ export interface Tool {
   description: string;
   /** One-paragraph intro shown under the H1. */
   intro: string;
+  /** "How we calculate" note shown beside the guide: formula used and its assumptions. */
+  methodology: string;
   /** Slugs of related tools (any category). */
   related: string[];
   /** Set only for country-specific tools. */
@@ -75,6 +77,8 @@ export const tools: readonly Tool[] = [
       "Calculate your monthly loan payment, total interest and full amortization schedule. Free loan calculator for any amount, rate and term.",
     intro:
       "Enter a loan amount, interest rate and term to see your monthly payment, how much interest you'll pay in total, and how each payment splits between principal and interest over the life of the loan.",
+    methodology:
+      "Uses the standard amortization formula for fixed-rate loans with monthly payments and monthly compounding. Fees, insurance and taxes are not included.",
     related: [],
     updated: "2026-11-01",
   },

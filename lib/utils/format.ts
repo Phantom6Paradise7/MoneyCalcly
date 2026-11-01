@@ -31,3 +31,11 @@ export function parseNumber(raw: string): number {
   if (cleaned === "" || cleaned === "-" || cleaned === ".") return NaN;
   return Number(cleaned);
 }
+
+/** "2026-11-01" → "November 1, 2026". Parsed as UTC so the day never shifts by timezone. */
+export function formatDate(isoDate: string, locale = "en-US"): string {
+  const [y, m, d] = isoDate.split("-").map(Number);
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(y, m - 1, d)),
+  );
+}
