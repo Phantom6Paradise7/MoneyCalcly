@@ -16,7 +16,7 @@ export default function TermsPage() {
       title="Terms of Use"
       path="/terms"
       description="The rules for using our calculators and content, including our disclaimer."
-      updated="November 1, 2026"
+      showUpdated
     >
       <p>
         By using {SITE_NAME} (the &ldquo;site&rdquo;) you agree to these terms. If you don&rsquo;t

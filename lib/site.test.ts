@@ -39,3 +39,14 @@ describe("SITE_URL", () => {
     ).toBe("http://localhost:3000");
   });
 });
+
+describe("STATIC_PAGES", () => {
+  it("has a valid ISO date for every info page", async () => {
+    const { STATIC_PAGES } = await loadSite({});
+    for (const [path, updated] of Object.entries(STATIC_PAGES)) {
+      expect(path.startsWith("/"), path).toBe(true);
+      expect(updated, path).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Number.isNaN(Date.parse(updated)), path).toBe(false);
+    }
+  });
+});

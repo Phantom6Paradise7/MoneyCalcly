@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { SITE_NAME } from "@/lib/site";
 import { categoryPath, getActiveCategories, toolPath, tools } from "@/lib/tools";
 import { Logo } from "./Logo";
@@ -11,12 +10,9 @@ const infoLinks = [
   { href: "/terms", label: "Terms of Use" },
 ];
 
-// The current year is time-dependent, so it must be cached to stay in the static shell.
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
+// Fixed at build time in next.config.ts. Reading the clock while rendering would need a cached
+// component with a revalidate period, which turns every page into ISR instead of plain static.
+const COPYRIGHT_YEAR = process.env.BUILD_YEAR;
 
 const linkClass = "text-zinc-400 transition-colors hover:text-white";
 
@@ -76,7 +72,7 @@ export function Footer() {
             professional.
           </p>
           <p className="shrink-0">
-            © <CopyrightYear /> {SITE_NAME}
+            © {COPYRIGHT_YEAR} {SITE_NAME}
           </p>
         </div>
       </div>

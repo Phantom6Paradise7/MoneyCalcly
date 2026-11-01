@@ -57,3 +57,16 @@ export function pageOpenGraph(
     ...(defaultImage && { images: [DEFAULT_OG_IMAGE] }),
   };
 }
+
+/**
+ * Info pages and the ISO date their content last changed. The single source for the
+ * "Last updated" line on the page and the sitemap lastmod: edit the date when the text changes.
+ */
+export const STATIC_PAGES = {
+  "/about": "2026-11-01",
+  "/contact": "2026-11-01",
+  "/privacy-policy": "2026-11-01",
+  "/terms": "2026-11-01",
+} as const;
+
+export type StaticPagePath = keyof typeof STATIC_PAGES;

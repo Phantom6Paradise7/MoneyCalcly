@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // streams the fallback shell with HTTP 200 before notFound() runs (a soft 404 for SEO).
   partialPrefetching: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  // Footer copyright year, fixed per build so every page stays fully static (no revalidate).
+  env: { BUILD_YEAR: String(new Date().getFullYear()) },
   turbopack: {
     rules: {
       "*.css": {

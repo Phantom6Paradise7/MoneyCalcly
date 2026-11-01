@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, STATIC_PAGES } from "@/lib/site";
 import {
   categoryPath,
   getActiveCategories,
@@ -7,8 +7,6 @@ import {
   toolPath,
   tools,
 } from "@/lib/tools";
-
-const STATIC_PAGES = ["/about", "/contact", "/privacy-policy", "/terms"];
 
 function latest(dates: string[]): Date {
   return new Date(Math.max(...dates.map((d) => Date.parse(d))));
@@ -34,8 +32,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    ...STATIC_PAGES.map((p) => ({
-      url: absoluteUrl(p),
+    ...Object.entries(STATIC_PAGES).map(([path, updated]) => ({
+      url: absoluteUrl(path),
+      lastModified: new Date(updated),
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
