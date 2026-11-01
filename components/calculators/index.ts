@@ -1,0 +1,8 @@
+import dynamic from "next/dynamic";
+import type { ComponentType } from "react";
+
+// One calculator per tool slug. next/dynamic keeps SSR but splits each calculator into its own
+// chunk, so a tool page only ships the JavaScript for its own calculator.
+export const calculators: Record<string, ComponentType> = {
+  "loan-calculator": dynamic(() => import("./LoanCalculator").then((m) => m.LoanCalculator)),
+};

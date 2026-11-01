@@ -1,0 +1,97 @@
+export const faqs = [
+  {
+    question: "What is the difference between the interest rate and the APR?",
+    answer:
+      "The interest rate is the cost of borrowing the principal. The APR (annual percentage rate) adds most lender fees, such as origination fees, spread over the loan term, so it gives a fuller picture of the cost. When comparing offers, compare APRs. If you enter the APR in this calculator, the result reflects those fees too.",
+  },
+  {
+    question: "Does this loan calculator include fees, taxes or insurance?",
+    answer:
+      "No. It calculates principal and interest only. Origination fees, late fees, payment protection insurance and any taxes are not included unless you fold them into the loan amount or use the APR as the rate.",
+  },
+  {
+    question: "How is the monthly interest calculated?",
+    answer:
+      "Each month the lender charges one-twelfth of the annual rate on the balance you still owe. At 7% a year, that is about 0.583% a month. Because the balance falls with every payment, the interest part of each payment shrinks over time and the principal part grows.",
+  },
+  {
+    question: "Is a longer loan term better?",
+    answer:
+      "A longer term lowers the monthly payment but almost always increases the total interest you pay, because you owe money for longer. A shorter term costs more each month but less overall. Choose the shortest term whose payment you can comfortably afford.",
+  },
+  {
+    question: "What happens if I make extra payments?",
+    answer:
+      "Extra payments that go toward principal reduce the balance immediately, so every future month charges less interest. You either finish the loan early or, with some lenders, get a lower payment. Check that your loan has no prepayment penalty and ask the lender to apply extra money to principal.",
+  },
+  {
+    question: "How does a 0% loan work in this calculator?",
+    answer:
+      "Enter 0 as the interest rate. The calculator then divides the loan amount evenly across the number of months, and total interest is zero. Watch for promotional 0% deals that charge interest retroactively if the balance is not cleared by the end of the offer.",
+  },
+];
+
+## How to use this loan calculator
+
+Enter three numbers and the results update instantly:
+
+1. **Loan amount**: how much you plan to borrow (the principal).
+2. **Interest rate**: the annual rate quoted by the lender. If you have the APR, use that, as it includes most fees.
+3. **Loan term**: how long you have to repay, in years or months.
+
+You'll see your monthly payment, the total interest over the life of the loan and the total amount you'll repay. The amortization schedule underneath shows how every payment is split between interest and principal, year by year. Open any year to see the individual months.
+
+The page address updates as you type, so you can bookmark a scenario or share it with someone.
+
+## How the loan payment formula works
+
+Most personal loans, car loans and mortgages are **fixed-rate amortizing loans**: you pay the same amount every month, and by the final payment the balance reaches exactly zero. Lenders work out that payment with the standard amortization formula:
+
+**M = P × r ÷ (1 − (1 + r)<sup>−n</sup>)**
+
+- **M** is the monthly payment
+- **P** is the principal (the amount borrowed)
+- **r** is the monthly interest rate: the annual rate divided by 12 (so 7% becomes 0.07 ÷ 12 ≈ 0.005833)
+- **n** is the number of monthly payments (5 years = 60)
+
+When the interest rate is 0%, the formula simplifies to the principal divided by the number of months.
+
+### Worked example
+
+Say you borrow **$20,000 at 7% for 5 years**.
+
+- Monthly rate: r = 0.07 ÷ 12 = 0.0058333
+- Number of payments: n = 5 × 12 = 60
+- (1 + r)<sup>−60</sup> = 1.0058333<sup>−60</sup> ≈ 0.70540
+- M = 20,000 × 0.0058333 ÷ (1 − 0.70540) = 116.67 ÷ 0.29460 ≈ **$396.02**
+
+Over 60 months you pay about 60 × $396.02 = **$23,761**, so the loan costs roughly **$3,761 in interest**.
+
+Now look at the first payment. Interest for month 1 is the balance times the monthly rate: $20,000 × 0.0058333 = **$116.67**. The rest of the $396.02, which is **$279.36**, reduces the balance to $19,720.64. In month 2, interest is charged on that slightly smaller balance, so a little more of the payment goes to principal. By the final year almost the whole payment is principal. That shifting split is what the amortization schedule shows.
+
+## Why early payments are mostly interest
+
+Because interest is charged on the outstanding balance, it is highest at the start of a loan, when you owe the most. On long loans the effect is large: at typical mortgage rates, most of each payment in the early years of a 30-year loan goes to interest. This is also why paying extra early in a loan saves the most money, as every dollar of principal you clear early stops generating interest for all the remaining months.
+
+## Fixed vs variable interest rates
+
+A **fixed rate** stays the same for the whole term. Your payment never changes, which makes budgeting simple, and this calculator shows exactly what you will pay.
+
+A **variable (or adjustable) rate** is tied to a benchmark rate and can move up or down during the loan. Variable loans sometimes start lower than fixed ones, but your payment can rise if rates increase. Some loans are a mix: fixed for an initial period, then variable.
+
+If you are considering a variable-rate loan, use this calculator to test a few scenarios: run it at today's rate, then again at one or two percentage points higher. If the higher payment would strain your budget, a fixed rate may be the safer choice.
+
+## How to lower the interest you pay
+
+The total interest figure is often the most eye-opening number on this page. These are the main levers you control:
+
+- **Choose a shorter term.** Try changing the term from 5 years to 4 or 3. The monthly payment goes up, but total interest drops because you borrow the money for less time.
+- **Improve your credit before applying.** Lenders set rates largely on credit history. Paying bills on time, reducing card balances and correcting errors on your credit report can qualify you for a lower rate.
+- **Shop around.** Get quotes from several lenders, including banks, credit unions and online lenders, and compare the APR, not just the headline rate. Many lenders offer a soft-credit pre-qualification that doesn't affect your score.
+- **Borrow less.** A bigger down payment or a smaller purchase reduces the principal, and interest falls with it.
+- **Make extra principal payments.** Even small additional payments shorten the loan and cut interest, as long as your loan has no prepayment penalty.
+- **Ask about rate discounts.** Some lenders reduce the rate slightly if you set up automatic payments from your account.
+
+## What this calculator doesn't include
+
+The results cover principal and interest on a standard fixed-rate loan with equal monthly payments. Real loans can differ because of origination or arrangement fees, insurance products, payment holidays, daily rather than monthly interest calculations, or rounding by the lender. Treat the figures as a reliable estimate for comparing options, and always check the final numbers in your loan agreement.

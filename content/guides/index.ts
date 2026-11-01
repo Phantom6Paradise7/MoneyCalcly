@@ -1,0 +1,17 @@
+import type { MDXContent } from "mdx/types";
+
+export interface Faq {
+  question: string;
+  /** Plain text: shown on the page and used in FAQPage JSON-LD. */
+  answer: string;
+}
+
+export interface Guide {
+  default: MDXContent;
+  faqs: Faq[];
+}
+
+// One guide per tool slug: content/guides/<slug>.mdx exporting `faqs`.
+export const guides: Record<string, () => Promise<Guide>> = {
+  "loan-calculator": () => import("./loan-calculator.mdx") as Promise<Guide>,
+};
