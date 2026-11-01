@@ -16,7 +16,7 @@ export function ResultCard({ label, value, detail, highlight = false }: ResultCa
         highlight ? "border-accent bg-accent text-white" : "border-zinc-200 bg-white"
       }`}
     >
-      <p className={`text-sm ${highlight ? "text-white/85" : "text-zinc-600"}`}>{label}</p>
+      <p className={`text-sm ${highlight ? "text-accent-soft" : "text-zinc-600"}`}>{label}</p>
       <p
         className={`mt-1 font-bold tracking-tight tabular-nums ${
           highlight ? "text-3xl" : "text-2xl text-zinc-900"
@@ -25,7 +25,9 @@ export function ResultCard({ label, value, detail, highlight = false }: ResultCa
         {value}
       </p>
       {detail && (
-        <p className={`mt-1 text-xs ${highlight ? "text-white/85" : "text-zinc-500"}`}>{detail}</p>
+        <p className={`mt-1 text-xs ${highlight ? "text-accent-soft" : "text-zinc-500"}`}>
+          {detail}
+        </p>
       )}
     </div>
   );

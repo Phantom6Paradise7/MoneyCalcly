@@ -127,7 +127,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
         </p>
 
         {/* 4. Ad slot */}
-        <AdSlot />
+        <AdSlot position="toolTop" />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
           <div id="guide" className="min-w-0">
@@ -181,7 +181,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
         </div>
 
         {/* 7. Ad slot */}
-        <AdSlot />
+        <AdSlot position="toolBottom" />
 
         {/* 8. Related tools */}
         {related.length > 0 && (

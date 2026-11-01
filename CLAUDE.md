@@ -99,5 +99,11 @@ public/                      ads.txt, static assets
 ## Env vars
 
 - `NEXT_PUBLIC_SITE_URL`: canonical origin, e.g. `https://moneycalcly.com`
-- `NEXT_PUBLIC_ADSENSE_CLIENT`: `ca-pub-XXXXXXXXXXXXXXXX` (optional)
-- `NEXT_PUBLIC_GA_ID`: `G-XXXXXXXXXX` (optional)
+- `NEXT_PUBLIC_ADSENSE_CLIENT`: `ca-pub-XXXXXXXXXXXXXXXX` (optional). Loads the AdSense script
+  (lazyOnload), adds the `google-adsense-account` meta tag and generates `/ads.txt`
+  (`app/ads.txt/route.ts`; do not add a `public/ads.txt`).
+- `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_TOP`, `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_BOTTOM`: ad unit IDs for the
+  two `AdSlot` positions on tool pages (optional; empty = slot renders nothing).
+- `NEXT_PUBLIC_GA_ID`: `G-XXXXXXXXXX` (optional, GA4 via `@next/third-parties`)
+
+All `NEXT_PUBLIC_*` values are baked in at build time: redeploy after changing them.

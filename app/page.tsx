@@ -146,11 +146,11 @@ export default function Home() {
                 ))}
               </dl>
               <div className="mt-4 rounded-2xl bg-accent p-5 text-white">
-                <p className="text-sm text-white/80">Monthly payment</p>
+                <p className="text-sm text-accent-soft">Monthly payment</p>
                 <p className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
                   {formatCurrency(examplePayment)}
                 </p>
-                <p className="mt-2 text-sm text-white/80">
+                <p className="mt-2 text-sm text-accent-soft">
                   Total interest {formatCurrency(exampleInterest, { decimals: 0 })} over 60 payments
                 </p>
               </div>

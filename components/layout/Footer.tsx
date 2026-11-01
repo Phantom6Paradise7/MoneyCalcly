@@ -69,7 +69,7 @@ export function Footer() {
         </nav>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-2 py-6 text-xs leading-5 text-zinc-500 sm:flex-row sm:justify-between sm:gap-8">
+        <div className="container-page flex flex-col gap-2 py-6 text-xs leading-5 text-zinc-400 sm:flex-row sm:justify-between sm:gap-8">
           <p className="max-w-3xl">
             Calculators and guides are for educational purposes only and are not financial, tax or
             legal advice. Results are estimates; confirm figures with your lender or a qualified
