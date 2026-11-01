@@ -1,0 +1,99 @@
+# MoneyCalcly — project rules
+
+Free personal-finance calculator site (loans, mortgage, salary, savings, debt).
+Goal: fast, trustworthy, SEO-friendly static pages monetized with AdSense.
+
+@AGENTS.md
+
+## Stack
+
+- Next.js (App Router, Turbopack), TypeScript `strict`, Tailwind CSS v4
+- MDX via `@next/mdx` for guides, Vitest for tests, ESLint + Prettier
+- Deploy target: Vercel. All tool pages are statically generated.
+
+## Commands
+
+- `npm run dev`: local dev server
+- `npm run lint`, `npm run test`, `npm run build`: all three must pass before a task is done
+- `npm run format`: Prettier
+
+## Folder structure
+
+```
+app/
+  layout.tsx                 root layout (Header, Footer, fonts, scripts)
+  page.tsx                   home: all categories + tools from the registry
+  [category]/page.tsx        category listing (generateStaticParams from registry)
+  [category]/[tool]/page.tsx tool page template (generateStaticParams from registry)
+  about/ contact/ privacy-policy/ terms/   static legal/info pages
+  sitemap.ts robots.ts not-found.tsx
+components/
+  layout/                    Header, Footer, Breadcrumb
+  ui/                        NumberInput, Select, ResultCard, DataTable (generic, no finance logic)
+  calculators/               one client component per tool, e.g. LoanCalculator.tsx
+  seo/                       JsonLd.tsx
+  ads/                       AdSlot.tsx
+lib/
+  tools.ts                   tool + category registry (single source of truth)
+  site.ts                    site name, URL, env helpers
+  formulas/                  pure calculation functions + *.test.ts next to them
+  data/                      country-specific rates/tables (with source URL + date)
+  utils/                     formatting (currency, percent), URL param helpers
+content/
+  guides/                    <tool-slug>.mdx: long-form guide + FAQs per tool
+public/                      ads.txt, static assets
+```
+
+## Rules
+
+1. **Registry is the single source of truth.** Every tool and category is defined once in
+   `lib/tools.ts`. Navigation, home page, category pages, `generateStaticParams`, sitemap,
+   related-tools links and metadata all read from it. Never hard-code a tool list anywhere else.
+2. **Formulas are pure.** All math lives in `lib/formulas/*.ts`: no React, no DOM, no
+   formatting. Validate input and return safe results for edge cases (0% rate, 0 or negative
+   values, NaN). Every formula file has a `*.test.ts` with at least 5 cases against known
+   correct values.
+3. **Calculators are client components; pages are server components.** A calculator
+   component (`"use client"`) owns inputs and state, calls formulas, and syncs inputs to URL
+   query params (shareable links) with sensible defaults. Everything else stays server-rendered.
+4. **Country-specific data** (tax bands, contribution limits, rates) goes in `lib/data/` with
+   a comment giving the official source URL and the date it was checked. Never invent numbers.
+5. **Tool page layout order** (`app/[category]/[tool]/page.tsx`):
+   1. Breadcrumb
+   2. H1 + one-paragraph intro (from registry)
+   3. Calculator
+   4. Ad slot
+   5. Guide (MDX from `content/guides/<slug>.mdx`)
+   6. FAQs (visible on page and in FAQPage JSON-LD)
+   7. Ad slot
+   8. Related tools (from registry)
+6. **SEO on every page:** unique `title` + `description`, canonical URL built from
+   `NEXT_PUBLIC_SITE_URL`, Open Graph data. Tool pages add JSON-LD: WebApplication, FAQPage,
+   BreadcrumbList.
+7. **Content quality:** helpful, plain-English guides (~1000 words) with a worked example.
+   No made-up statistics, no fake reviews, no guaranteed-outcome claims. Add a short "for
+   educational purposes, not financial advice" note on tool pages.
+8. **Ads and performance:** ads only through `components/ads/AdSlot.tsx`, which reserves its
+   min-height (no layout shift). Third-party scripts load via `next/script` / `@next/third-parties`
+   and are skipped when their env var is missing. Keep client JS small; no heavy chart libs
+   (simple inline SVG is fine).
+9. **Accessibility:** every input has a visible label, results are announced (`aria-live`),
+   colour contrast passes WCAG AA, everything works at 375px wide.
+10. **Design:** clean, trustworthy, mobile-first. One accent colour, neutral greys,
+    `next/font`. Reuse `components/ui` instead of one-off styles.
+
+## Adding a new tool (checklist)
+
+1. Registry entry in `lib/tools.ts` (slug, category, title, description, intro, related slugs).
+2. `lib/formulas/<name>.ts` + `<name>.test.ts` (5+ cases).
+3. `components/calculators/<Name>Calculator.tsx` with URL params, wired into the tool page.
+4. `content/guides/<slug>.mdx` (~1000 words, worked example, 6 FAQs).
+5. Related tools: link to 3 existing tools and add this tool to their related lists.
+6. Country data in `lib/data/` with source + date, if needed.
+7. Run lint, test, build.
+
+## Env vars
+
+- `NEXT_PUBLIC_SITE_URL`: canonical origin, e.g. `https://moneycalcly.com`
+- `NEXT_PUBLIC_ADSENSE_CLIENT`: `ca-pub-XXXXXXXXXXXXXXXX` (optional)
+- `NEXT_PUBLIC_GA_ID`: `G-XXXXXXXXXX` (optional)
