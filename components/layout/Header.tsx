@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
-import { categories } from "@/lib/tools";
+import { categoryPath, getActiveCategories } from "@/lib/tools";
 
 export function Header() {
   return (
@@ -23,10 +23,10 @@ export function Header() {
           className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0"
         >
           <ul className="flex justify-between gap-1 text-sm font-medium whitespace-nowrap text-zinc-600 sm:justify-start">
-            {categories.map((c) => (
+            {getActiveCategories().map((c) => (
               <li key={c.slug}>
                 <Link
-                  href={`/${c.slug}`}
+                  href={categoryPath(c.slug)}
                   className="block rounded-md px-2 py-2 hover:bg-accent-soft hover:text-accent-strong sm:px-3"
                 >
                   {c.name}

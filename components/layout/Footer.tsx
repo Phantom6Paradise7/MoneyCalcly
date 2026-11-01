@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { SITE_NAME } from "@/lib/site";
-import { categories } from "@/lib/tools";
+import { categoryPath, getActiveCategories } from "@/lib/tools";
 
 const infoLinks = [
   { href: "/about", label: "About" },
@@ -31,9 +31,9 @@ export function Footer() {
         <nav aria-label="Calculator categories">
           <p className="font-semibold text-zinc-900">Calculators</p>
           <ul className="mt-2 space-y-1">
-            {categories.map((c) => (
+            {getActiveCategories().map((c) => (
               <li key={c.slug}>
-                <Link href={`/${c.slug}`} className="text-zinc-600 hover:text-accent">
+                <Link href={categoryPath(c.slug)} className="text-zinc-600 hover:text-accent">
                   {c.name}
                 </Link>
               </li>

@@ -3,7 +3,9 @@ import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
+  // Off on purpose: with it on, the first request to an unknown /[category] or /[category]/[tool]
+  // streams the fallback shell with HTTP 200 before notFound() runs (a soft 404 for SEO).
+  partialPrefetching: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   turbopack: {
     rules: {

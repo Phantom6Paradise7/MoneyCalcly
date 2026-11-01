@@ -1,42 +1,120 @@
 // Tool + category registry: single source of truth (CLAUDE.md rule 1).
-// Tools are added in Prompt 3.
+// Navigation, home, category pages, static params, sitemap and related links all read from here.
 
 export type CategorySlug = "loans" | "mortgage" | "salary" | "savings" | "debt";
+
+export type Country = "US" | "UK" | "CA";
 
 export interface Category {
   slug: CategorySlug;
   name: string;
+  /** H1 and page title, e.g. "Loan Calculators". */
+  title: string;
   description: string;
+}
+
+export interface Tool {
+  slug: string;
+  category: CategorySlug;
+  /** Page H1 and card title, e.g. "Loan Calculator". */
+  name: string;
+  /** <title> without the site name; keep under ~60 characters with it. */
+  metaTitle: string;
+  /** Meta description and card blurb; ~140-160 characters. */
+  description: string;
+  /** One-paragraph intro shown under the H1. */
+  intro: string;
+  /** Slugs of related tools (any category). */
+  related: string[];
+  /** Set only for country-specific tools. */
+  country?: Country;
+  /** ISO date of the last meaningful content/formula change (sitemap lastModified). */
+  updated: string;
 }
 
 export const categories: readonly Category[] = [
   {
     slug: "loans",
     name: "Loans",
+    title: "Loan Calculators",
     description: "Monthly payments, total interest and payoff schedules for any loan.",
   },
   {
     slug: "mortgage",
     name: "Mortgage",
+    title: "Mortgage Calculators",
     description: "Home loan payments, affordability and rent-vs-buy comparisons.",
   },
   {
     slug: "salary",
     name: "Salary",
+    title: "Salary Calculators",
     description: "Convert pay between hourly and yearly, overtime, raises and take-home pay.",
   },
   {
     slug: "savings",
     name: "Savings",
+    title: "Savings Calculators",
     description: "Compound interest, savings goals, inflation and retirement accounts.",
   },
   {
     slug: "debt",
     name: "Debt",
+    title: "Debt Calculators",
     description: "Credit card payoff and debt snowball plans to get debt-free faster.",
   },
 ];
 
+export const tools: readonly Tool[] = [
+  {
+    slug: "loan-calculator",
+    category: "loans",
+    name: "Loan Calculator",
+    metaTitle: "Loan Calculator: Monthly Payment & Amortization",
+    description:
+      "Calculate your monthly loan payment, total interest and full amortization schedule. Free loan calculator for any amount, rate and term.",
+    intro:
+      "Enter a loan amount, interest rate and term to see your monthly payment, how much interest you'll pay in total, and how each payment splits between principal and interest over the life of the loan.",
+    related: [],
+    updated: "2026-11-01",
+  },
+];
+
+// --- Lookups -------------------------------------------------------------------------------
+
 export function getCategory(slug: string): Category | undefined {
   return categories.find((c) => c.slug === slug);
+}
+
+export function getTool(slug: string): Tool | undefined {
+  return tools.find((t) => t.slug === slug);
+}
+
+/** Returns the tool only if it lives in the given category (guards against /wrong-cat/slug). */
+export function getToolInCategory(category: string, slug: string): Tool | undefined {
+  const tool = getTool(slug);
+  return tool?.category === category ? tool : undefined;
+}
+
+export function getToolsByCategory(category: CategorySlug): Tool[] {
+  return tools.filter((t) => t.category === category);
+}
+
+/** Categories that have at least one tool. Empty categories get no page or nav link. */
+export function getActiveCategories(): Category[] {
+  return categories.filter((c) => tools.some((t) => t.category === c.slug));
+}
+
+export function getRelatedTools(tool: Tool): Tool[] {
+  return tool.related.map(getTool).filter((t): t is Tool => t !== undefined);
+}
+
+// --- Paths ---------------------------------------------------------------------------------
+
+export function categoryPath(category: CategorySlug): string {
+  return `/${category}`;
+}
+
+export function toolPath(tool: Pick<Tool, "category" | "slug">): string {
+  return `/${tool.category}/${tool.slug}`;
 }
