@@ -140,3 +140,58 @@ describe("calculateCarLoanCanada", () => {
     expect(calculateCarLoanCanada({ ...on, downPayment: -1 })).toBeNull();
   });
 });
+
+describe("calculateCarLoanCanada: provincial trade-in rules", () => {
+  const base = {
+    price: 40_000,
+    downPayment: 0,
+    tradeIn: 0,
+    province: "ON" as const,
+    annualRate: 6.99,
+    months: 72,
+  };
+
+  it("BC: tier from the full price before trade-in, applied to price minus trade-in", () => {
+    // $60,000 is in the 10% tier; the trade-in leaves $35,000 taxable → PST $3,500.
+    const r = calculateCarLoanCanada({ ...base, province: "BC", price: 60_000, tradeIn: 25_000 });
+    expect(r?.provincialRate).toBe(10);
+    expect(r?.provincialTaxableAmount).toBe(35_000);
+    expect(r?.provincialTax).toBe(3_500);
+    expect(r?.gstOrHst).toBe(1_750);
+  });
+
+  it("BC: a trade-in doesn't move the price into a lower tier", () => {
+    // $56,500 full price → 9% tier, even though price minus trade-in is below $55,000.
+    const r = calculateCarLoanCanada({ ...base, province: "BC", price: 56_500, tradeIn: 10_000 });
+    expect(r?.provincialRate).toBe(9);
+    expect(r?.provincialTax).toBe(4_185); // 46,500 × 9%
+  });
+
+  it("Saskatchewan: PST credit for the trade-in only when it qualifies", () => {
+    const yes = calculateCarLoanCanada({ ...base, province: "SK", tradeIn: 10_000 });
+    const no = calculateCarLoanCanada({
+      ...base,
+      province: "SK",
+      tradeIn: 10_000,
+      tradeInPstCredit: false,
+    });
+    expect(yes?.provincialTax).toBe(1_800); // 30,000 × 6%
+    expect(no?.provincialTax).toBe(2_400); // 40,000 × 6%
+    expect(no?.gstOrHst).toBe(1_500); // GST still on price minus trade-in
+  });
+
+  it("ignores the SK credit setting in other provinces", () => {
+    const r = calculateCarLoanCanada({
+      ...base,
+      province: "MB",
+      tradeIn: 10_000,
+      tradeInPstCredit: false,
+    });
+    expect(r?.provincialTax).toBe(2_100); // 30,000 × 7%
+  });
+
+  it("Quebec: QST on the pre-GST price, not on GST", () => {
+    const r = calculateCarLoanCanada({ ...base, province: "QC" });
+    expect(r?.provincialTax).toBe(3_990); // 40,000 × 9.975%, not 42,000 × 9.975%
+  });
+});

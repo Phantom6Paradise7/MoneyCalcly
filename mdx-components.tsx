@@ -26,6 +26,14 @@ const components: MDXComponents = {
         {children}
       </a>
     ),
+  // Wide guide tables scroll sideways on phones instead of widening the page.
+  table: ({ children, ...props }) => (
+    <div className="my-6 overflow-x-auto" role="region" aria-label="Table" tabIndex={0}>
+      <table {...props} style={{ margin: 0 }}>
+        {children}
+      </table>
+    </div>
+  ),
   Callout,
 };
 

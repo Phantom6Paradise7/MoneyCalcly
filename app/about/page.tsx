@@ -27,7 +27,7 @@ export default function AboutPage() {
       <h2>Who runs {SITE_NAME}</h2>
       <p>
         {SITE_OWNER.name
-          ? `${SITE_NAME} is an independent website created and run by ${SITE_OWNER.name}${SITE_OWNER.location ? `, based in ${SITE_OWNER.location}` : ""}.`
+          ? `${SITE_NAME} is an independent website created and run by ${SITE_OWNER.name}, ${SITE_OWNER.role} based in ${SITE_OWNER.location}.`
           : `${SITE_NAME} is an independent, self-funded website.`}{" "}
         It isn&rsquo;t owned by a bank, lender or financial company, and we don&rsquo;t sell or
         recommend financial products. We built it because most calculators either hide how they work

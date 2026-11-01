@@ -66,11 +66,20 @@ export interface CanadaCarLoanInput {
   /** Annual interest rate in percent. */
   annualRate: number;
   months: number;
+  /**
+   * Saskatchewan only: the trade-in reduces the PST only if it was registered for 90+ days and
+   * PST was paid on it. Defaults to true. Ignored in other provinces.
+   */
+  tradeInPstCredit?: boolean;
 }
 
 export interface CanadaCarLoanResult {
-  /** Price minus trade-in: the amount sales tax is charged on. */
+  /** Price minus trade-in: the amount GST/HST is charged on. */
   taxableAmount: number;
+  /** Amount the provincial tax is charged on (the full price when a SK trade-in doesn't qualify). */
+  provincialTaxableAmount: number;
+  /** Provincial rate used, in percent (BC's tier depends on the full price). */
+  provincialRate: number;
   gstOrHst: number;
   provincialTax: number;
   totalTax: number;
@@ -84,8 +93,8 @@ export interface CanadaCarLoanResult {
 }
 
 /**
- * Sales tax is charged on the price minus the trade-in. The provincial rate for BC depends on
- * the vehicle's price (see lib/data/canada.ts).
+ * Sales tax is charged on the price minus the trade-in (see lib/data/canada.ts for each
+ * province's trade-in rule). BC's PST tier is set by the full price before the trade-in.
  */
 export function calculateCarLoanCanada(input: CanadaCarLoanInput): CanadaCarLoanResult | null {
   const { price, downPayment, tradeIn, province, annualRate, months } = input;
@@ -94,8 +103,11 @@ export function calculateCarLoanCanada(input: CanadaCarLoanInput): CanadaCarLoan
   if (!tax || amounts.some((n) => !Number.isFinite(n) || n < 0) || price === 0) return null;
 
   const taxableAmount = roundCents(Math.max(0, price - tradeIn));
+  const tradeInCountsForPst = tax.tradeIn !== "sk-conditional" || input.tradeInPstCredit !== false;
+  const provincialTaxableAmount = tradeInCountsForPst ? taxableAmount : roundCents(price);
+  const provincialRate = provincialVehicleRate(province, price);
   const gstOrHst = roundCents((taxableAmount * tax.gstOrHst) / 100);
-  const provincialTax = roundCents((taxableAmount * provincialVehicleRate(province, price)) / 100);
+  const provincialTax = roundCents((provincialTaxableAmount * provincialRate) / 100);
   const totalTax = roundCents(gstOrHst + provincialTax);
   const amountFinanced = roundCents(Math.max(0, price + totalTax - downPayment - tradeIn));
 
@@ -106,6 +118,8 @@ export function calculateCarLoanCanada(input: CanadaCarLoanInput): CanadaCarLoan
 
   return {
     taxableAmount,
+    provincialTaxableAmount,
+    provincialRate,
     gstOrHst,
     provincialTax,
     totalTax,

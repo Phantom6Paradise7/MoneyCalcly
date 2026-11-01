@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { NumberInput } from "@/components/ui/NumberInput";
 import { ResultCard } from "@/components/ui/ResultCard";
+import { Checkbox } from "@/components/ui/Checkbox";
 import { Select } from "@/components/ui/Select";
 import { PROVINCES, provincialVehicleRate, type ProvinceCode } from "@/lib/data/canada";
 import { calculateCarLoanCanada } from "@/lib/formulas/carLoan";
@@ -26,6 +27,8 @@ const schema = {
   prov: { type: "enum", default: "ON", values: PROVINCE_CODES },
   rate: { type: "number", default: 6.99, ...LIMITS.rate },
   months: { type: "enum", default: "72", values: ["36", "48", "60", "72", "84", "96"] },
+  // Saskatchewan only: does the trade-in qualify for the PST credit?
+  skCredit: { type: "enum", default: "yes", values: ["yes", "no"] },
 } as const;
 
 type Values = ParamValues<typeof schema>;
@@ -72,6 +75,7 @@ function CarLoanCanadaView({
         province: v.prov,
         annualRate: v.rate,
         months: Number(v.months),
+        tradeInPstCredit: v.skCredit === "yes",
       })
     : null;
   const tax = PROVINCES[v.prov];
@@ -116,6 +120,14 @@ function CarLoanCanadaView({
             onChange={(next) => onChange({ prov: next })}
             hint={`${tax.gstOrHstLabel} ${tax.gstOrHst}%${tax.provincial ? ` + ${tax.provincialLabel} ${formatPercent(provRate, { decimals: 3 })}` : ""}`}
           />
+          {tax.tradeIn === "sk-conditional" && (
+            <Checkbox
+              label="Trade-in qualifies for PST credit"
+              checked={v.skCredit === "yes"}
+              onChange={(checked) => onChange({ skCredit: checked ? "yes" : "no" })}
+              hint="In Saskatchewan, a trade-in only reduces PST if it was registered to you for at least 90 days and PST was paid on it. Untick to charge PST on the full price."
+            />
+          )}
           <div className="grid grid-cols-2 gap-3">
             <NumberInput
               label="Interest rate"
@@ -168,7 +180,10 @@ function CarLoanCanadaView({
                 {tax.provincialLabel && (
                   <div className="flex justify-between gap-4 py-2">
                     <dt className="text-zinc-600">
-                      {tax.provincialLabel} ({formatPercent(provRate, { decimals: 3 })})
+                      {tax.provincialLabel} ({formatPercent(r.provincialRate, { decimals: 3 })}
+                      {r.provincialTaxableAmount !== r.taxableAmount &&
+                        ` on ${money(r.provincialTaxableAmount, 0)}`}
+                      )
                     </dt>
                     <dd className="font-semibold text-zinc-900 tabular-nums">
                       {money(r.provincialTax)}
@@ -181,10 +196,24 @@ function CarLoanCanadaView({
                 </div>
               </dl>
             </ResultPanel>
-            <p className="text-xs leading-5 text-zinc-500">
-              Tax is on the price minus your trade-in, as on most dealer purchases. Private sales,
-              used-vehicle rules and fees (licensing, dealer fees) differ by province.
-            </p>
+            <div className="space-y-1.5 text-xs leading-5 text-zinc-500">
+              {tax.tradeIn === "assumed" && v.trade > 0 && (
+                <p className="font-medium text-zinc-700">
+                  Trade-in tax rules vary; confirm with your dealer.
+                </p>
+              )}
+              {v.prov === "BC" && (
+                <p>
+                  BC&rsquo;s PST rate is set by the full price before your trade-in. This uses
+                  dealer rates for passenger vehicles; zero-emission vehicles use a $75,000
+                  threshold for the higher rates, and private sales start at 12%.
+                </p>
+              )}
+              <p>
+                Tax is on the price minus your trade-in, as on most dealer purchases. Private sales,
+                used-vehicle rules and fees (licensing, dealer fees) differ by province.
+              </p>
+            </div>
           </>
         )
       }
