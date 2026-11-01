@@ -1,4 +1,4 @@
-# MoneyCalcly — project rules
+# ClearMoneyCalcs — project rules
 
 Free personal-finance calculator site (loans, mortgage, salary, savings, debt).
 Goal: fast, trustworthy, SEO-friendly static pages monetized with AdSense.
@@ -98,7 +98,7 @@ public/                      ads.txt, static assets
 
 ## Env vars
 
-- `NEXT_PUBLIC_SITE_URL`: canonical origin, e.g. `https://moneycalcly.com`
+- `NEXT_PUBLIC_SITE_URL`: canonical origin, e.g. `https://clearmoneycalcs.com`
 - `NEXT_PUBLIC_ADSENSE_CLIENT`: `ca-pub-XXXXXXXXXXXXXXXX` (optional). Loads the AdSense script
   (lazyOnload), adds the `google-adsense-account` meta tag and generates `/ads.txt`
   (`app/ads.txt/route.ts`; do not add a `public/ads.txt`).

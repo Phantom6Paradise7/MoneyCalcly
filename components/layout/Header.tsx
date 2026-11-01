@@ -16,7 +16,7 @@ export function Header() {
                   href={categoryPath(c.slug)}
                   className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-accent-soft hover:text-accent-strong"
                 >
-                  <Icon name={c.slug} className="size-4 text-accent" />
+                  <Icon name={c.slug} className="hidden size-4 text-accent sm:block" />
                   {c.name}
                 </Link>
               </li>

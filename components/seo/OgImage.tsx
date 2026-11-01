@@ -71,8 +71,8 @@ export function renderOgImage({
           ))}
         </div>
         <div style={{ display: "flex", fontSize: 36, fontWeight: 800 }}>
-          <span>Money</span>
-          <span style={{ color: ACCENT }}>Calcly</span>
+          <span>ClearMoney</span>
+          <span style={{ color: ACCENT }}>Calcs</span>
         </div>
       </div>
 
