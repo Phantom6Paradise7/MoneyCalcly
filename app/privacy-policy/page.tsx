@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { ContentPage } from "@/components/layout/ContentPage";
-import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, pageOpenGraph, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `How ${SITE_NAME} handles data, cookies, Google AdSense advertising and analytics.`,
   alternates: { canonical: "/privacy-policy" },
+  openGraph: pageOpenGraph("/privacy-policy", { defaultImage: true }),
 };
 
 export default function PrivacyPolicyPage() {

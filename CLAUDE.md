@@ -1,4 +1,4 @@
-# ClearMoneyCalcs — project rules
+# ClearMoney Calcs — project rules
 
 Free personal-finance calculator site (loans, mortgage, salary, savings, debt).
 Goal: fast, trustworthy, SEO-friendly static pages monetized with AdSense.

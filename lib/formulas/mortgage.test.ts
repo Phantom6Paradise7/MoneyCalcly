@@ -41,7 +41,7 @@ describe("calculateMortgage", () => {
     expect(r?.totalMonthly).toBeCloseTo(2022.62 + 400 + 150 + 100, 2);
     expect(r?.loanAmount).toBe(320_000);
     expect(r?.downPaymentPercent).toBe(20);
-    expect(r?.totalInterest).toBeCloseTo(408_142.36, 1);
+    expect(r?.totalInterest).toBe(408_140.64);
   });
 
   it("finds the month PMI reaches 78% loan-to-value", () => {

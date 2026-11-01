@@ -20,8 +20,10 @@ export interface AmortizationYear {
   months: AmortizationRow[];
 }
 
-/** Balance below this counts as paid off (absorbs floating-point drift). */
-const EPSILON = 1e-6;
+/** Rounds to whole cents, the way lenders state payments and interest. */
+export function roundCents(n: number): number {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
 
 export function isValidLoan(principal: number, annualRate: number, months: number): boolean {
   return (
@@ -35,8 +37,8 @@ export function isValidLoan(principal: number, annualRate: number, months: numbe
 }
 
 /**
- * Standard amortization formula: M = P · r / (1 − (1 + r)^−n), with r = annual rate / 12.
- * At 0% interest the payment is simply P / n.
+ * Standard amortization formula: M = P · r / (1 − (1 + r)^−n), with r = annual rate / 12,
+ * rounded to the cent like a lender's stated payment. At 0% interest it is simply P / n.
  */
 export function calculateMonthlyPayment(
   principal: number,
@@ -45,16 +47,22 @@ export function calculateMonthlyPayment(
 ): number {
   if (!isValidLoan(principal, annualRate, months)) return NaN;
   const r = annualRate / 100 / 12;
-  if (r === 0) return principal / months;
-  return (principal * r) / (1 - Math.pow(1 + r, -months));
+  if (r === 0) return roundCents(principal / months);
+  return roundCents((principal * r) / (1 - Math.pow(1 + r, -months)));
 }
 
+/** Sum of the schedule's interest, so it always matches the amortization table to the cent. */
 export function totalInterest(principal: number, annualRate: number, months: number): number {
-  const payment = calculateMonthlyPayment(principal, annualRate, months);
-  if (Number.isNaN(payment)) return NaN;
-  return Math.max(0, payment * months - principal);
+  if (!isValidLoan(principal, annualRate, months)) return NaN;
+  return roundCents(
+    amortizationSchedule(principal, annualRate, months).reduce((s, row) => s + row.interest, 0),
+  );
 }
 
+/**
+ * Month-by-month schedule in whole cents: the rounded payment, interest rounded each month,
+ * and a final payment adjusted so the balance ends at exactly 0. Totals therefore add up.
+ */
 export function amortizationSchedule(
   principal: number,
   annualRate: number,
@@ -64,16 +72,15 @@ export function amortizationSchedule(
   if (Number.isNaN(payment)) return [];
   const r = annualRate / 100 / 12;
   const rows: AmortizationRow[] = [];
-  let balance = principal;
+  let balance = roundCents(principal);
   for (let month = 1; month <= months; month++) {
-    const interest = balance * r;
-    // The last payment clears whatever is left, so the schedule always ends at exactly 0.
-    const principalPaid = month === months ? balance : payment - interest;
-    balance = Math.max(0, balance - principalPaid);
-    if (balance < EPSILON) balance = 0;
+    const interest = roundCents(balance * r);
+    const principalPaid =
+      month === months ? balance : Math.min(balance, roundCents(payment - interest));
+    balance = roundCents(balance - principalPaid);
     rows.push({
       month,
-      payment: principalPaid + interest,
+      payment: roundCents(principalPaid + interest),
       principal: principalPaid,
       interest,
       balance,
@@ -92,9 +99,10 @@ export function yearlySummary(schedule: AmortizationRow[]): AmortizationYear[] {
       y = { year, payment: 0, principal: 0, interest: 0, balance: 0, months: [] };
       years.push(y);
     }
-    y.payment += row.payment;
-    y.principal += row.principal;
-    y.interest += row.interest;
+    // Rounded as they accumulate so yearly totals equal the sum of the cent rows exactly.
+    y.payment = roundCents(y.payment + row.payment);
+    y.principal = roundCents(y.principal + row.principal);
+    y.interest = roundCents(y.interest + row.interest);
     y.balance = row.balance;
     y.months.push(row);
   }

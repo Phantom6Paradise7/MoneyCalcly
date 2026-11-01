@@ -4,7 +4,7 @@ import { ToolCard } from "@/components/layout/ToolCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { calculateMonthlyPayment, totalInterest } from "@/lib/formulas/loan";
-import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import {
   categoryPath,
   getActiveCategories,
@@ -16,6 +16,10 @@ import { formatCurrency } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  openGraph: pageOpenGraph("/", {
+    title: `${SITE_NAME}: Free Money Calculators`,
+    description: SITE_DESCRIPTION,
+  }),
 };
 
 const trustPoints = ["100% free", "No sign-up", "Nothing you type is stored"];

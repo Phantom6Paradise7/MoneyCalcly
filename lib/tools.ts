@@ -18,7 +18,7 @@ export interface Tool {
   category: CategorySlug;
   /** Page H1 and card title, e.g. "Loan Calculator". */
   name: string;
-  /** <title> without the site name; keep under ~60 characters with it. */
+  /** <title> without the site name; with " | <site name>" it must stay ≤ 60 characters. */
   metaTitle: string;
   /** Meta description and card blurb; ~140-160 characters. */
   description: string;
@@ -72,7 +72,7 @@ export const tools: readonly Tool[] = [
     slug: "loan-calculator",
     category: "loans",
     name: "Loan Calculator",
-    metaTitle: "Loan Calculator: Monthly Payment & Amortization",
+    metaTitle: "Loan Calculator: Payment & Amortization",
     description:
       "Calculate your monthly loan payment, total interest and full amortization schedule. Free loan calculator for any amount, rate and term.",
     intro:
@@ -86,7 +86,7 @@ export const tools: readonly Tool[] = [
     slug: "mortgage-calculator",
     category: "mortgage",
     name: "Mortgage Calculator",
-    metaTitle: "Mortgage Calculator with Taxes, Insurance & PMI",
+    metaTitle: "Mortgage Calculator with Taxes & PMI",
     description:
       "Estimate your monthly mortgage payment with property tax, home insurance, PMI and HOA dues. See the full breakdown and amortization schedule.",
     intro:
@@ -100,7 +100,7 @@ export const tools: readonly Tool[] = [
     slug: "car-loan-calculator",
     category: "loans",
     name: "Car Loan Calculator",
-    metaTitle: "Car Loan Calculator with Sales Tax & Trade-In",
+    metaTitle: "Car Loan Calculator with Tax & Trade-In",
     description:
       "Work out your monthly car payment including sales tax, down payment and trade-in value. See total interest, total cost and the amortization schedule.",
     intro:
@@ -114,7 +114,7 @@ export const tools: readonly Tool[] = [
     slug: "compound-interest-calculator",
     category: "savings",
     name: "Compound Interest Calculator",
-    metaTitle: "Compound Interest Calculator with Monthly Deposits",
+    metaTitle: "Compound Interest Calculator & Chart",
     description:
       "See how your savings grow with compound interest and regular monthly contributions. Compare yearly, monthly and daily compounding with a year-by-year chart.",
     intro:
@@ -128,7 +128,7 @@ export const tools: readonly Tool[] = [
     slug: "savings-goal-calculator",
     category: "savings",
     name: "Savings Goal Calculator",
-    metaTitle: "Savings Goal Calculator: How Much to Save Monthly",
+    metaTitle: "Savings Goal Calculator: Monthly Savings",
     description:
       "Find out how much you need to save each month to reach a savings goal by a target date, including the interest your savings earn along the way.",
     intro:
@@ -142,7 +142,7 @@ export const tools: readonly Tool[] = [
     slug: "inflation-calculator",
     category: "savings",
     name: "Inflation Calculator",
-    metaTitle: "Inflation Calculator: Future Cost & Purchasing Power",
+    metaTitle: "Inflation Calculator: Purchasing Power",
     description:
       "Estimate what today's prices will cost in the future and how much purchasing power your money loses, using an inflation rate you choose.",
     intro:
@@ -156,7 +156,7 @@ export const tools: readonly Tool[] = [
     slug: "salary-to-hourly-calculator",
     category: "salary",
     name: "Salary to Hourly Calculator",
-    metaTitle: "Salary to Hourly Calculator: Convert Annual Pay",
+    metaTitle: "Salary to Hourly Wage Calculator",
     description:
       "Convert an annual salary to an hourly wage, plus daily, weekly, bi-weekly and monthly pay. Includes your hours, paid weeks and paid days off.",
     intro:
@@ -170,7 +170,7 @@ export const tools: readonly Tool[] = [
     slug: "hourly-to-salary-calculator",
     category: "salary",
     name: "Hourly to Salary Calculator",
-    metaTitle: "Hourly to Salary Calculator: Annual Pay From Wage",
+    metaTitle: "Hourly to Annual Salary Calculator",
     description:
       "Convert an hourly wage to annual salary and see daily, weekly, bi-weekly and monthly pay, plus what your paid time off is worth.",
     intro:
@@ -184,7 +184,7 @@ export const tools: readonly Tool[] = [
     slug: "overtime-calculator",
     category: "salary",
     name: "Overtime Calculator",
-    metaTitle: "Overtime Calculator: Time and a Half & Double Time",
+    metaTitle: "Overtime Pay Calculator: 1.5x & 2x",
     description:
       "Calculate overtime pay at time and a half or double time. See your overtime rate, regular pay, overtime pay and total pay for the period.",
     intro:
@@ -198,7 +198,7 @@ export const tools: readonly Tool[] = [
     slug: "raise-calculator",
     category: "salary",
     name: "Raise Calculator",
-    metaTitle: "Raise Calculator: New Salary After a Pay Raise",
+    metaTitle: "Raise Calculator: New Salary After Raise",
     description:
       "Work out your new salary after a raise by percentage or dollar amount, and see how much more you'll earn per year, month and paycheck.",
     intro:

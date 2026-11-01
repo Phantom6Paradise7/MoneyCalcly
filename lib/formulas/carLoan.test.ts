@@ -17,8 +17,8 @@ describe("calculateCarLoan", () => {
     expect(r?.salesTax).toBe(1_620);
     expect(r?.amountFinanced).toBe(23_620);
     expect(r?.monthlyPayment).toBeCloseTo(467.7, 2);
-    expect(r?.totalInterest).toBeCloseTo(4_442.26, 1);
-    expect(r?.totalCost).toBeCloseTo(41_062.26, 1);
+    expect(r?.totalInterest).toBe(4_442.3);
+    expect(r?.totalCost).toBeCloseTo(41_062.3, 6);
   });
 
   it("can tax the full price instead", () => {

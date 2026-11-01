@@ -18,13 +18,15 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
     <Link
       href="/"
       aria-label={`${SITE_NAME} home`}
-      className={`flex items-center gap-2.5 text-lg font-bold tracking-tight ${
-        inverted ? "text-white" : "text-zinc-900"
-      }`}
+      className="flex items-center gap-2.5 text-lg tracking-tight"
     >
       <LogoMark />
+      {/* "ClearMoney" carries the brand (bold, accent); "Calcs" is the lighter descriptor. */}
       <span>
-        ClearMoney<span className={inverted ? "text-teal-300" : "text-accent"}>Calcs</span>
+        <span className={`font-bold ${inverted ? "text-teal-300" : "text-accent"}`}>
+          ClearMoney
+        </span>{" "}
+        <span className={`font-normal ${inverted ? "text-zinc-300" : "text-zinc-600"}`}>Calcs</span>
       </span>
     </Link>
   );

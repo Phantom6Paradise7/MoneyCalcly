@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/layout/ContentPage";
-import { SITE_NAME } from "@/lib/site";
+import { pageOpenGraph, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
   description: `Why ${SITE_NAME} exists, how our calculators work and how we keep them accurate.`,
   alternates: { canonical: "/about" },
+  openGraph: pageOpenGraph("/about", { defaultImage: true }),
 };
 
 export default function AboutPage() {

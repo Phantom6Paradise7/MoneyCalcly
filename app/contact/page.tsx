@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/layout/ContentPage";
-import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, pageOpenGraph, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description: `Contact ${SITE_NAME} to report a problem, suggest a calculator or ask a question.`,
   alternates: { canonical: "/contact" },
+  openGraph: pageOpenGraph("/contact", { defaultImage: true }),
 };
 
 export default function ContactPage() {

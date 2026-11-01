@@ -9,7 +9,7 @@ import { ToolCard } from "@/components/layout/ToolCard";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { guides } from "@/content/guides";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, SITE_NAME } from "@/lib/site";
 import {
   categoryPath,
   getCategory,
@@ -34,12 +34,10 @@ export async function generateMetadata({
     title: tool.metaTitle,
     description: tool.description,
     alternates: { canonical: toolPath(tool) },
-    openGraph: {
-      type: "website",
+    openGraph: pageOpenGraph(toolPath(tool), {
       title: tool.metaTitle,
       description: tool.description,
-      url: toolPath(tool),
-    },
+    }),
   };
 }
 

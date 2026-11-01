@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { ToolCard } from "@/components/layout/ToolCard";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph } from "@/lib/site";
 import {
   type Category,
   categoryPath,
@@ -25,11 +25,12 @@ export async function generateMetadata({ params }: PageProps<"/[category]">): Pr
   const category = findActiveCategory((await params).category);
   if (!category) return {};
   const title = category.title;
+  const description = `Free ${category.name.toLowerCase()} calculators. ${category.description}`;
   return {
     title,
-    description: `Free ${category.name.toLowerCase()} calculators. ${category.description}`,
+    description,
     alternates: { canonical: categoryPath(category.slug) },
-    openGraph: { title, url: categoryPath(category.slug) },
+    openGraph: pageOpenGraph(categoryPath(category.slug), { title, description }),
   };
 }
 

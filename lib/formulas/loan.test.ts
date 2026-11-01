@@ -39,9 +39,9 @@ describe("calculateMonthlyPayment", () => {
 });
 
 describe("totalInterest", () => {
-  it("matches payment × months − principal", () => {
-    expect(totalInterest(200_000, 6, 360)).toBeCloseTo(231_676.38, 1);
-    expect(totalInterest(20_000, 7, 60)).toBeCloseTo(3_761.44, 1);
+  it("is the schedule interest in whole cents (final payment adjusted)", () => {
+    expect(totalInterest(200_000, 6, 360)).toBe(231_677.04);
+    expect(totalInterest(20_000, 7, 60)).toBe(3_761.48);
   });
 
   it("is zero at 0% and NaN for invalid input", () => {
@@ -61,8 +61,8 @@ describe("amortizationSchedule", () => {
   it("splits the first payment correctly", () => {
     const first = schedule[0];
     expect(first.interest).toBeCloseTo(116.67, 2);
-    expect(first.principal).toBeCloseTo(279.36, 2);
-    expect(first.balance).toBeCloseTo(19_720.64, 2);
+    expect(first.principal).toBe(279.35);
+    expect(first.balance).toBe(19_720.65);
   });
 
   it("repays exactly the principal and the total interest", () => {
@@ -91,7 +91,34 @@ describe("yearlySummary", () => {
 
   it("matches the end-of-year-1 balance of the monthly schedule", () => {
     const years = yearlySummary(amortizationSchedule(20_000, 7, 60));
-    expect(years[0].balance).toBeCloseTo(16_538.04, 2);
+    expect(years[0].balance).toBe(16_538.1);
     expect(years[0].interest + years[0].principal).toBeCloseTo(years[0].payment, 6);
+  });
+});
+
+describe("rounding", () => {
+  const cents = (n: number) => Math.round(n * 100);
+
+  it("pays the rounded payment every month except an adjusted final one", () => {
+    const rows = amortizationSchedule(20_000, 7, 60);
+    expect(rows.slice(0, -1).every((r) => r.payment === 396.02)).toBe(true);
+    expect(rows.at(-1)?.payment).toBe(396.3);
+  });
+
+  it("keeps every row in whole cents and principal + interest = payment", () => {
+    for (const r of amortizationSchedule(320_000, 6.5, 360)) {
+      expect(cents(r.interest) / 100).toBe(r.interest);
+      expect(cents(r.principal) + cents(r.interest)).toBe(cents(r.payment));
+    }
+  });
+
+  it("makes yearly totals add up exactly to the loan and the total interest", () => {
+    const years = yearlySummary(amortizationSchedule(10_000, 5, 36));
+    expect(years[0].payment).toBe(3_596.52);
+    expect(cents(years[0].principal) + cents(years[0].interest)).toBe(cents(years[0].payment));
+    const principal = years.reduce((s, y) => s + cents(y.principal), 0);
+    const interest = years.reduce((s, y) => s + cents(y.interest), 0);
+    expect(principal).toBe(cents(10_000));
+    expect(interest).toBe(cents(totalInterest(10_000, 5, 36)));
   });
 });

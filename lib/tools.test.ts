@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SITE_NAME } from "./site";
 import { categories, getActiveCategories, getToolInCategory, toolPath, tools } from "./tools";
 
 // Guards the registry against typos as it grows.
@@ -24,6 +25,13 @@ describe("tool registry", () => {
         expect(slugs.has(r), `${t.slug} → ${r}`).toBe(true);
         expect(r).not.toBe(t.slug);
       }
+    }
+  });
+
+  it("keeps every full page title at 60 characters or less", () => {
+    for (const t of tools) {
+      const title = `${t.metaTitle} | ${SITE_NAME}`;
+      expect(title.length, title).toBeLessThanOrEqual(60);
     }
   });
 

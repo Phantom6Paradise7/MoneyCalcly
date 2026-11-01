@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/layout/ContentPage";
-import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, pageOpenGraph, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: `The terms for using ${SITE_NAME} calculators and content, including our disclaimer.`,
   alternates: { canonical: "/terms" },
+  openGraph: pageOpenGraph("/terms", { defaultImage: true }),
 };
 
 export default function TermsPage() {
