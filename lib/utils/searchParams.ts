@@ -2,12 +2,18 @@
 
 export type ParamSpec =
   | { type: "number"; default: number; min?: number; max?: number }
-  | { type: "enum"; default: string; values: readonly string[] };
+  | { type: "enum"; default: string; values: readonly string[] }
+  /** Free text that must match `pattern` (e.g. a "YYYY-MM" date). */
+  | { type: "string"; default: string; pattern: RegExp };
 
 export type ParamSchema = Record<string, ParamSpec>;
 
 export type ParamValues<S extends ParamSchema> = {
-  [K in keyof S]: S[K] extends { type: "enum"; values: readonly (infer V)[] } ? V : number;
+  [K in keyof S]: S[K] extends { type: "enum"; values: readonly (infer V)[] }
+    ? V
+    : S[K] extends { type: "string" }
+      ? string
+      : number;
 };
 
 interface ReadableParams {
@@ -37,7 +43,9 @@ export function readParams<S extends ParamSchema>(
         (spec.min === undefined || n >= spec.min) &&
         (spec.max === undefined || n <= spec.max);
       if (inRange) out[key] = n;
-    } else if (spec.values.includes(raw)) {
+    } else if (spec.type === "enum") {
+      if (spec.values.includes(raw)) out[key] = raw;
+    } else if (spec.pattern.test(raw)) {
       out[key] = raw;
     }
   }

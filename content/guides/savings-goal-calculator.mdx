@@ -1,0 +1,111 @@
+export const faqs = [
+  {
+    question: "How much should I save each month?",
+    answer:
+      "Enough to reach your goal on time without straining your budget. Enter your goal, what you've saved and a target date, and the calculator shows the exact monthly amount. If it's too high, try a later date or a smaller first goal.",
+  },
+  {
+    question: "Does the calculator include interest?",
+    answer:
+      "Yes. It assumes your savings earn the rate you enter, compounded monthly, and that you deposit at the end of each month. Interest reduces how much you need to put in yourself. Enter 0% if the money will sit in cash or a non-interest account.",
+  },
+  {
+    question: "What if my current savings already cover the goal?",
+    answer:
+      "If your current savings will grow to the goal by the target date on their own, the required monthly saving is $0 and the calculator tells you how much they will reach.",
+  },
+  {
+    question: "Where should I keep money for a savings goal?",
+    answer:
+      "For goals a few years away, many people use savings accounts, money market accounts or certificates of deposit, which aim to protect the balance rather than chase high returns. Money you may need soon is usually kept out of investments that can fall in value.",
+  },
+  {
+    question: "Should I account for inflation?",
+    answer:
+      "For long-term goals, yes. If you're saving for something that will cost more in the future, such as a car or a home deposit, raise your goal to the expected future price. Our inflation calculator can estimate it.",
+  },
+  {
+    question: "What happens if the interest rate changes?",
+    answer:
+      "Savings rates can go up or down. If the rate falls, you'll need to save a little more to stay on track, and if it rises, a little less. Recheck the calculator every few months with your current balance and rate.",
+  },
+];
+
+## How to use this savings goal calculator
+
+1. **Savings goal**: the amount you want to have, such as an emergency fund, a home deposit or a car.
+2. **Current savings**: what you've already put aside for this goal.
+3. **Annual interest rate**: the rate your savings account pays. Use 0 if the money won't earn interest.
+4. **Target date**: the month you want to reach the goal.
+
+You'll see the amount to save each month, the total you'll deposit, how much interest you'll earn, and what your current savings would grow to on their own.
+
+## How the monthly saving is calculated
+
+Your current savings grow with interest until the target date. Whatever they don't cover is the **shortfall**, and the calculator finds the equal monthly deposit that closes it, with each deposit also earning interest from the month after it's made.
+
+<Callout type="formula" title="Required monthly saving">
+
+**PMT = (Goal − Current × (1 + i)<sup>n</sup>) × i ÷ ((1 + i)<sup>n</sup> − 1)**
+
+- **i** is the monthly rate: the annual rate ÷ 12
+- **n** is the number of months until the target date
+- At 0% interest, it's simply (Goal − Current) ÷ n
+
+</Callout>
+
+### Worked example
+
+<Callout type="example" title="$30,000 goal, $5,000 saved, 4.5% interest, 48 months">
+
+- Monthly rate: 0.045 ÷ 12 = 0.00375
+- Your $5,000 grows to about $5,984 over 48 months on its own
+- Monthly saving needed: **$457.59**
+- Total you deposit: 48 × $457.59 ≈ **$21,964**
+- Interest earned along the way: about **$3,036**
+
+</Callout>
+
+Interest covers about $3,036 of the $25,000 gap, so you need to deposit about $21,964 rather than the full $25,000.
+
+## How your deadline changes the amount
+
+The same $30,000 goal with $5,000 saved and a 4.5% rate needs very different monthly amounts depending on the deadline:
+
+| Time to goal | Monthly saving |
+| ------------ | -------------- |
+| 36 months    | $631.17        |
+| 48 months    | $457.59        |
+| 60 months    | $353.58        |
+
+Adding one year to a three-year plan lowers the monthly amount by about $174. If the required amount doesn't fit your budget, a later target date is often the easiest lever, followed by a smaller first milestone.
+
+## Tips to reach your goal faster
+
+- **Automate it.** Schedule a transfer for the day after payday so the money moves before you can spend it.
+- **Keep the goal separate.** A dedicated account makes progress visible and reduces the temptation to dip in.
+- **Earn a competitive rate.** Compare savings accounts by APY; a higher rate means you deposit less to hit the same goal.
+- **Use windfalls.** Putting part of a tax refund, bonus or gift toward the goal can cut months off the timeline.
+- **Break big goals into milestones.** Reaching $5,000 first, then $10,000, keeps motivation up on long plans.
+- **Recalculate regularly.** Update your balance and rate every few months to see whether you're ahead or behind.
+
+<Callout type="tip" title="Saving for something that will cost more later?">
+
+Prices tend to rise over time. For goals several years away, estimate the future price with the inflation calculator and use that as your goal, so the money you save still buys what you planned.
+
+</Callout>
+
+## Setting the right goal amount
+
+A goal is easier to reach when the number is specific and the reason is clear. A few common examples:
+
+- **Emergency fund.** Add up your essential monthly costs (housing, food, utilities, transport, insurance and minimum debt payments) and multiply by the number of months you want covered. Many financial planners suggest several months of essential expenses.
+- **Home deposit.** Start from the price range you're considering and the down payment percentage your lender requires, then add an estimate for closing costs.
+- **Car.** Decide whether you're paying cash or making a down payment on a loan; the car loan calculator shows how a bigger down payment lowers the monthly cost.
+- **Travel or a big purchase.** Get a current quote and add a margin for price changes.
+
+If you're saving for more than one goal, run the calculator for each and add up the monthly amounts to see whether the total fits your budget. If it doesn't, decide which goal comes first instead of spreading too little across all of them.
+
+## What this calculator doesn't include
+
+The result assumes a constant interest rate, monthly compounding and an equal deposit at the end of every month until the target month. It does not include taxes on interest, account fees, withdrawals or changes to the savings rate. Investments that can fall in value don't behave like a fixed rate, so for money you'll need by a specific date, the calculator works best with savings products that pay a stated rate.

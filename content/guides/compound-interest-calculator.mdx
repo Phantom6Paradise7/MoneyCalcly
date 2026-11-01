@@ -1,0 +1,111 @@
+export const faqs = [
+  {
+    question: "What is compound interest?",
+    answer:
+      "Compound interest is interest earned on both your original money and the interest it has already earned. Each time interest is added to your balance, the next round of interest is calculated on a slightly larger amount, so growth speeds up over time.",
+  },
+  {
+    question: "How often is interest compounded?",
+    answer:
+      "It depends on the account. Many savings accounts compound daily or monthly, while some bonds and certificates compound yearly. The more often interest compounds at the same stated rate, the more you earn, although the difference between monthly and daily compounding is small.",
+  },
+  {
+    question: "What is the difference between APR and APY?",
+    answer:
+      "APR is the stated annual rate before compounding. APY (annual percentage yield) includes the effect of compounding over a year, so it is the better number for comparing savings accounts. If your bank quotes an APY, enter it with yearly compounding for the most accurate result.",
+  },
+  {
+    question: "Does this calculator include taxes or inflation?",
+    answer:
+      "No. Interest may be taxable depending on the account and where you live, and inflation reduces what your future balance will buy. Use our inflation calculator to see what a future amount is worth in today's money.",
+  },
+  {
+    question: "Can I use this for stock market investments?",
+    answer:
+      "You can use it to explore scenarios, but investment returns are not fixed. Stocks and funds rise and fall, and past returns do not guarantee future results. Treat the rate as an assumption and try several rates to see a range of outcomes.",
+  },
+  {
+    question: "When are monthly contributions added?",
+    answer:
+      "This calculator adds each contribution at the end of the month, so a new deposit starts earning interest the following month. If you deposit at the start of each month, your actual balance will be slightly higher.",
+  },
+];
+
+## How to use this compound interest calculator
+
+1. **Initial amount**: what you're starting with today (it can be 0).
+2. **Monthly contribution**: how much you'll add at the end of every month.
+3. **Annual interest rate**: the rate your account pays, or the return you want to assume.
+4. **Years**: how long the money will grow.
+5. **Compounding frequency**: how often interest is added to the balance: yearly, monthly or daily.
+
+The results show your final balance, the total you put in, and the interest earned. The chart below shows each year's balance split between your contributions and interest; select "View as table" for the exact numbers.
+
+## How compound interest works
+
+With **simple interest**, you earn interest only on your original deposit. With **compound interest**, the interest you earn is added to your balance and then earns interest itself. Early on the difference is small, but over long periods it becomes the main driver of growth. That's why the interest segment in the chart grows faster each year.
+
+<Callout type="formula" title="Compound interest formula (one deposit)">
+
+**A = P × (1 + r/n)<sup>n × t</sup>**
+
+- **A** is the final amount, **P** the starting amount
+- **r** is the annual rate as a decimal (5% = 0.05)
+- **n** is the number of times interest compounds per year (1, 12 or 365)
+- **t** is the number of years
+
+</Callout>
+
+With regular monthly contributions, each deposit grows for the months that remain. The calculator works month by month: it converts the annual rate into the equivalent monthly rate for your compounding frequency, applies it to the balance, then adds your contribution.
+
+### Worked example
+
+<Callout type="example" title="$10,000 plus $200 a month at 7% for 20 years, compounded monthly">
+
+- Your contributions: $10,000 + $200 × 240 months = **$58,000**
+- Final balance: **$144,572.72**
+- Interest earned: $144,572.72 − $58,000 = **$86,572.72**
+
+</Callout>
+
+In this example, interest ends up being more than half of the final balance. Without the monthly $200, the same $10,000 would grow to about $40,387 over 20 years: regular saving and time together do most of the work.
+
+## Why time matters more than you think
+
+Keep the same $10,000 start, $200 a month and 7% rate, and change only the number of years:
+
+| Years | Final balance | Your contributions |
+| ----- | ------------- | ------------------ |
+| 10    | $54,713.58    | $34,000            |
+| 20    | $144,572.72   | $58,000            |
+| 30    | $325,159.17   | $82,000            |
+
+Going from 20 to 30 years adds $24,000 of contributions but more than doubles the balance. Starting earlier, even with smaller amounts, is one of the most effective things a saver can do.
+
+## Does compounding frequency matter?
+
+It does, but less than people expect. Here is **$10,000 at 5% for 10 years** with no extra deposits:
+
+- Compounded yearly: **$16,288.95**
+- Compounded monthly: **$16,470.09**
+- Compounded daily: **$16,486.65**
+
+Moving from yearly to monthly compounding adds about $181; from monthly to daily, only about $17 more. The interest rate and the length of time matter far more than the frequency.
+
+<Callout type="tip" title="The rule of 72">
+
+For a quick estimate of how long money takes to double, divide 72 by the annual rate. At 6%, money doubles in roughly 72 ÷ 6 = 12 years. It's an approximation that works best for rates between about 4% and 12%.
+
+</Callout>
+
+## How to make compound interest work for you
+
+- **Start early.** The longer money compounds, the bigger the interest share becomes.
+- **Contribute regularly.** Automatic monthly transfers keep the balance growing even when you forget about it.
+- **Compare rates using APY.** For savings accounts, the annual percentage yield already includes compounding, so it's the fairest comparison.
+- **Leave interest in the account.** Withdrawing interest turns compound growth back into simple interest.
+- **Watch fees.** An annual fee is effectively a lower rate and compounds against you in the same way.
+
+## What this calculator doesn't include
+
+The result assumes a constant interest rate, deposits at the end of each month and no withdrawals. Real savings rates change over time, investment returns vary from year to year, and taxes or account fees reduce what you keep. Inflation also lowers what your future balance will buy, so a large number decades from now is worth less in today's money. Use the calculator to compare scenarios, not as a promise of future value.

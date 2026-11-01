@@ -11,4 +11,13 @@ export const calculators: Record<string, ComponentType> = {
   "car-loan-calculator": dynamic(() =>
     import("./CarLoanCalculator").then((m) => m.CarLoanCalculator),
   ),
+  "compound-interest-calculator": dynamic(() =>
+    import("./CompoundInterestCalculator").then((m) => m.CompoundInterestCalculator),
+  ),
+  "savings-goal-calculator": dynamic(() =>
+    import("./SavingsGoalCalculator").then((m) => m.SavingsGoalCalculator),
+  ),
+  "inflation-calculator": dynamic(() =>
+    import("./InflationCalculator").then((m) => m.InflationCalculator),
+  ),
 };

@@ -79,7 +79,7 @@ export const tools: readonly Tool[] = [
       "Enter a loan amount, interest rate and term to see your monthly payment, how much interest you'll pay in total, and how each payment splits between principal and interest over the life of the loan.",
     methodology:
       "Uses the standard amortization formula for fixed-rate loans with monthly payments and monthly compounding. Fees, insurance and taxes are not included.",
-    related: ["car-loan-calculator", "mortgage-calculator"],
+    related: ["car-loan-calculator", "mortgage-calculator", "compound-interest-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -93,7 +93,7 @@ export const tools: readonly Tool[] = [
       "Enter the home price, your down payment and the interest rate to see your full monthly housing payment: principal and interest plus property tax, insurance, PMI and HOA dues, with a year-by-year amortization schedule.",
     methodology:
       "Principal and interest use the standard fixed-rate amortization formula with monthly compounding. Yearly tax, insurance, PMI and HOA amounts are divided by 12. The PMI end date assumes automatic cancellation at 78% of the original home price. Closing costs are not included.",
-    related: ["loan-calculator", "car-loan-calculator"],
+    related: ["loan-calculator", "car-loan-calculator", "savings-goal-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -107,7 +107,49 @@ export const tools: readonly Tool[] = [
       "Enter the vehicle price, your down payment, trade-in value, sales tax and APR to see your monthly car payment, how much you'll finance, the total interest and what the car really costs you over the loan.",
     methodology:
       "Amount financed = price + sales tax − down payment − trade-in. The payment uses the standard fixed-rate amortization formula with monthly compounding. Registration, title, dealer fees and add-ons are not included.",
-    related: ["loan-calculator", "mortgage-calculator"],
+    related: ["loan-calculator", "mortgage-calculator", "savings-goal-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "compound-interest-calculator",
+    category: "savings",
+    name: "Compound Interest Calculator",
+    metaTitle: "Compound Interest Calculator with Monthly Deposits",
+    description:
+      "See how your savings grow with compound interest and regular monthly contributions. Compare yearly, monthly and daily compounding with a year-by-year chart.",
+    intro:
+      "Enter a starting amount, a monthly contribution, an interest rate and a number of years to see your final balance, how much of it is interest, and how your money grows year by year.",
+    methodology:
+      "Interest compounds at the chosen frequency, converted to an equivalent monthly rate. Contributions are added at the end of each month. The rate is assumed constant; taxes, fees and inflation are not included.",
+    related: ["savings-goal-calculator", "inflation-calculator", "loan-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "savings-goal-calculator",
+    category: "savings",
+    name: "Savings Goal Calculator",
+    metaTitle: "Savings Goal Calculator: How Much to Save Monthly",
+    description:
+      "Find out how much you need to save each month to reach a savings goal by a target date, including the interest your savings earn along the way.",
+    intro:
+      "Enter your goal, what you've already saved, your savings rate and a target date to see the monthly amount you need to put aside, how much you'll deposit in total and how much interest helps.",
+    methodology:
+      "Assumes monthly compounding at a constant rate and a deposit at the end of each month until the target month. Taxes on interest and changes in the rate are not included.",
+    related: ["compound-interest-calculator", "inflation-calculator", "mortgage-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "inflation-calculator",
+    category: "savings",
+    name: "Inflation Calculator",
+    metaTitle: "Inflation Calculator: Future Cost & Purchasing Power",
+    description:
+      "Estimate what today's prices will cost in the future and how much purchasing power your money loses, using an inflation rate you choose.",
+    intro:
+      "Enter an amount, the inflation rate you expect and a number of years to see what the same spending will cost in the future, and what your money will be worth in today's dollars.",
+    methodology:
+      "Applies one constant annual inflation rate that you choose: future cost = amount × (1 + rate)^years and purchasing power = amount ÷ (1 + rate)^years. It does not use historical CPI data.",
+    related: ["compound-interest-calculator", "savings-goal-calculator", "loan-calculator"],
     updated: "2026-11-01",
   },
 ];

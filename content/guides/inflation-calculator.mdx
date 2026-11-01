@@ -1,0 +1,115 @@
+export const faqs = [
+  {
+    question: "What inflation rate should I use?",
+    answer:
+      "It's your assumption about the future, so there is no single right answer. Many people try a few rates, such as 2%, 3% and 4%, to see a range. If your central bank publishes an inflation target, that can be a reasonable starting point, but actual inflation often differs from the target.",
+  },
+  {
+    question: "Does this calculator use historical CPI data?",
+    answer:
+      "No. It applies one constant rate that you choose to every year. To see how much prices actually changed in the past, use your national statistics office's official CPI data, such as the US Bureau of Labor Statistics CPI calculator.",
+  },
+  {
+    question: "What is purchasing power?",
+    answer:
+      "Purchasing power is how much a given amount of money can buy. When prices rise, each dollar buys less, so the purchasing power of money held in cash falls. The calculator shows it in today's dollars to make the loss easy to see.",
+  },
+  {
+    question: "Why are future cost and purchasing power different numbers?",
+    answer:
+      "They answer two sides of the same question. Future cost shows how many future dollars you'd need to buy what your amount buys today. Purchasing power shows what your amount will buy in the future, expressed in today's dollars.",
+  },
+  {
+    question: "How can I protect my savings from inflation?",
+    answer:
+      "Aim for savings and investments whose returns at least keep pace with inflation over time. Cash in a low-interest account loses purchasing power when inflation is higher than the interest rate. Inflation-linked bonds exist in some countries for this purpose.",
+  },
+  {
+    question: "Can inflation be negative?",
+    answer:
+      "Yes. A general fall in prices is called deflation. Enter a negative rate to model it: future costs come out lower than today's and the purchasing power of money rises.",
+  },
+];
+
+## How to use this inflation calculator
+
+1. **Amount today**: a price, a budget, or an amount of savings in today's dollars.
+2. **Expected inflation rate**: the yearly rate you want to assume. This is your own choice; the calculator does not use historical data.
+3. **Years from now**: how far ahead to look.
+
+You'll see two results. **Future cost** is what the same spending will cost after that many years. **Purchasing power** is what your amount will buy then, expressed in today's dollars. The chart shows purchasing power falling year by year, and the table lists both numbers for every year.
+
+## What inflation means for your money
+
+Inflation is the general rise in prices over time. When prices rise, each dollar buys a little less than before. Money kept as cash keeps the same number on it but quietly loses value. For long-term plans, such as retirement, education or a home, that matters as much as how much you save.
+
+## How the calculation works
+
+<Callout type="formula" title="Inflation formulas">
+
+**Future cost = Amount × (1 + r)<sup>t</sup>**
+
+**Purchasing power = Amount ÷ (1 + r)<sup>t</sup>**
+
+- **r** is the annual inflation rate as a decimal (3% = 0.03)
+- **t** is the number of years
+
+</Callout>
+
+Inflation compounds just like interest: each year's price rise applies to prices that have already risen. That's why the effect over decades is larger than simply multiplying the rate by the number of years.
+
+### Worked example
+
+<Callout type="example" title="$1,000 at 3% inflation for 10 years">
+
+- Growth factor: 1.03<sup>10</sup> ≈ 1.3439
+- Future cost: $1,000 × 1.3439 = **$1,343.92**
+- Purchasing power: $1,000 ÷ 1.3439 = **$744.09** in today's dollars
+- Value lost: about **25.6%**
+
+</Callout>
+
+In plain terms: something that costs $1,000 today would cost about $1,344 in ten years, and $1,000 kept in cash would then buy only what $744 buys today.
+
+## Small rate differences add up
+
+Over long periods, the rate you assume makes a big difference. Here's what **$100 of today's spending** costs after 10 years at different rates:
+
+| Inflation rate | Cost in 10 years |
+| -------------- | ---------------- |
+| 2%             | $121.90          |
+| 3%             | $134.39          |
+| 4%             | $148.02          |
+
+Over 20 years the gap widens further: at 3%, **$50,000** of today's spending would cost about **$90,306**, and $50,000 in cash would buy only what about $27,684 buys today.
+
+<Callout type="tip" title="The rule of 72 for inflation">
+
+Divide 72 by the inflation rate to estimate how many years it takes for prices to double. At 3%, that's about 72 ÷ 3 = 24 years. The exact answer is just under 23.5 years, close enough for planning.
+
+</Callout>
+
+## Using inflation in your plans
+
+- **Retirement and long-term goals.** Estimate future costs before setting a savings target; otherwise the target will fall short.
+- **Salary negotiations.** A raise smaller than inflation is a pay cut in real terms.
+- **Savings accounts.** Compare your interest rate to inflation. If inflation is higher, your money is losing purchasing power even while the balance grows.
+- **Budgets for future purchases.** Use future cost to set realistic budgets for big purchases years ahead.
+
+## Nominal vs real returns
+
+The interest rate or return you see quoted is the **nominal** rate. What matters for your buying power is the **real** return: what's left after inflation.
+
+<Callout type="example" title="5% interest with 3% inflation">
+
+- Real return: 1.05 ÷ 1.03 − 1 ≈ **1.94%** a year (close to the quick estimate of 5% − 3% = 2%)
+- $10,000 at 5% for 10 years grows to **$16,288.95**
+- In today's dollars, at 3% inflation, that's worth about **$12,120.51**
+
+</Callout>
+
+The balance grows by more than $6,000, but its buying power grows by about $2,100. When comparing savings options for long-term goals, look at the real return. An account paying less than inflation is losing purchasing power even though its balance keeps rising. Our compound interest calculator shows the nominal growth; run the result through this calculator to see it in today's money.
+
+## What this calculator doesn't include
+
+The calculator uses one constant rate for every year. Real inflation changes from year to year and differs between categories: housing, food, energy, education and healthcare rarely rise at the same pace. Your personal inflation rate depends on what you buy. For actual past price changes, use official CPI figures from your country's statistics agency. Treat the result as a planning estimate, and test a few rates to see the range.

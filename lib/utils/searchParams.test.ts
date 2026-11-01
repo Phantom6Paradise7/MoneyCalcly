@@ -34,4 +34,13 @@ describe("search param helpers", () => {
     );
     expect(toQueryString({ amount: NaN, unit: "years" }, schema)).toBe("");
   });
+
+  it("validates string params against their pattern", () => {
+    const s = {
+      date: { type: "string", default: "", pattern: /^\d{4}-(0[1-9]|1[0-2])$/ },
+    } as const;
+    expect(readParams(new URLSearchParams("date=2030-06"), s).date).toBe("2030-06");
+    expect(readParams(new URLSearchParams("date=2030-13"), s).date).toBe("");
+    expect(toQueryString({ date: "2031-01" }, s)).toBe("?date=2031-01");
+  });
 });
