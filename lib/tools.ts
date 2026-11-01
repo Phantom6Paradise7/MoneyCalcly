@@ -79,7 +79,35 @@ export const tools: readonly Tool[] = [
       "Enter a loan amount, interest rate and term to see your monthly payment, how much interest you'll pay in total, and how each payment splits between principal and interest over the life of the loan.",
     methodology:
       "Uses the standard amortization formula for fixed-rate loans with monthly payments and monthly compounding. Fees, insurance and taxes are not included.",
-    related: [],
+    related: ["car-loan-calculator", "mortgage-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "mortgage-calculator",
+    category: "mortgage",
+    name: "Mortgage Calculator",
+    metaTitle: "Mortgage Calculator with Taxes, Insurance & PMI",
+    description:
+      "Estimate your monthly mortgage payment with property tax, home insurance, PMI and HOA dues. See the full breakdown and amortization schedule.",
+    intro:
+      "Enter the home price, your down payment and the interest rate to see your full monthly housing payment: principal and interest plus property tax, insurance, PMI and HOA dues, with a year-by-year amortization schedule.",
+    methodology:
+      "Principal and interest use the standard fixed-rate amortization formula with monthly compounding. Yearly tax, insurance, PMI and HOA amounts are divided by 12. The PMI end date assumes automatic cancellation at 78% of the original home price. Closing costs are not included.",
+    related: ["loan-calculator", "car-loan-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "car-loan-calculator",
+    category: "loans",
+    name: "Car Loan Calculator",
+    metaTitle: "Car Loan Calculator with Sales Tax & Trade-In",
+    description:
+      "Work out your monthly car payment including sales tax, down payment and trade-in value. See total interest, total cost and the amortization schedule.",
+    intro:
+      "Enter the vehicle price, your down payment, trade-in value, sales tax and APR to see your monthly car payment, how much you'll finance, the total interest and what the car really costs you over the loan.",
+    methodology:
+      "Amount financed = price + sales tax − down payment − trade-in. The payment uses the standard fixed-rate amortization formula with monthly compounding. Registration, title, dealer fees and add-ons are not included.",
+    related: ["loan-calculator", "mortgage-calculator"],
     updated: "2026-11-01",
   },
 ];

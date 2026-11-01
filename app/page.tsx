@@ -92,8 +92,8 @@ export default function Home() {
               Make money decisions with <span className="text-accent">clear numbers</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-pretty text-zinc-600">
-              Work out loan payments, total interest and payoff schedules in seconds, then learn
-              exactly how the numbers are calculated.
+              Work out loan, car and mortgage payments, total interest and payoff schedules in
+              seconds, then learn exactly how the numbers are calculated.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {featured && (

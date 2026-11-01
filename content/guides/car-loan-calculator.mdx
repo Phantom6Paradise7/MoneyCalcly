@@ -1,0 +1,113 @@
+export const faqs = [
+  {
+    question: "Is sales tax included in a car loan?",
+    answer:
+      "Often, yes. Many buyers roll the sales tax into the amount financed instead of paying it upfront. This calculator adds the tax to the amount financed, then subtracts your down payment and trade-in. If you plan to pay the tax in cash, increase your down payment by the tax amount.",
+  },
+  {
+    question: "How does a trade-in lower my car payment?",
+    answer:
+      "The trade-in value is subtracted from what you need to borrow, just like a cash down payment. In many US states it also reduces the taxable price, so you pay sales tax only on the difference. If you still owe money on the trade-in, subtract that payoff amount from its value before entering it.",
+  },
+  {
+    question: "What is a good term for a car loan?",
+    answer:
+      "Shorter is cheaper. A longer term lowers the monthly payment but increases total interest, and because cars lose value over time, long loans make it more likely you'll owe more than the car is worth. Choose the shortest term whose payment fits your budget.",
+  },
+  {
+    question: "Is 0% APR financing better than a cash rebate?",
+    answer:
+      "Not always. Compare the total you would pay each way. If taking the rebate and financing elsewhere at a low rate costs less overall than the 0% offer, the rebate wins. Run both scenarios in the calculator and compare the total cost.",
+  },
+  {
+    question: "Can I pay off a car loan early?",
+    answer:
+      "Most auto loans allow early payoff, which saves the interest you haven't been charged yet. Check your contract for prepayment penalties, and when you make extra payments, ask the lender to apply them to principal.",
+  },
+  {
+    question: "Does this calculator include registration and dealer fees?",
+    answer:
+      "No. Registration, title, documentation fees, extended warranties and GAP insurance vary by state and dealer and are not included. If you plan to finance any of them, add them to the vehicle price for a closer estimate.",
+  },
+];
+
+## How to use this car loan calculator
+
+1. **Vehicle price**: the negotiated price of the car before tax.
+2. **Down payment**: the cash you'll pay upfront.
+3. **Trade-in value**: what the dealer is giving you for your current car, minus anything you still owe on it.
+4. **Sales tax**: your state and local rate, and whether it applies to the full price or to the price minus your trade-in.
+5. **APR and loan term**: the rate you've been quoted and the number of months.
+
+You'll see the monthly payment, the amount you're financing, the sales tax, the total interest and the total cost of the car including interest. The amortization schedule shows how the balance falls each year.
+
+## How a car loan is calculated
+
+A car loan is a standard fixed-rate installment loan. The calculator first works out how much you need to borrow:
+
+<Callout type="formula" title="Amount financed">
+
+**Amount financed = vehicle price + sales tax − down payment − trade-in**
+
+Sales tax = tax rate × taxable price (the price minus your trade-in in most states, or the full price in others)
+
+</Callout>
+
+The monthly payment then uses the same amortization formula as any fixed-rate loan, **M = P × r ÷ (1 − (1 + r)<sup>−n</sup>)**, where P is the amount financed, r is the APR divided by 12 and n is the number of months.
+
+### Worked example
+
+<Callout type="example" title="$35,000 car, $5,000 down, $8,000 trade-in, 6% tax, 7% APR for 60 months">
+
+- Taxable price: $35,000 − $8,000 = $27,000, so sales tax is 6% × $27,000 = **$1,620**
+- Amount financed: $35,000 + $1,620 − $5,000 − $8,000 = **$23,620**
+- Monthly payment at 7% for 60 months: **$467.70**
+- Total interest: about **$4,442**
+- Total cost of the car: $35,000 + $1,620 + $4,442 ≈ **$41,062**
+
+</Callout>
+
+If your state taxed the full $35,000 instead, the tax would be $2,100, you'd finance $24,100 and the payment would rise to $477.21. That's why the "Tax applies to" setting matters: check your state's rules on trade-in tax credits.
+
+## How the loan term changes the cost
+
+Stretching a loan over more months makes the payment look affordable, but you pay for it in interest.
+
+| Term      | Monthly payment | Total interest |
+| --------- | --------------- | -------------- |
+| 36 months | $729.32         | $2,635         |
+| 48 months | $565.61         | $3,529         |
+| 60 months | $467.70         | $4,442         |
+| 72 months | $402.70         | $5,374         |
+| 84 months | $356.49         | $6,325         |
+
+_Same $23,620 financed at 7% APR in every row._
+
+Going from 60 to 84 months lowers the payment by about $111, but adds nearly $1,900 in interest, and longer loans are often offered at higher rates, which widens the gap.
+
+There's another risk with long terms: cars lose value, often fastest in the first few years. On a long loan your balance can fall more slowly than the car's value, leaving you owing more than it's worth (sometimes called being "upside down"). That becomes a problem if you need to sell or the car is written off.
+
+## 0% APR or a cash rebate?
+
+Dealers sometimes offer a choice between 0% financing and a cash rebate. Compare the total cost of each.
+
+<Callout type="tip" title="Example: $30,000 car, 60 months">
+
+- **0% APR:** $500.00 a month, $30,000 in total
+- **$2,000 rebate and 6% APR from your bank:** you finance $28,000, paying $541.32 a month and about $32,479 in total
+
+Here the 0% offer is cheaper by about $2,479. With a bigger rebate or a lower outside rate, the answer can flip, so run both.
+
+</Callout>
+
+## Tips to get a better car loan
+
+- **Get pre-approved first.** A quote from your bank or credit union gives you a rate to compare with dealer financing.
+- **Negotiate the price, not the payment.** Focusing on the monthly payment makes it easy to end up with a longer loan instead of a better deal.
+- **Put more down.** It reduces the amount financed and the interest, and protects you against owing more than the car is worth.
+- **Know your trade-in's value.** Check it independently before you visit the dealer.
+- **Read the add-ons.** Extended warranties and other products can be added to the loan, increasing both the payment and the interest.
+
+## What this calculator doesn't include
+
+The results cover the vehicle price, sales tax and loan interest. Registration and title fees, dealer documentation fees, extended warranties, GAP insurance and car insurance are not included, and they vary by state and dealer. If you'll finance any of them, add them to the vehicle price. Always compare the result with the figures on the dealer's or lender's finance agreement.

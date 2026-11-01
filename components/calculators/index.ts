@@ -5,4 +5,10 @@ import type { ComponentType } from "react";
 // chunk, so a tool page only ships the JavaScript for its own calculator.
 export const calculators: Record<string, ComponentType> = {
   "loan-calculator": dynamic(() => import("./LoanCalculator").then((m) => m.LoanCalculator)),
+  "mortgage-calculator": dynamic(() =>
+    import("./MortgageCalculator").then((m) => m.MortgageCalculator),
+  ),
+  "car-loan-calculator": dynamic(() =>
+    import("./CarLoanCalculator").then((m) => m.CarLoanCalculator),
+  ),
 };

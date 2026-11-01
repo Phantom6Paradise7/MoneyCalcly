@@ -17,6 +17,9 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({});
+// Turbopack needs plugin names as strings. remark-gfm adds tables to the guides.
+const withMDX = createMDX({
+  options: { remarkPlugins: ["remark-gfm"] },
+});
 
 export default withMDX(nextConfig);

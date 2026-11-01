@@ -1,8 +1,8 @@
 "use client";
 
 import { Suspense, useMemo } from "react";
-import { NumberInput } from "@/components/ui/NumberInput";
 import { DonutChart } from "@/components/ui/DonutChart";
+import { NumberInput } from "@/components/ui/NumberInput";
 import { ResultCard } from "@/components/ui/ResultCard";
 import { Select } from "@/components/ui/Select";
 import {
@@ -14,7 +14,7 @@ import {
 import { formatCurrency } from "@/lib/utils/format";
 import { defaultValues, type ParamValues } from "@/lib/utils/searchParams";
 import { AmortizationTable } from "./AmortizationTable";
-import { CalculatorActions } from "./CalculatorActions";
+import { CalculatorShell, inRange, ResultPanel } from "./CalculatorShell";
 import { useUrlState } from "./useUrlState";
 
 const LIMITS = {
@@ -37,10 +37,6 @@ const unitOptions = [
   { value: "years", label: "Years" },
   { value: "months", label: "Months" },
 ] as const;
-
-function inRange(n: number, { min, max }: { min: number; max: number }) {
-  return Number.isFinite(n) && n >= min && n <= max;
-}
 
 export function LoanCalculator() {
   return (
@@ -83,19 +79,11 @@ function LoanCalculatorView({
   }, [valid, amount, rate, months]);
 
   return (
-    <div className="space-y-12">
-      <div className="grid overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-lg shadow-zinc-900/5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-        <form
-          className="space-y-5 p-5 sm:p-7"
-          onSubmit={(e) => e.preventDefault()}
-          aria-labelledby="loan-form-title"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="loan-form-title" className="text-lg font-semibold text-zinc-900">
-              Loan details
-            </h2>
-            <CalculatorActions onReset={() => onChange(defaultValues(schema))} />
-          </div>
+    <CalculatorShell
+      title="Loan details"
+      onReset={() => onChange(defaultValues(schema))}
+      inputs={
+        <>
           <NumberInput
             label="Loan amount"
             prefix="$"
@@ -134,61 +122,51 @@ function LoanCalculatorView({
               }}
             />
           </div>
-        </form>
-
-        <section
-          aria-label="Results"
-          aria-live="polite"
-          className="space-y-4 border-t border-zinc-200 bg-zinc-50/80 p-5 sm:p-7 lg:border-t-0 lg:border-l"
-        >
-          {results ? (
-            <>
+        </>
+      }
+      results={
+        results && (
+          <>
+            <ResultCard
+              highlight
+              label="Monthly payment"
+              value={formatCurrency(results.payment)}
+              detail={`${months} payments`}
+            />
+            <div className="grid grid-cols-2 gap-3">
               <ResultCard
-                highlight
-                label="Monthly payment"
-                value={formatCurrency(results.payment)}
-                detail={`${months} payments`}
+                label="Total interest"
+                value={formatCurrency(results.interest, { decimals: 0 })}
               />
-              <div className="grid grid-cols-2 gap-3">
-                <ResultCard
-                  label="Total interest"
-                  value={formatCurrency(results.interest, { decimals: 0 })}
-                />
-                <ResultCard
-                  label="Total cost"
-                  value={formatCurrency(results.total, { decimals: 0 })}
-                />
-              </div>
-              <div className="rounded-xl border border-zinc-200 bg-white p-4">
-                <p className="mb-3 text-sm font-medium text-zinc-700">Principal vs interest</p>
-                <DonutChart
-                  segments={[
-                    {
-                      label: "Principal",
-                      value: amount,
-                      color: "var(--color-accent)",
-                      display: formatCurrency(amount, { decimals: 0 }),
-                    },
-                    {
-                      label: "Interest",
-                      value: results.interest,
-                      color: "#99f6e4",
-                      display: formatCurrency(results.interest, { decimals: 0 }),
-                    },
-                  ]}
-                />
-              </div>
-            </>
-          ) : (
-            <p className="rounded-xl border border-dashed border-zinc-300 bg-white p-6 text-sm text-zinc-600">
-              Enter a loan amount, interest rate and term within the allowed ranges to see your
-              results.
-            </p>
-          )}
-        </section>
-      </div>
-
+              <ResultCard
+                label="Total cost"
+                value={formatCurrency(results.total, { decimals: 0 })}
+              />
+            </div>
+            <ResultPanel title="Principal vs interest">
+              <DonutChart
+                segments={[
+                  {
+                    label: "Principal",
+                    value: amount,
+                    color: "var(--color-accent)",
+                    display: formatCurrency(amount, { decimals: 0 }),
+                  },
+                  {
+                    label: "Interest",
+                    value: results.interest,
+                    color: "#99f6e4",
+                    display: formatCurrency(results.interest, { decimals: 0 }),
+                  },
+                ]}
+              />
+            </ResultPanel>
+          </>
+        )
+      }
+      invalidMessage="Enter a loan amount, interest rate and term within the allowed ranges to see your results."
+    >
       {results && results.years.length > 0 && <AmortizationTable years={results.years} />}
-    </div>
+    </CalculatorShell>
   );
 }
