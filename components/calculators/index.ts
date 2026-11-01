@@ -20,4 +20,14 @@ export const calculators: Record<string, ComponentType> = {
   "inflation-calculator": dynamic(() =>
     import("./InflationCalculator").then((m) => m.InflationCalculator),
   ),
+  "salary-to-hourly-calculator": dynamic(() =>
+    import("./PayConverterCalculator").then((m) => m.SalaryToHourlyCalculator),
+  ),
+  "hourly-to-salary-calculator": dynamic(() =>
+    import("./PayConverterCalculator").then((m) => m.HourlyToSalaryCalculator),
+  ),
+  "overtime-calculator": dynamic(() =>
+    import("./OvertimeCalculator").then((m) => m.OvertimeCalculator),
+  ),
+  "raise-calculator": dynamic(() => import("./RaiseCalculator").then((m) => m.RaiseCalculator)),
 };

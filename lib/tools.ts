@@ -149,7 +149,63 @@ export const tools: readonly Tool[] = [
       "Enter an amount, the inflation rate you expect and a number of years to see what the same spending will cost in the future, and what your money will be worth in today's dollars.",
     methodology:
       "Applies one constant annual inflation rate that you choose: future cost = amount × (1 + rate)^years and purchasing power = amount ÷ (1 + rate)^years. It does not use historical CPI data.",
-    related: ["compound-interest-calculator", "savings-goal-calculator", "loan-calculator"],
+    related: ["compound-interest-calculator", "savings-goal-calculator", "raise-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "salary-to-hourly-calculator",
+    category: "salary",
+    name: "Salary to Hourly Calculator",
+    metaTitle: "Salary to Hourly Calculator: Convert Annual Pay",
+    description:
+      "Convert an annual salary to an hourly wage, plus daily, weekly, bi-weekly and monthly pay. Includes your hours, paid weeks and paid days off.",
+    intro:
+      "Enter your annual salary and your working schedule to see what you earn per hour, day, week, paycheck and month, and how much each hour you actually work is worth once paid time off is counted.",
+    methodology:
+      "Hourly rate = salary ÷ (hours per week × paid weeks per year). Paid days off are paid but not worked, so they raise the rate per hour actually worked. Monthly pay is yearly ÷ 12; bi-weekly is two working weeks. Amounts are before tax.",
+    related: ["hourly-to-salary-calculator", "overtime-calculator", "raise-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "hourly-to-salary-calculator",
+    category: "salary",
+    name: "Hourly to Salary Calculator",
+    metaTitle: "Hourly to Salary Calculator: Annual Pay From Wage",
+    description:
+      "Convert an hourly wage to annual salary and see daily, weekly, bi-weekly and monthly pay, plus what your paid time off is worth.",
+    intro:
+      "Enter your hourly wage and working schedule to see your yearly salary and pay for every period, along with the value of your paid days off and what you really earn per hour worked.",
+    methodology:
+      "Yearly pay = hourly wage × hours per week × paid weeks per year. Paid days off are included in pay and valued at your normal daily hours. Monthly pay is yearly ÷ 12; bi-weekly is two working weeks. Amounts are before tax.",
+    related: ["salary-to-hourly-calculator", "overtime-calculator", "raise-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "overtime-calculator",
+    category: "salary",
+    name: "Overtime Calculator",
+    metaTitle: "Overtime Calculator: Time and a Half & Double Time",
+    description:
+      "Calculate overtime pay at time and a half or double time. See your overtime rate, regular pay, overtime pay and total pay for the period.",
+    intro:
+      "Enter your hourly rate, regular hours and overtime hours, and choose time and a half or double time to see your overtime rate, overtime pay and total pay before taxes.",
+    methodology:
+      "Overtime rate = hourly rate × multiplier (1.5 or 2). Total pay = regular hours × rate + overtime hours × overtime rate. Which hours count as overtime depends on the law where you work and your contract.",
+    related: ["hourly-to-salary-calculator", "salary-to-hourly-calculator", "raise-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "raise-calculator",
+    category: "salary",
+    name: "Raise Calculator",
+    metaTitle: "Raise Calculator: New Salary After a Pay Raise",
+    description:
+      "Work out your new salary after a raise by percentage or dollar amount, and see how much more you'll earn per year, month and paycheck.",
+    intro:
+      "Enter your current salary and your raise as a percentage or a dollar amount to see your new salary and the difference per year, per month and per bi-weekly paycheck.",
+    methodology:
+      "New salary = current salary + raise, where a percentage raise is salary × percent. Monthly figures are yearly ÷ 12 and bi-weekly figures are yearly ÷ 26. Amounts are before tax and deductions.",
+    related: ["salary-to-hourly-calculator", "inflation-calculator", "savings-goal-calculator"],
     updated: "2026-11-01",
   },
 ];

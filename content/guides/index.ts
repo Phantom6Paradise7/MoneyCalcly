@@ -20,4 +20,10 @@ export const guides: Record<string, () => Promise<Guide>> = {
     import("./compound-interest-calculator.mdx") as Promise<Guide>,
   "savings-goal-calculator": () => import("./savings-goal-calculator.mdx") as Promise<Guide>,
   "inflation-calculator": () => import("./inflation-calculator.mdx") as Promise<Guide>,
+  "salary-to-hourly-calculator": () =>
+    import("./salary-to-hourly-calculator.mdx") as Promise<Guide>,
+  "hourly-to-salary-calculator": () =>
+    import("./hourly-to-salary-calculator.mdx") as Promise<Guide>,
+  "overtime-calculator": () => import("./overtime-calculator.mdx") as Promise<Guide>,
+  "raise-calculator": () => import("./raise-calculator.mdx") as Promise<Guide>,
 };
