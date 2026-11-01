@@ -5,6 +5,13 @@ export const SITE_DOMAIN = "clearmoneycalcs.com";
 export const SITE_DESCRIPTION =
   "Free, simple calculators for loans, mortgages, salary, savings and debt. No sign-up, no data stored.";
 
+/**
+ * Who runs the site, shown on the About page (AdSense reviewers look for this).
+ * TODO(owner): fill in the name of the person or company behind the site, and optionally a
+ * location such as "Dhaka, Bangladesh". Left empty, About says it is an independent site.
+ */
+export const SITE_OWNER = { name: "", location: "" };
+
 // Make sure this inbox exists (or forwards to you) before launch.
 export const CONTACT_EMAIL = `hello@${SITE_DOMAIN}`;
 

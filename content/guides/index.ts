@@ -31,4 +31,11 @@ export const guides: Record<string, () => Promise<Guide>> = {
   "debt-snowball-calculator": () => import("./debt-snowball-calculator.mdx") as Promise<Guide>,
   "personal-loan-calculator": () => import("./personal-loan-calculator.mdx") as Promise<Guide>,
   "student-loan-calculator": () => import("./student-loan-calculator.mdx") as Promise<Guide>,
+  "rent-vs-buy-calculator": () => import("./rent-vs-buy-calculator.mdx") as Promise<Guide>,
+  "401k-calculator": () => import("./401k-calculator.mdx") as Promise<Guide>,
+  "rrsp-calculator": () => import("./rrsp-calculator.mdx") as Promise<Guide>,
+  "car-loan-calculator-canada": () => import("./car-loan-calculator-canada.mdx") as Promise<Guide>,
+  "mortgage-calculator-uk": () => import("./mortgage-calculator-uk.mdx") as Promise<Guide>,
+  "take-home-pay-calculator-uk": () =>
+    import("./take-home-pay-calculator-uk.mdx") as Promise<Guide>,
 };

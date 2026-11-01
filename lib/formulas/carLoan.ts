@@ -1,6 +1,13 @@
 // Car loan = fixed-rate loan (lib/formulas/loan.ts) on the amount financed after down payment,
 // trade-in and sales tax.
-import { calculateMonthlyPayment, totalInterest } from "./loan";
+import { PROVINCES, provincialVehicleRate, type ProvinceCode } from "@/lib/data/canada";
+import {
+  calculateMonthlyPayment,
+  periodicPayment,
+  periodicSchedule,
+  roundCents,
+  totalInterest,
+} from "./loan";
 
 /** Most US states tax the price after trade-in credit; some tax the full price. */
 export type TaxBasis = "after-trade-in" | "full-price";
@@ -46,5 +53,67 @@ export function calculateCarLoan(input: CarLoanInput): CarLoanResult | null {
     monthlyPayment,
     totalInterest: interest,
     totalCost: price + salesTax + interest,
+  };
+}
+
+// ---- Canada: GST/HST + provincial sales tax, monthly and bi-weekly payments --------------
+
+export interface CanadaCarLoanInput {
+  price: number;
+  downPayment: number;
+  tradeIn: number;
+  province: ProvinceCode;
+  /** Annual interest rate in percent. */
+  annualRate: number;
+  months: number;
+}
+
+export interface CanadaCarLoanResult {
+  /** Price minus trade-in: the amount sales tax is charged on. */
+  taxableAmount: number;
+  gstOrHst: number;
+  provincialTax: number;
+  totalTax: number;
+  amountFinanced: number;
+  monthlyPayment: number;
+  monthlyTotalInterest: number;
+  /** 26 payments a year at the annual rate ÷ 26, over the same length of time. */
+  biweeklyPayment: number;
+  biweeklyPayments: number;
+  biweeklyTotalInterest: number;
+}
+
+/**
+ * Sales tax is charged on the price minus the trade-in. The provincial rate for BC depends on
+ * the vehicle's price (see lib/data/canada.ts).
+ */
+export function calculateCarLoanCanada(input: CanadaCarLoanInput): CanadaCarLoanResult | null {
+  const { price, downPayment, tradeIn, province, annualRate, months } = input;
+  const amounts = [price, downPayment, tradeIn];
+  const tax = PROVINCES[province];
+  if (!tax || amounts.some((n) => !Number.isFinite(n) || n < 0) || price === 0) return null;
+
+  const taxableAmount = roundCents(Math.max(0, price - tradeIn));
+  const gstOrHst = roundCents((taxableAmount * tax.gstOrHst) / 100);
+  const provincialTax = roundCents((taxableAmount * provincialVehicleRate(province, price)) / 100);
+  const totalTax = roundCents(gstOrHst + provincialTax);
+  const amountFinanced = roundCents(Math.max(0, price + totalTax - downPayment - tradeIn));
+
+  const monthlyPayment = calculateMonthlyPayment(amountFinanced, annualRate, months);
+  if (Number.isNaN(monthlyPayment)) return null;
+  const biweeklyPayments = Math.round((months * 26) / 12);
+  const biweekly = periodicSchedule(amountFinanced, annualRate, 26, biweeklyPayments);
+
+  return {
+    taxableAmount,
+    gstOrHst,
+    provincialTax,
+    totalTax,
+    amountFinanced,
+    monthlyPayment,
+    monthlyTotalInterest: totalInterest(amountFinanced, annualRate, months),
+    biweeklyPayment: periodicPayment(amountFinanced, annualRate, 26, biweeklyPayments),
+    biweeklyPayments,
+    biweeklyTotalInterest: roundCents(biweekly.reduce((s, r) => s + r.interest, 0)),
   };
 }

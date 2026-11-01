@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateMortgage, downPaymentAmount } from "./mortgage";
+import { calculateMortgage, downPaymentAmount, ukMortgage } from "./mortgage";
 
 describe("downPaymentAmount", () => {
   it("converts a percentage or passes an amount through", () => {
@@ -93,5 +93,43 @@ describe("calculateMortgage", () => {
     expect(
       calculateMortgage({ homePrice: 300_000, downPayment: 0, annualRate: -1, years: 30 }),
     ).toBeNull();
+  });
+});
+
+describe("ukMortgage", () => {
+  it("calculates a repayment mortgage with LTV", () => {
+    const r = ukMortgage(300_000, 30_000, 4.5, 25, "repayment");
+    expect(r).toMatchObject({
+      loanAmount: 270_000,
+      monthlyPayment: 1_500.75,
+      totalInterest: 180_223.69,
+    });
+    expect(r?.ltv).toBe(90);
+    expect(r?.schedule).toHaveLength(300);
+    expect(r?.schedule.at(-1)?.balance).toBe(0);
+  });
+
+  it("calculates interest-only payments and leaves the loan to repay", () => {
+    expect(ukMortgage(300_000, 30_000, 4.5, 25, "interest-only")).toMatchObject({
+      monthlyPayment: 1_012.5,
+      totalInterest: 303_750,
+      balanceAtEnd: 270_000,
+    });
+  });
+
+  it("charges more interest on longer terms and higher rates", () => {
+    expect(ukMortgage(300_000, 30_000, 4.5, 30, "repayment")?.monthlyPayment).toBe(1_368.05);
+    expect(ukMortgage(300_000, 30_000, 5, 25, "repayment")?.monthlyPayment).toBe(1_578.39);
+  });
+
+  it("handles a 0% rate and a full cash purchase", () => {
+    expect(ukMortgage(240_000, 0, 0, 20, "repayment")?.monthlyPayment).toBe(1_000);
+    expect(ukMortgage(240_000, 240_000, 4, 20, "repayment")?.ltv).toBe(0);
+  });
+
+  it("rejects invalid input", () => {
+    expect(ukMortgage(0, 0, 4, 25, "repayment")).toBeNull();
+    expect(ukMortgage(200_000, 250_000, 4, 25, "repayment")).toBeNull();
+    expect(ukMortgage(200_000, 20_000, 4, 0, "repayment")).toBeNull();
   });
 });

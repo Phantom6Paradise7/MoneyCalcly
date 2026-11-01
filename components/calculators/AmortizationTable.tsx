@@ -7,7 +7,14 @@ import { formatCurrency } from "@/lib/utils/format";
 const cell = "px-2 py-2 text-right whitespace-nowrap sm:px-3";
 
 /** Yearly summary rows; each year expands to show its monthly payments. */
-export function AmortizationTable({ years }: { years: AmortizationYear[] }) {
+export function AmortizationTable({
+  years,
+  formatMoney = (n: number) => formatCurrency(n),
+}: {
+  years: AmortizationYear[];
+  /** Currency formatting for the cells (defaults to US dollars). */
+  formatMoney?: (n: number) => string;
+}) {
   const [open, setOpen] = useState<ReadonlySet<number>>(new Set());
   const allOpen = years.length > 0 && open.size === years.length;
 
@@ -91,10 +98,10 @@ export function AmortizationTable({ years }: { years: AmortizationYear[] }) {
                         Year {y.year}
                       </button>
                     </th>
-                    <td className={cell}>{formatCurrency(y.payment)}</td>
-                    <td className={cell}>{formatCurrency(y.principal)}</td>
-                    <td className={cell}>{formatCurrency(y.interest)}</td>
-                    <td className={cell}>{formatCurrency(y.balance)}</td>
+                    <td className={cell}>{formatMoney(y.payment)}</td>
+                    <td className={cell}>{formatMoney(y.principal)}</td>
+                    <td className={cell}>{formatMoney(y.interest)}</td>
+                    <td className={cell}>{formatMoney(y.balance)}</td>
                   </tr>
                   {isOpen &&
                     y.months.map((m) => (
@@ -105,10 +112,10 @@ export function AmortizationTable({ years }: { years: AmortizationYear[] }) {
                         >
                           Month {m.month}
                         </th>
-                        <td className={cell}>{formatCurrency(m.payment)}</td>
-                        <td className={cell}>{formatCurrency(m.principal)}</td>
-                        <td className={cell}>{formatCurrency(m.interest)}</td>
-                        <td className={cell}>{formatCurrency(m.balance)}</td>
+                        <td className={cell}>{formatMoney(m.payment)}</td>
+                        <td className={cell}>{formatMoney(m.principal)}</td>
+                        <td className={cell}>{formatMoney(m.interest)}</td>
+                        <td className={cell}>{formatMoney(m.balance)}</td>
                       </tr>
                     ))}
                 </Fragment>

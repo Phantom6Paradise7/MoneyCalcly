@@ -1,6 +1,12 @@
 // Mortgage payment = fixed-rate loan payment (lib/formulas/loan.ts) plus the monthly share of
 // annual property tax, homeowners insurance, PMI and HOA dues.
-import { amortizationSchedule, calculateMonthlyPayment, totalInterest } from "./loan";
+import {
+  amortizationSchedule,
+  calculateMonthlyPayment,
+  roundCents,
+  totalInterest,
+  type AmortizationRow,
+} from "./loan";
 
 export type DownPaymentMode = "amount" | "percent";
 
@@ -95,5 +101,63 @@ export function calculateMortgage(input: MortgageInput): MortgageResult | null {
     totalMonthly: principalAndInterest + propertyTax + insurance + pmi + hoa,
     totalInterest: totalInterest(loanAmount, annualRate, months),
     pmiEndMonth,
+  };
+}
+
+// ---- UK mortgage: repayment or interest-only ------------------------------------------------
+
+export type UkMortgageType = "repayment" | "interest-only";
+
+export interface UkMortgageResult {
+  loanAmount: number;
+  /** Loan-to-value, in percent. */
+  ltv: number;
+  monthlyPayment: number;
+  totalInterest: number;
+  /** Capital still owed at the end of the term (the whole loan for interest-only). */
+  balanceAtEnd: number;
+  /** Repayment mortgages only; empty for interest-only. */
+  schedule: AmortizationRow[];
+}
+
+export function ukMortgage(
+  price: number,
+  deposit: number,
+  annualRate: number,
+  years: number,
+  type: UkMortgageType,
+): UkMortgageResult | null {
+  if (
+    ![price, deposit, annualRate, years].every(Number.isFinite) ||
+    price <= 0 ||
+    deposit < 0 ||
+    deposit > price ||
+    annualRate < 0 ||
+    !Number.isInteger(years) ||
+    years < 1
+  ) {
+    return null;
+  }
+  const months = years * 12;
+  const loanAmount = roundCents(price - deposit);
+  const ltv = (loanAmount / price) * 100;
+  if (type === "interest-only") {
+    const monthlyPayment = roundCents((loanAmount * annualRate) / 100 / 12);
+    return {
+      loanAmount,
+      ltv,
+      monthlyPayment,
+      totalInterest: roundCents(monthlyPayment * months),
+      balanceAtEnd: loanAmount,
+      schedule: [],
+    };
+  }
+  return {
+    loanAmount,
+    ltv,
+    monthlyPayment: calculateMonthlyPayment(loanAmount, annualRate, months),
+    totalInterest: totalInterest(loanAmount, annualRate, months),
+    balanceAtEnd: 0,
+    schedule: amortizationSchedule(loanAmount, annualRate, months),
   };
 }

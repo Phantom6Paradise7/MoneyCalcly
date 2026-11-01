@@ -37,18 +37,57 @@ export function isValidLoan(principal: number, annualRate: number, months: numbe
 }
 
 /**
- * Standard amortization formula: M = P · r / (1 − (1 + r)^−n), with r = annual rate / 12,
- * rounded to the cent like a lender's stated payment. At 0% interest it is simply P / n.
+ * Payment for `payments` equal installments, `periodsPerYear` a year (12 monthly, 26 bi-weekly):
+ * M = P · r / (1 − (1 + r)^−n) with r = annual rate / periodsPerYear, rounded to the cent like a
+ * lender's stated payment. At 0% interest it is simply P / n.
  */
+export function periodicPayment(
+  principal: number,
+  annualRate: number,
+  periodsPerYear: number,
+  payments: number,
+): number {
+  if (!isValidLoan(principal, annualRate, payments) || !(periodsPerYear > 0)) return NaN;
+  const r = annualRate / 100 / periodsPerYear;
+  if (r === 0) return roundCents(principal / payments);
+  return roundCents((principal * r) / (1 - Math.pow(1 + r, -payments)));
+}
+
+/** Schedule in whole cents for any payment frequency; the final payment clears the balance. */
+export function periodicSchedule(
+  principal: number,
+  annualRate: number,
+  periodsPerYear: number,
+  payments: number,
+): AmortizationRow[] {
+  const payment = periodicPayment(principal, annualRate, periodsPerYear, payments);
+  if (Number.isNaN(payment)) return [];
+  const r = annualRate / 100 / periodsPerYear;
+  const rows: AmortizationRow[] = [];
+  let balance = roundCents(principal);
+  for (let n = 1; n <= payments; n++) {
+    const interest = roundCents(balance * r);
+    const principalPaid =
+      n === payments ? balance : Math.min(balance, roundCents(payment - interest));
+    balance = roundCents(balance - principalPaid);
+    rows.push({
+      month: n,
+      payment: roundCents(principalPaid + interest),
+      principal: principalPaid,
+      interest,
+      balance,
+    });
+  }
+  return rows;
+}
+
+/** Monthly payment for a fixed-rate loan (see periodicPayment). */
 export function calculateMonthlyPayment(
   principal: number,
   annualRate: number,
   months: number,
 ): number {
-  if (!isValidLoan(principal, annualRate, months)) return NaN;
-  const r = annualRate / 100 / 12;
-  if (r === 0) return roundCents(principal / months);
-  return roundCents((principal * r) / (1 - Math.pow(1 + r, -months)));
+  return periodicPayment(principal, annualRate, 12, months);
 }
 
 /** Sum of the schedule's interest, so it always matches the amortization table to the cent. */
@@ -68,25 +107,7 @@ export function amortizationSchedule(
   annualRate: number,
   months: number,
 ): AmortizationRow[] {
-  const payment = calculateMonthlyPayment(principal, annualRate, months);
-  if (Number.isNaN(payment)) return [];
-  const r = annualRate / 100 / 12;
-  const rows: AmortizationRow[] = [];
-  let balance = roundCents(principal);
-  for (let month = 1; month <= months; month++) {
-    const interest = roundCents(balance * r);
-    const principalPaid =
-      month === months ? balance : Math.min(balance, roundCents(payment - interest));
-    balance = roundCents(balance - principalPaid);
-    rows.push({
-      month,
-      payment: roundCents(principalPaid + interest),
-      principal: principalPaid,
-      interest,
-      balance,
-    });
-  }
-  return rows;
+  return periodicSchedule(principal, annualRate, 12, months);
 }
 
 /** Groups a monthly schedule into 12-month years (the last year may be shorter). */

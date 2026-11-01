@@ -42,4 +42,20 @@ export const calculators: Record<string, ComponentType> = {
   "student-loan-calculator": dynamic(() =>
     import("./StudentLoanCalculator").then((m) => m.StudentLoanCalculator),
   ),
+  "rent-vs-buy-calculator": dynamic(() =>
+    import("./RentVsBuyCalculator").then((m) => m.RentVsBuyCalculator),
+  ),
+  "401k-calculator": dynamic(() =>
+    import("./FourOhOneKCalculator").then((m) => m.FourOhOneKCalculator),
+  ),
+  "rrsp-calculator": dynamic(() => import("./RrspCalculator").then((m) => m.RrspCalculator)),
+  "car-loan-calculator-canada": dynamic(() =>
+    import("./CarLoanCanadaCalculator").then((m) => m.CarLoanCanadaCalculator),
+  ),
+  "mortgage-calculator-uk": dynamic(() =>
+    import("./UkMortgageCalculator").then((m) => m.UkMortgageCalculator),
+  ),
+  "take-home-pay-calculator-uk": dynamic(() =>
+    import("./TakeHomePayUkCalculator").then((m) => m.TakeHomePayUkCalculator),
+  ),
 };

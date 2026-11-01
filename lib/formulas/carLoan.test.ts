@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateCarLoan, type CarLoanInput } from "./carLoan";
+import { calculateCarLoan, calculateCarLoanCanada, type CarLoanInput } from "./carLoan";
 
 const base: CarLoanInput = {
   price: 35_000,
@@ -70,5 +70,73 @@ describe("calculateCarLoan", () => {
     expect(calculateCarLoan({ ...base, downPayment: -1 })).toBeNull();
     expect(calculateCarLoan({ ...base, months: 0 })).toBeNull();
     expect(calculateCarLoan({ ...base, annualRate: NaN })).toBeNull();
+  });
+});
+
+describe("calculateCarLoanCanada", () => {
+  const on = {
+    price: 40_000,
+    downPayment: 5_000,
+    tradeIn: 0,
+    province: "ON" as const,
+    annualRate: 6.99,
+    months: 72,
+  };
+
+  it("charges 13% HST in Ontario and finances the rest", () => {
+    expect(calculateCarLoanCanada(on)).toMatchObject({
+      gstOrHst: 5_200,
+      provincialTax: 0,
+      amountFinanced: 40_200,
+      monthlyPayment: 685.18,
+      biweeklyPayments: 156,
+      biweeklyPayment: 315.84,
+    });
+  });
+
+  it("charges GST plus PST, RST or QST where they apply", () => {
+    expect(calculateCarLoanCanada({ ...on, province: "AB" })?.totalTax).toBe(2_000);
+    expect(calculateCarLoanCanada({ ...on, province: "SK" })?.totalTax).toBe(4_400);
+    expect(calculateCarLoanCanada({ ...on, province: "MB" })?.totalTax).toBe(4_800);
+    expect(calculateCarLoanCanada({ ...on, province: "QC" })?.totalTax).toBe(5_990);
+    expect(calculateCarLoanCanada({ ...on, province: "NS" })?.totalTax).toBe(5_600);
+  });
+
+  it("applies BC's higher PST tier to pricier vehicles", () => {
+    expect(calculateCarLoanCanada({ ...on, province: "BC" })?.provincialTax).toBe(2_800);
+    expect(calculateCarLoanCanada({ ...on, province: "BC", price: 60_000 })?.provincialTax).toBe(
+      6_000,
+    );
+  });
+
+  it("taxes the price after the trade-in", () => {
+    expect(calculateCarLoanCanada({ ...on, tradeIn: 10_000 })).toMatchObject({
+      taxableAmount: 30_000,
+      gstOrHst: 3_900,
+      amountFinanced: 28_900,
+    });
+  });
+
+  it("pays slightly less interest bi-weekly than monthly", () => {
+    const r = calculateCarLoanCanada(on)!;
+    expect(r.biweeklyTotalInterest).toBeLessThan(r.monthlyTotalInterest);
+  });
+
+  it("handles 0% financing and rejects invalid input", () => {
+    const zero = calculateCarLoanCanada({
+      ...on,
+      province: "AB",
+      price: 30_000,
+      downPayment: 0,
+      annualRate: 0,
+      months: 84,
+    });
+    expect(zero).toMatchObject({
+      monthlyPayment: 375,
+      monthlyTotalInterest: 0,
+      biweeklyPayments: 182,
+    });
+    expect(calculateCarLoanCanada({ ...on, price: 0 })).toBeNull();
+    expect(calculateCarLoanCanada({ ...on, downPayment: -1 })).toBeNull();
   });
 });

@@ -36,10 +36,9 @@ export default function PrivacyPolicyPage() {
         secure and running.
       </p>
       <p>
-        We may use Google Analytics to understand which pages are used and how visitors find us.
-        Google Analytics uses cookies to collect information such as pages viewed, approximate
-        location and device type. We do not use it to identify you personally. You can opt out with
-        the{" "}
+        We use Google Analytics to understand which pages are used and how visitors find us. Google
+        Analytics uses cookies to collect information such as pages viewed, approximate location and
+        device type. We do not use it to identify you personally. You can opt out with the{" "}
         <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">
           Google Analytics opt-out browser add-on
         </a>

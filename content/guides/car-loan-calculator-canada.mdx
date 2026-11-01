@@ -1,0 +1,114 @@
+export const faqs = [
+  {
+    question: "How much sales tax do I pay on a car in Canada?",
+    answer:
+      "It depends on your province. HST provinces charge one combined rate: 13% in Ontario, 14% in Nova Scotia, and 15% in New Brunswick, Newfoundland and Labrador and Prince Edward Island. Elsewhere you pay 5% GST plus any provincial tax: PST in British Columbia and Saskatchewan, RST in Manitoba and QST in Quebec. Alberta and the territories charge GST only.",
+  },
+  {
+    question: "Does a trade-in reduce the sales tax?",
+    answer:
+      "On most dealer purchases, yes: tax is charged on the price minus the trade-in value. That makes a trade-in worth more than its value alone. Rules for private sales and some vehicle types differ, so confirm with your dealer or your province.",
+  },
+  {
+    question: "Is a bi-weekly car payment better than monthly?",
+    answer:
+      "Bi-weekly payments are paid 26 times a year. Over the same term, interest is charged on a slightly lower balance on average, so the total interest is a little lower. Many people also find bi-weekly payments easier to match with their pay schedule.",
+  },
+  {
+    question: "Why is the bi-weekly payment more than half the monthly payment?",
+    answer:
+      "It's actually slightly less than half in most cases, because 26 bi-weekly payments a year add up to slightly more than 12 monthly payments. If a dealer's bi-weekly figure is exactly half the monthly payment, ask how it's calculated.",
+  },
+  {
+    question: "Are 84- or 96-month car loans a good idea?",
+    answer:
+      "They lower the payment but increase the total interest, and because vehicles lose value over time you may owe more than the car is worth for longer. Choose the shortest term whose payment fits your budget.",
+  },
+  {
+    question: "Does this include licensing, registration or dealer fees?",
+    answer:
+      "No. Licensing and registration, dealer administration fees, extended warranties and other add-ons are not included. If you plan to finance any of them, add them to the vehicle price for a closer estimate.",
+  },
+];
+
+## How to use this Canadian car loan calculator
+
+1. **Vehicle price**: the agreed price before tax.
+2. **Down payment** and **trade-in value**: both reduce what you borrow. If you still owe money on your trade-in, subtract the payout from its value.
+3. **Province or territory**: sets the GST/HST and provincial sales tax.
+4. **Interest rate** and **term**: from 36 to 96 months.
+
+You'll see your monthly and bi-weekly payments, a breakdown of the sales tax, the amount financed and the total interest for each payment schedule.
+
+## How the calculation works
+
+<Callout type="formula" title="Amount financed and payments">
+
+- **Taxable amount** = vehicle price − trade-in
+- **Sales tax** = taxable amount × (GST or HST + any PST, RST or QST)
+- **Amount financed** = price + sales tax − down payment − trade-in
+- **Monthly payment** uses the standard loan formula at the annual rate ÷ 12; **bi-weekly** uses 26 payments a year at the annual rate ÷ 26 over the same term
+
+</Callout>
+
+### Worked example
+
+<Callout type="example" title="$40,000 vehicle in Ontario, $5,000 down, 6.99% for 72 months">
+
+- HST: 13% × $40,000 = **$5,200**
+- Amount financed: $40,000 + $5,200 − $5,000 = **$40,200**
+- Monthly payment: **$685.18**, with about **$9,133** of interest over 72 months
+- Bi-weekly payment: **$315.84** for 156 payments, with about **$9,071** of interest
+
+</Callout>
+
+The same car with a **$10,000 trade-in** instead of a down payment is taxed on $30,000, so the HST drops to $3,900. That's why trading in can save more than the trade-in value alone.
+
+## Sales tax by province
+
+| Province or territory                                          | Tax on a vehicle                                      |
+| -------------------------------------------------------------- | ----------------------------------------------------- |
+| Ontario                                                        | 13% HST                                               |
+| Nova Scotia                                                    | 14% HST (since April 1, 2025)                         |
+| New Brunswick, Newfoundland and Labrador, Prince Edward Island | 15% HST                                               |
+| British Columbia                                               | 5% GST + 7% PST (higher PST on vehicles over $55,000) |
+| Saskatchewan                                                   | 5% GST + 6% PST                                       |
+| Manitoba                                                       | 5% GST + 7% RST                                       |
+| Quebec                                                         | 5% GST + 9.975% QST                                   |
+| Alberta, Northwest Territories, Nunavut, Yukon                 | 5% GST                                                |
+
+British Columbia charges a higher PST rate on passenger vehicles as the price rises; the calculator applies it automatically. Rules for used vehicles bought privately are different in several provinces, so check with your provincial government if you're not buying from a dealer.
+
+## Choosing a loan term
+
+Longer terms make the payment smaller but cost more in total. On the $40,200 example above, every extra year adds interest and keeps you in debt longer while the car loses value. Pick the shortest term whose payment fits comfortably in your budget, and compare the dealer's financing with a pre-approval from your bank or credit union.
+
+## Tips for a better car loan
+
+- **Get pre-approved.** A rate from your own bank or credit union gives you something to compare.
+- **Negotiate the price first.** Agree on the vehicle price before discussing the payment.
+- **Ask about promotional rates.** Some manufacturers offer low or 0% financing; compare the total cost with any cash discount you'd give up.
+- **Read the add-ons.** Extended warranties and protection products can add to the amount financed and the interest.
+- **Check for prepayment terms.** Paying extra early saves interest if your loan allows it.
+
+## Financing or leasing?
+
+With a loan, you own the vehicle once it's paid off and can keep it, sell it or trade it in. With a lease, you pay for the vehicle's expected loss in value during the lease, plus interest and fees, and return it at the end unless you buy it out. Leases often have lower payments, but they come with kilometre limits and charges for wear beyond normal use, and you don't build equity.
+
+Financing usually costs less over the long run if you keep vehicles for many years. Leasing can suit drivers who prefer a new vehicle every few years and drive predictable distances. Compare the total cost of each over the same period before deciding.
+
+## Paying off your car loan early
+
+Paying extra on a car loan reduces the interest you pay and shortens the loan. Before you do, check your agreement for prepayment rules and ask the lender to apply extra amounts to the principal. Bi-weekly payments that match your pay schedule can make it easier to stay on track without missing a payment.
+
+## Comparing dealer and bank financing
+
+Dealers can arrange financing through several lenders, and manufacturers sometimes offer promotional rates on new vehicles. A pre-approval from your own bank or credit union gives you a rate to compare. Run both offers through the calculator with the same price and term, and compare the payment and the total interest. Also check whether a low promotional rate means giving up a cash discount you'd otherwise get.
+
+## Budgeting for the full cost of a vehicle
+
+The loan payment is only part of what a car costs each month. Insurance, fuel or charging, maintenance, tires, parking and licence renewals all add up, and insurance in particular varies a lot by province, vehicle and driver. Before committing to a payment, add these costs to the monthly figure from the calculator and make sure the total fits your budget.
+
+## What this calculator doesn't include
+
+The results don't include licensing and registration, dealer fees, tire or environmental levies, extended warranties or insurance, and they assume a fixed rate and on-time payments. Sales tax rules can vary for used vehicles, private sales, leases and some vehicle types. Confirm the final numbers on your purchase and financing agreements.

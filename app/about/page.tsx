@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/layout/ContentPage";
-import { pageOpenGraph, SITE_NAME } from "@/lib/site";
+import { pageOpenGraph, SITE_NAME, SITE_OWNER } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -22,6 +22,17 @@ export default function AboutPage() {
         answer everyday questions like &ldquo;What will my monthly loan payment be?&rdquo;,
         &ldquo;How much is my salary per hour?&rdquo; or &ldquo;How long until I reach my savings
         goal?&rdquo;, without sign-ups, pop-ups or sales pitches.
+      </p>
+
+      <h2>Who runs {SITE_NAME}</h2>
+      <p>
+        {SITE_OWNER.name
+          ? `${SITE_NAME} is an independent website created and run by ${SITE_OWNER.name}${SITE_OWNER.location ? `, based in ${SITE_OWNER.location}` : ""}.`
+          : `${SITE_NAME} is an independent, self-funded website.`}{" "}
+        It isn&rsquo;t owned by a bank, lender or financial company, and we don&rsquo;t sell or
+        recommend financial products. We built it because most calculators either hide how they work
+        or exist mainly to sell you a loan. Every tool here shows its formula, explains its
+        assumptions and names its official sources where rules depend on the law.
       </p>
 
       <h2>What we believe</h2>

@@ -93,7 +93,7 @@ export const tools: readonly Tool[] = [
       "Enter the home price, your down payment and the interest rate to see your full monthly housing payment: principal and interest plus property tax, insurance, PMI and HOA dues, with a year-by-year amortization schedule.",
     methodology:
       "Principal and interest use the standard fixed-rate amortization formula with monthly compounding. Yearly tax, insurance, PMI and HOA amounts are divided by 12. The PMI end date assumes automatic cancellation at 78% of the original home price. Closing costs are not included.",
-    related: ["loan-calculator", "car-loan-calculator", "savings-goal-calculator"],
+    related: ["rent-vs-buy-calculator", "loan-calculator", "savings-goal-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -107,7 +107,7 @@ export const tools: readonly Tool[] = [
       "Enter the vehicle price, your down payment, trade-in value, sales tax and APR to see your monthly car payment, how much you'll finance, the total interest and what the car really costs you over the loan.",
     methodology:
       "Amount financed = price + sales tax − down payment − trade-in. The payment uses the standard fixed-rate amortization formula with monthly compounding. Registration, title, dealer fees and add-ons are not included.",
-    related: ["loan-calculator", "mortgage-calculator", "savings-goal-calculator"],
+    related: ["loan-calculator", "car-loan-calculator-canada", "savings-goal-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -116,12 +116,12 @@ export const tools: readonly Tool[] = [
     name: "Compound Interest Calculator",
     metaTitle: "Compound Interest Calculator & Chart",
     description:
-      "See how your savings grow with compound interest and regular monthly contributions. Compare yearly, monthly and daily compounding with a year-by-year chart.",
+      "See how savings grow with compound interest and monthly contributions. Compare yearly, monthly and daily compounding with a year-by-year chart.",
     intro:
       "Enter a starting amount, a monthly contribution, an interest rate and a number of years to see your final balance, how much of it is interest, and how your money grows year by year.",
     methodology:
       "Interest compounds at the chosen frequency, converted to an equivalent monthly rate. Contributions are added at the end of each month. The rate is assumed constant; taxes, fees and inflation are not included.",
-    related: ["savings-goal-calculator", "inflation-calculator", "loan-calculator"],
+    related: ["savings-goal-calculator", "inflation-calculator", "401k-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -266,6 +266,95 @@ export const tools: readonly Tool[] = [
     methodology:
       "Uses fixed monthly payments on a fixed-rate loan with interest at the rate ÷ 12 each month, rounded to the cent. Federal student loans accrue interest daily and offer other repayment plans, so actual figures can differ slightly.",
     related: ["loan-calculator", "personal-loan-calculator", "debt-snowball-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "rent-vs-buy-calculator",
+    category: "mortgage",
+    name: "Rent vs Buy Calculator",
+    metaTitle: "Rent vs Buy Calculator: Which Is Cheaper?",
+    description:
+      "Compare renting and buying a home over the years you plan to stay: net worth each year, the break-even year and which option leaves you better off.",
+    intro:
+      "Enter your rent, the home you're considering and how long you'll stay. The calculator compares your net worth if you buy with your net worth if you rent and invest the difference, year by year, to show which comes out ahead and when.",
+    methodology:
+      "Buying: down payment and closing costs upfront, then mortgage, property tax and upkeep; net worth is the home's value after selling costs minus the loan balance. Renting: the upfront cash is invested, and each month whoever pays less invests the difference at your chosen return. Taxes on gains and mortgage interest deductions are not included.",
+    related: ["mortgage-calculator", "compound-interest-calculator", "inflation-calculator"],
+    updated: "2026-11-01",
+  },
+  {
+    slug: "401k-calculator",
+    category: "savings",
+    name: "401(k) Calculator",
+    metaTitle: "401(k) Calculator with Employer Match",
+    description:
+      "Project your 401(k) balance at retirement with your contributions, employer match, salary growth and investment returns, using the 2026 IRS limits.",
+    intro:
+      "Enter your age, salary, contribution rate and employer match to see how much your 401(k) could be worth at retirement, how much of it comes from you, your employer and investment growth, and whether you're above the IRS limit.",
+    methodology:
+      "Contributions are invested monthly and grow at your expected return. Your contribution is capped at the 2026 IRS limit for your age ($24,500, plus catch-up from 50; source: IRS, checked November 1, 2026), and the limit is not projected to rise. The match is applied to what you contribute. Taxes, fees and inflation are not included.",
+    related: ["compound-interest-calculator", "savings-goal-calculator", "raise-calculator"],
+    country: "US",
+    updated: "2026-11-01",
+  },
+  {
+    slug: "rrsp-calculator",
+    category: "savings",
+    name: "RRSP Calculator",
+    metaTitle: "RRSP Calculator: Growth & Tax Refund",
+    description:
+      "Estimate how much your RRSP could grow, the tax refund from each year's contribution and whether you're within your contribution limit for 2026.",
+    intro:
+      "Enter your current RRSP balance, yearly contribution, expected return and marginal tax rate to see your future RRSP value, your estimated yearly tax refund and your contribution room based on last year's earned income.",
+    methodology:
+      "Contributions are added at the end of each year and the balance grows at your chosen return. The refund estimate is the contribution × your marginal tax rate. Room is 18% of last year's earned income up to the 2026 limit of $33,810 (CRA, checked November 1, 2026) plus any unused room.",
+    related: ["compound-interest-calculator", "savings-goal-calculator", "inflation-calculator"],
+    country: "CA",
+    updated: "2026-11-01",
+  },
+  {
+    slug: "car-loan-calculator-canada",
+    category: "loans",
+    name: "Car Loan Calculator (Canada)",
+    metaTitle: "Car Loan Calculator Canada (GST/HST/PST)",
+    description:
+      "Calculate your monthly and bi-weekly car payment in Canada, including GST/HST and provincial sales tax for your province, down payment and trade-in.",
+    intro:
+      "Enter the vehicle price, your down payment and trade-in, your province and the loan rate and term to see your monthly and bi-weekly payments, the sales tax you'll pay and the total interest.",
+    methodology:
+      "Sales tax is charged on the price minus the trade-in using GST/HST rates from the CRA and provincial rates checked November 1, 2026. The payment uses the standard fixed-rate formula; bi-weekly payments use 26 payments a year at the annual rate ÷ 26.",
+    related: ["car-loan-calculator", "personal-loan-calculator", "loan-calculator"],
+    country: "CA",
+    updated: "2026-11-01",
+  },
+  {
+    slug: "mortgage-calculator-uk",
+    category: "mortgage",
+    name: "UK Mortgage Calculator",
+    metaTitle: "UK Mortgage Calculator: Repayments & LTV",
+    description:
+      "Work out your monthly mortgage repayments in the UK for a repayment or interest-only mortgage, with your loan-to-value and a Stamp Duty estimate.",
+    intro:
+      "Enter the property price, your deposit, the interest rate and the mortgage term to see your monthly payment, total interest and loan-to-value, plus an optional Stamp Duty estimate for England and Northern Ireland.",
+    methodology:
+      "Repayment mortgages use the standard fixed-rate formula with monthly payments; interest-only payments are the loan × rate ÷ 12. Stamp Duty uses the 2026/27 residential rates from gov.uk (checked 1 November 2026) for a main home, without surcharges.",
+    related: ["take-home-pay-calculator-uk", "rent-vs-buy-calculator", "mortgage-calculator"],
+    country: "UK",
+    updated: "2026-11-01",
+  },
+  {
+    slug: "take-home-pay-calculator-uk",
+    category: "salary",
+    name: "UK Take-Home Pay Calculator",
+    metaTitle: "UK Take-Home Pay Calculator 2026/27",
+    description:
+      "Calculate your UK take-home pay after Income Tax, National Insurance, pension and student loan, with yearly, monthly and weekly figures for 2026/27.",
+    intro:
+      "Enter your salary or hourly rate, where you pay tax, your pension contribution, student loan plan and tax code to see your take-home pay and every deduction by year, month and week.",
+    methodology:
+      "Uses the 2026/27 Income Tax bands for England, Wales and Northern Ireland or Scotland, employee National Insurance and student loan thresholds from gov.uk (checked 1 November 2026). Pension is deducted before tax (net pay arrangement). Figures are yearly; payroll works per pay period, so payslips can differ slightly.",
+    related: ["mortgage-calculator-uk", "salary-to-hourly-calculator", "raise-calculator"],
+    country: "UK",
     updated: "2026-11-01",
   },
 ];
