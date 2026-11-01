@@ -5,10 +5,9 @@ import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { ADSENSE_CLIENT } from "@/lib/ads";
+import { GA_ID } from "@/lib/analytics";
 import { pageOpenGraph, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim() || undefined;
 
 const inter = Inter({
   variable: "--font-inter",

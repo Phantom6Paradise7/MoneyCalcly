@@ -104,6 +104,8 @@ public/                      ads.txt, static assets
   (`app/ads.txt/route.ts`; do not add a `public/ads.txt`).
 - `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_TOP`, `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_BOTTOM`: ad unit IDs for the
   two `AdSlot` positions on tool pages (optional; empty = slot renders nothing).
-- `NEXT_PUBLIC_GA_ID`: `G-XXXXXXXXXX` (optional, GA4 via `@next/third-parties`)
+- `NEXT_PUBLIC_GA_ID`: optional override. GA4 (`@next/third-parties`) uses `G-723RPSNM9P` from
+  `lib/analytics.ts` automatically in Vercel production builds (`VERCEL_ENV=production`) and is
+  off in local dev and previews.
 
 All `NEXT_PUBLIC_*` values are baked in at build time: redeploy after changing them.
