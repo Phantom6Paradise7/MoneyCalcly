@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { calculators } from "@/components/calculators";
+import { EmbedButton } from "@/components/calculators/EmbedButton";
 import { PageHero } from "@/components/layout/PageHero";
 import { TableOfContents } from "@/components/layout/TableOfContents";
 import { ToolCard } from "@/components/layout/ToolCard";
@@ -123,6 +124,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
           <Icon name="info" className="mt-0.5 size-3.5 shrink-0" />
           Results are estimates for educational purposes and are not financial advice.
         </p>
+        <EmbedButton src={absoluteUrl(`/embed/${tool.slug}`)} title={tool.name} />
 
         {/* 4. Ad slot */}
         <AdSlot position="toolTop" />

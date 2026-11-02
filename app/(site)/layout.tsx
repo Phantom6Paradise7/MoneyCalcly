@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import Script from "next/script";
+import { SiteChrome } from "@/components/layout/SiteChrome";
+import { ADSENSE_CLIENT } from "@/lib/ads";
+import { GA_ID } from "@/lib/analytics";
+
+// Site chrome, ads and analytics. Lives in a route group so /embed widgets (which run inside
+// other people's pages) get none of it.
+export const metadata: Metadata = {
+  // Lets AdSense verify site ownership during review. The ad script itself loads with
+  // lazyOnload (see below) so it never competes with the page for first paint.
+  ...(ADSENSE_CLIENT && { other: { "google-adsense-account": ADSENSE_CLIENT } }),
+};
+
+export default function SiteLayout({ children }: LayoutProps<"/">) {
+  return (
+    <>
+      <SiteChrome>{children}</SiteChrome>
+      {ADSENSE_CLIENT && (
+        <Script
+          id="adsense"
+          async
+          strategy="lazyOnload"
+          crossOrigin="anonymous"
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
+        />
+      )}
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+    </>
+  );
+}

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { EmbedContext } from "./EmbedContext";
 
 const button =
   "inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50";
@@ -9,10 +10,15 @@ const button =
 /** "Copy link" (URL already holds the inputs) and "Reset" buttons for a calculator. */
 export function CalculatorActions({ onReset }: { onReset: () => void }) {
   const [copied, setCopied] = useState(false);
+  const embedOf = useContext(EmbedContext);
 
   async function copyLink() {
+    // Inside an embed widget, share the full tool page (same inputs), not the bare widget URL.
+    const href = embedOf
+      ? `${window.location.origin}${embedOf}${window.location.search}`
+      : window.location.href;
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

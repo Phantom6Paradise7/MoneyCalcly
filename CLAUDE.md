@@ -21,12 +21,14 @@ Goal: fast, trustworthy, SEO-friendly static pages monetized with AdSense.
 
 ```
 app/
-  layout.tsx                 root layout (Header, Footer, fonts, scripts)
-  page.tsx                   home: all categories + tools from the registry
-  [category]/page.tsx        category listing (generateStaticParams from registry)
-  [category]/[tool]/page.tsx tool page template (generateStaticParams from registry)
-  about/ contact/ privacy-policy/ terms/   static legal/info pages
-  sitemap.ts robots.ts not-found.tsx
+  layout.tsx                 bare root layout (html/body, font, CSS, metadataBase)
+  (site)/layout.tsx          Header, Footer, AdSense + GA scripts (route group, no URL segment)
+  (site)/page.tsx            home: all categories + tools from the registry
+  (site)/[category]/page.tsx        category listing (generateStaticParams from registry)
+  (site)/[category]/[tool]/page.tsx tool page template (generateStaticParams from registry)
+  (site)/about/ contact/ privacy-policy/ terms/   static legal/info pages
+  embed/[tool]/page.tsx      iframe widget: calculator only, no chrome/ads/analytics, noindex
+  sitemap.ts robots.ts not-found.tsx (root 404 brings its own SiteChrome)
 components/
   layout/                    Header, Footer, Breadcrumb
   ui/                        NumberInput, Select, ResultCard, DataTable (generic, no finance logic)

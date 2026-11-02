@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useContext, useId, type ReactNode } from "react";
 import { CalculatorActions } from "./CalculatorActions";
+import { EmbedContext } from "./EmbedContext";
 
 /**
  * Shared calculator card: inputs on the left, results on the right (stacked on mobile), with
@@ -20,10 +21,11 @@ export function CalculatorShell({
   inputs: ReactNode;
   results: ReactNode | null;
   invalidMessage?: string;
-  /** Full-width content under the card, e.g. an amortization table. */
+  /** Full-width content under the card, e.g. an amortization table. Left out of embed widgets. */
   children?: ReactNode;
 }) {
   const titleId = useId();
+  const embedded = useContext(EmbedContext) !== null;
   return (
     <div className="space-y-12">
       <div className="grid overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-lg shadow-zinc-900/5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
@@ -53,7 +55,7 @@ export function CalculatorShell({
           )}
         </section>
       </div>
-      {children}
+      {!embedded && children}
     </div>
   );
 }
