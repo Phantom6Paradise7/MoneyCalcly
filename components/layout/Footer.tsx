@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/lib/site";
-import { categoryPath, getActiveCategories, toolPath, tools } from "@/lib/tools";
+import { categoryPath, getActiveCategories, getTool, POPULAR_TOOLS, toolPath } from "@/lib/tools";
 import { Logo } from "./Logo";
 
 const infoLinks = [
@@ -30,10 +30,11 @@ export function Footer() {
         <nav aria-label="Popular calculators">
           <p className="font-semibold text-white">Popular calculators</p>
           <ul className="mt-4 space-y-2.5">
-            {tools.slice(0, 6).map((t) => (
+            {POPULAR_TOOLS.map((slug) => getTool(slug)!).map((t) => (
               <li key={t.slug}>
                 <Link href={toolPath(t)} className={linkClass}>
                   {t.name}
+                  {t.country === "US" && " (US)"}
                 </Link>
               </li>
             ))}

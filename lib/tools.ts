@@ -20,6 +20,10 @@ export interface Tool {
   name: string;
   /** <title> without the site name; with " | <site name>" it must stay ≤ 60 characters. */
   metaTitle: string;
+  /** One-line blurb for compact cards (home page), ≤ 50 characters. */
+  short: string;
+  /** Extra search terms for the home page search box (lowercase). */
+  keywords: string[];
   /** Meta description and card blurb; ~140-160 characters. */
   description: string;
   /** One-paragraph intro shown under the H1. */
@@ -72,6 +76,8 @@ export const tools: readonly Tool[] = [
     slug: "loan-calculator",
     category: "loans",
     name: "Loan Calculator",
+    short: "Monthly payment and total interest for any loan",
+    keywords: ["loan payment", "amortization", "interest", "emi"],
     metaTitle: "Loan Calculator: Payment & Amortization",
     description:
       "Calculate your monthly loan payment, total interest and full amortization schedule. Free loan calculator for any amount, rate and term.",
@@ -86,6 +92,8 @@ export const tools: readonly Tool[] = [
     slug: "mortgage-calculator",
     category: "mortgage",
     name: "Mortgage Calculator",
+    short: "Monthly payment with tax, insurance and PMI",
+    keywords: ["home loan", "house", "piti", "pmi", "mortgage payment"],
     metaTitle: "Mortgage Calculator with Taxes & PMI",
     description:
       "Estimate your monthly mortgage payment with property tax, home insurance, PMI and HOA dues. See the full breakdown and amortization schedule.",
@@ -100,6 +108,8 @@ export const tools: readonly Tool[] = [
     slug: "car-loan-calculator",
     category: "loans",
     name: "Car Loan Calculator",
+    short: "Car payment with sales tax and trade-in",
+    keywords: ["auto loan", "vehicle", "car finance", "trade-in"],
     metaTitle: "Car Loan Calculator with Tax & Trade-In",
     description:
       "Work out your monthly car payment including sales tax, down payment and trade-in value. See total interest, total cost and the amortization schedule.",
@@ -114,6 +124,8 @@ export const tools: readonly Tool[] = [
     slug: "compound-interest-calculator",
     category: "savings",
     name: "Compound Interest Calculator",
+    short: "See how savings grow with compound interest",
+    keywords: ["investment growth", "interest on interest", "apy"],
     metaTitle: "Compound Interest Calculator & Chart",
     description:
       "See how savings grow with compound interest and monthly contributions. Compare yearly, monthly and daily compounding with a year-by-year chart.",
@@ -128,6 +140,8 @@ export const tools: readonly Tool[] = [
     slug: "savings-goal-calculator",
     category: "savings",
     name: "Savings Goal Calculator",
+    short: "How much to save each month to reach a goal",
+    keywords: ["save money", "target", "monthly saving"],
     metaTitle: "Savings Goal Calculator: Monthly Savings",
     description:
       "Find out how much you need to save each month to reach a savings goal by a target date, including the interest your savings earn along the way.",
@@ -142,6 +156,8 @@ export const tools: readonly Tool[] = [
     slug: "inflation-calculator",
     category: "savings",
     name: "Inflation Calculator",
+    short: "What today's money is worth in the future",
+    keywords: ["purchasing power", "cpi", "prices"],
     metaTitle: "Inflation Calculator: Purchasing Power",
     description:
       "Estimate what today's prices will cost in the future and how much purchasing power your money loses, using an inflation rate you choose.",
@@ -161,6 +177,8 @@ export const tools: readonly Tool[] = [
     slug: "salary-to-hourly-calculator",
     category: "salary",
     name: "Salary to Hourly Calculator",
+    short: "Turn an annual salary into an hourly wage",
+    keywords: ["hourly rate", "wage", "pay per hour"],
     metaTitle: "Salary to Hourly Wage Calculator",
     description:
       "Convert an annual salary to an hourly wage, plus daily, weekly, bi-weekly and monthly pay. Includes your hours, paid weeks and paid days off.",
@@ -180,6 +198,8 @@ export const tools: readonly Tool[] = [
     slug: "hourly-to-salary-calculator",
     category: "salary",
     name: "Hourly to Salary Calculator",
+    short: "Turn an hourly wage into a yearly salary",
+    keywords: ["annual pay", "yearly income", "wage"],
     metaTitle: "Hourly to Annual Salary Calculator",
     description:
       "Convert an hourly wage to annual salary and see daily, weekly, bi-weekly and monthly pay, plus what your paid time off is worth.",
@@ -194,6 +214,8 @@ export const tools: readonly Tool[] = [
     slug: "overtime-calculator",
     category: "salary",
     name: "Overtime Calculator",
+    short: "Overtime pay at time and a half or double",
+    keywords: ["time and a half", "double time", "extra hours"],
     metaTitle: "Overtime Pay Calculator: 1.5x & 2x",
     description:
       "Calculate overtime pay at time and a half or double time. See your overtime rate, regular pay, overtime pay and total pay for the period.",
@@ -208,6 +230,8 @@ export const tools: readonly Tool[] = [
     slug: "raise-calculator",
     category: "salary",
     name: "Raise Calculator",
+    short: "Your new salary after a percentage raise",
+    keywords: ["pay rise", "salary increase", "promotion"],
     metaTitle: "Raise Calculator: New Salary After Raise",
     description:
       "Work out your new salary after a raise by percentage or dollar amount, and see how much more you'll earn per year, month and paycheck.",
@@ -227,6 +251,8 @@ export const tools: readonly Tool[] = [
     slug: "credit-card-payoff-calculator",
     category: "debt",
     name: "Credit Card Payoff Calculator",
+    short: "How long to pay off a credit card",
+    keywords: ["credit card debt", "minimum payment", "apr"],
     metaTitle: "Credit Card Payoff Calculator",
     description:
       "See how long it will take to pay off a credit card and how much interest you'll pay, or find the monthly payment to be debt-free by a set date.",
@@ -241,6 +267,8 @@ export const tools: readonly Tool[] = [
     slug: "debt-snowball-calculator",
     category: "debt",
     name: "Debt Snowball vs Avalanche Calculator",
+    short: "Compare debt snowball and avalanche plans",
+    keywords: ["avalanche", "pay off debt", "debt payoff plan"],
     metaTitle: "Debt Snowball vs Avalanche Calculator",
     description:
       "Compare the debt snowball and debt avalanche methods for your own debts: payoff date, total interest, interest saved and the order each debt is paid off.",
@@ -259,6 +287,8 @@ export const tools: readonly Tool[] = [
     slug: "personal-loan-calculator",
     category: "loans",
     name: "Personal Loan Calculator",
+    short: "Personal loan payment and true APR with fees",
+    keywords: ["origination fee", "apr", "unsecured loan"],
     metaTitle: "Personal Loan Calculator with Fee & APR",
     description:
       "Calculate a personal loan's monthly payment, total interest and true APR including an origination fee, so you can compare offers fairly.",
@@ -273,6 +303,8 @@ export const tools: readonly Tool[] = [
     slug: "student-loan-calculator",
     category: "loans",
     name: "Student Loan Calculator",
+    short: "Student loan payment and payoff with extra",
+    keywords: ["college loan", "education loan", "pay off early"],
     metaTitle: "Student Loan Calculator: Extra Payments",
     description:
       "Estimate your student loan payment on a 10, 20 or 25-year term and see how many months and how much interest you save by paying extra each month.",
@@ -287,6 +319,8 @@ export const tools: readonly Tool[] = [
     slug: "rent-vs-buy-calculator",
     category: "mortgage",
     name: "Rent vs Buy Calculator",
+    short: "Is renting or buying cheaper for you?",
+    keywords: ["buy a house", "renting", "home ownership"],
     metaTitle: "Rent vs Buy Calculator: Which Is Cheaper?",
     description:
       "Compare renting and buying a home over the years you plan to stay: net worth each year, the break-even year and which option leaves you better off.",
@@ -301,6 +335,8 @@ export const tools: readonly Tool[] = [
     slug: "401k-calculator",
     category: "savings",
     name: "401(k) Calculator",
+    short: "Project your 401(k) balance at retirement",
+    keywords: ["retirement", "employer match", "401k"],
     metaTitle: "401(k) Calculator with Employer Match",
     description:
       "Project your 401(k) balance at retirement with your contributions, employer match, salary growth and investment returns, using the 2026 IRS limits.",
@@ -316,6 +352,8 @@ export const tools: readonly Tool[] = [
     slug: "rrsp-calculator",
     category: "savings",
     name: "RRSP Calculator",
+    short: "Project your RRSP and contribution room",
+    keywords: ["retirement", "canada", "rrsp room"],
     metaTitle: "RRSP Calculator: Growth & Tax Refund",
     description:
       "Estimate how much your RRSP could grow, the tax refund from each year's contribution and whether you're within your contribution limit for 2026.",
@@ -331,6 +369,8 @@ export const tools: readonly Tool[] = [
     slug: "car-loan-calculator-canada",
     category: "loans",
     name: "Car Loan Calculator (Canada)",
+    short: "Car payment with GST/HST/PST by province",
+    keywords: ["auto loan canada", "hst", "bi-weekly"],
     metaTitle: "Car Loan Calculator Canada (GST/HST/PST)",
     description:
       "Calculate your monthly and bi-weekly car payment in Canada, including GST/HST and provincial sales tax for your province, down payment and trade-in.",
@@ -346,6 +386,8 @@ export const tools: readonly Tool[] = [
     slug: "mortgage-calculator-uk",
     category: "mortgage",
     name: "UK Mortgage Calculator",
+    short: "UK repayments, LTV and Stamp Duty",
+    keywords: ["stamp duty", "ltv", "uk home loan"],
     metaTitle: "UK Mortgage Calculator: Repayments & LTV",
     description:
       "Work out your monthly mortgage repayments in the UK for a repayment or interest-only mortgage, with your loan-to-value and a Stamp Duty estimate.",
@@ -361,6 +403,8 @@ export const tools: readonly Tool[] = [
     slug: "take-home-pay-calculator-uk",
     category: "salary",
     name: "UK Take-Home Pay Calculator",
+    short: "UK salary after tax, NI and pension",
+    keywords: ["net pay", "income tax", "national insurance", "paye"],
     metaTitle: "UK Take-Home Pay Calculator 2026/27",
     description:
       "Calculate your UK take-home pay after Income Tax, National Insurance, pension and student loan, with yearly, monthly and weekly figures for 2026/27.",
@@ -376,6 +420,8 @@ export const tools: readonly Tool[] = [
     slug: "paycheck-calculator",
     category: "salary",
     name: "Paycheck Calculator",
+    short: "US take-home pay per paycheck after tax",
+    keywords: ["take home pay", "net pay", "salary after tax", "w-4", "withholding"],
     metaTitle: "Paycheck Calculator 2026: Take-Home Pay",
     description:
       "Estimate your 2026 take-home pay per paycheck after federal tax, Social Security, Medicare, state tax, 401(k) and health insurance.",
@@ -406,6 +452,25 @@ export const paycheckStates = [
 ] as const;
 
 export type PaycheckState = (typeof paycheckStates)[number];
+
+/** Tools shown first for each category on the home page (up to 3; the rest are on the category page). */
+export const HOME_FEATURED: Record<CategorySlug, string[]> = {
+  loans: ["loan-calculator", "car-loan-calculator", "personal-loan-calculator"],
+  mortgage: ["mortgage-calculator", "rent-vs-buy-calculator", "mortgage-calculator-uk"],
+  salary: ["paycheck-calculator", "take-home-pay-calculator-uk", "salary-to-hourly-calculator"],
+  savings: ["compound-interest-calculator", "401k-calculator", "savings-goal-calculator"],
+  debt: ["credit-card-payoff-calculator", "debt-snowball-calculator"],
+};
+
+/** Footer "Popular calculators", in order. */
+export const POPULAR_TOOLS = [
+  "loan-calculator",
+  "mortgage-calculator",
+  "paycheck-calculator",
+  "take-home-pay-calculator-uk",
+  "car-loan-calculator",
+  "compound-interest-calculator",
+];
 
 export const PAYCHECK_TOOL = "paycheck-calculator";
 

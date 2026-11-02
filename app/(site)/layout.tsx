@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import Script from "next/script";
+import { Analytics } from "@/components/analytics/Analytics";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { ADSENSE_CLIENT } from "@/lib/ads";
 import { GA_ID } from "@/lib/analytics";
@@ -26,7 +26,8 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
           src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
         />
       )}
-      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+      {/* Renders even without GA_ID so ?no_track and the "Tracking off" badge work everywhere. */}
+      <Analytics gaId={GA_ID} />
     </>
   );
 }

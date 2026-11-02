@@ -111,6 +111,8 @@ public/                      ads.txt, static assets
   two `AdSlot` positions on tool pages (optional; empty = slot renders nothing).
 - `NEXT_PUBLIC_GA_ID`: optional override. GA4 (`@next/third-parties`) uses `G-723RPSNM9P` from
   `lib/analytics.ts` automatically in Vercel production builds (`VERCEL_ENV=production`) and is
-  off in local dev and previews.
+  off in local dev and previews. Visiting any page with `?no_track=1` turns GA off in that browser
+  (localStorage `cmc_no_track`, "Tracking off" badge); `?no_track=0` turns it back on. Send GA events
+  only through `trackEvent` in `lib/tracking.ts`, which respects the opt-out.
 
 All `NEXT_PUBLIC_*` values are baked in at build time: redeploy after changing them.

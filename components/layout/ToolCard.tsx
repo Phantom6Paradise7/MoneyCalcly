@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CountryBadge } from "@/components/ui/CountryBadge";
 import { Icon } from "@/components/ui/Icon";
 import { type Tool, toolPath } from "@/lib/tools";
 
@@ -19,11 +20,7 @@ export function ToolCard({
         <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent ring-1 ring-accent/10">
           <Icon name={tool.category} />
         </span>
-        {tool.country && (
-          <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-xs font-medium text-zinc-600">
-            {tool.country}
-          </span>
-        )}
+        {tool.country && <CountryBadge country={tool.country} />}
       </div>
       <Heading className="mt-4 font-semibold text-zinc-900 group-hover:text-accent-strong">
         {tool.name}
