@@ -73,3 +73,9 @@ export const STATIC_PAGES = {
 } as const;
 
 export type StaticPagePath = keyof typeof STATIC_PAGES;
+
+/**
+ * IndexNow key (indexnow.org). Served as public/<key>.txt, i.e. https://clearmoneycalcs.com/<key>.txt;
+ * scripts/indexnow.mjs submits changed URLs with it. Changing it means renaming that file too.
+ */
+export const INDEXNOW_KEY = "f556dfd9f32637bd6b408f0284cf0e8b";
