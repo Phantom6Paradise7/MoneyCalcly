@@ -8,6 +8,8 @@ export type Country = "US" | "UK" | "CA";
 export interface Category {
   slug: CategorySlug;
   name: string;
+  /** Singular label for running text, e.g. "View all 5 loan calculators". */
+  label: string;
   /** H1 and page title, e.g. "Loan Calculators". */
   title: string;
   description: string;
@@ -41,30 +43,35 @@ export interface Tool {
 export const categories: readonly Category[] = [
   {
     slug: "loans",
+    label: "loan",
     name: "Loans",
     title: "Loan Calculators",
     description: "Monthly payments, total interest and payoff schedules for any loan.",
   },
   {
     slug: "mortgage",
+    label: "mortgage",
     name: "Mortgage",
     title: "Mortgage Calculators",
     description: "Home loan payments, affordability and rent-vs-buy comparisons.",
   },
   {
     slug: "salary",
+    label: "salary",
     name: "Salary",
     title: "Salary Calculators",
     description: "Convert pay between hourly and yearly, overtime, raises and take-home pay.",
   },
   {
     slug: "savings",
+    label: "savings",
     name: "Savings",
     title: "Savings Calculators",
     description: "Compound interest, savings goals, inflation and retirement accounts.",
   },
   {
     slug: "debt",
+    label: "debt",
     name: "Debt",
     title: "Debt Calculators",
     description: "Credit card payoff and debt snowball plans to get debt-free faster.",

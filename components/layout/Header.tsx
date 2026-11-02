@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 
 export function Header() {
   return (
-    <header className="relative z-40 border-b border-zinc-200/80 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/75 sm:sticky sm:top-0">
+    <header className="relative z-40 border-b border-zinc-200/80 bg-white sm:sticky sm:top-0">
       <div className="container-page flex flex-col gap-1 py-3 sm:h-16 sm:flex-row sm:items-center sm:justify-between sm:py-0">
         <Logo />
         <div className="relative -mx-4 sm:mx-0">

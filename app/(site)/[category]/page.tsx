@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/[category]">): Pr
   const category = findActiveCategory((await params).category);
   if (!category) return NOT_FOUND_METADATA;
   const title = category.title;
-  const description = `Free ${category.name.toLowerCase()} calculators. ${category.description}`;
+  const description = `Free ${category.label} calculators. ${category.description}`;
   return {
     title,
     description,

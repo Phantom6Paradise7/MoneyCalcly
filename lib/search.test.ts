@@ -68,3 +68,16 @@ describe("home page lists", () => {
     expect(byCountry.US.some((l) => l.href === "/salary/paycheck-calculator/texas")).toBe(true);
   });
 });
+
+describe("category labels", () => {
+  it("reads naturally in 'View all N <label> calculators'", async () => {
+    const { categories } = await import("./tools");
+    expect(Object.fromEntries(categories.map((c) => [c.slug, c.label]))).toEqual({
+      loans: "loan",
+      mortgage: "mortgage",
+      salary: "salary",
+      savings: "savings",
+      debt: "debt",
+    });
+  });
+});

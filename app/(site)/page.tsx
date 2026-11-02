@@ -182,7 +182,7 @@ export default function Home() {
                 href={categoryPath(c.slug)}
                 className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-strong"
               >
-                View all {all.length} {c.name.toLowerCase()} calculators
+                View all {all.length} {c.label} calculators
                 <Icon name="arrowRight" className="size-4" />
               </Link>
             </div>
