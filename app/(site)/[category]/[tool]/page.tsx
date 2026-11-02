@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { calculators } from "@/components/calculators";
 import { EmbedButton } from "@/components/calculators/EmbedButton";
+import { FaqList, faqJsonLd } from "@/components/layout/FaqList";
 import { PageHero } from "@/components/layout/PageHero";
 import { TableOfContents } from "@/components/layout/TableOfContents";
 import { ToolCard } from "@/components/layout/ToolCard";
@@ -84,15 +85,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
           },
-          {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: f.answer },
-            })),
-          },
+          faqJsonLd(faqs),
           breadcrumbJsonLd(crumbs),
         ]}
       />
@@ -137,27 +130,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
             </article>
 
             {/* 6. FAQs */}
-            <section aria-labelledby="faq" className="mt-14 max-w-3xl">
-              <h2 id="faq" className="text-2xl font-bold tracking-tight text-zinc-900">
-                Frequently asked questions
-              </h2>
-              <div className="mt-5 divide-y divide-zinc-200 rounded-2xl border border-zinc-200 bg-white">
-                {faqs.map((f) => (
-                  <details key={f.question} className="group px-5 py-1 open:bg-zinc-50/60">
-                    <summary className="flex cursor-pointer list-none items-start justify-between gap-4 py-4 font-semibold text-zinc-900 [&::-webkit-details-marker]:hidden">
-                      {f.question}
-                      <span
-                        aria-hidden="true"
-                        className="grid size-6 shrink-0 place-items-center rounded-full bg-zinc-100 text-zinc-500 transition-transform group-open:rotate-45 group-open:bg-accent-soft group-open:text-accent"
-                      >
-                        +
-                      </span>
-                    </summary>
-                    <p className="pb-5 leading-7 text-zinc-700">{f.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
+            <FaqList faqs={faqs} />
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">

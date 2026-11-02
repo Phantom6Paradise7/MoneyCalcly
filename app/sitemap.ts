@@ -4,6 +4,8 @@ import {
   categoryPath,
   getActiveCategories,
   getToolsByCategory,
+  paycheckStatePath,
+  paycheckStates,
   toolPath,
   tools,
 } from "@/lib/tools";
@@ -31,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(t.updated),
       changeFrequency: "monthly" as const,
       priority: 0.9,
+    })),
+    ...paycheckStates.map((s) => ({
+      url: absoluteUrl(paycheckStatePath(s.slug)),
+      lastModified: new Date(s.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
     ...Object.entries(STATIC_PAGES).map(([path, updated]) => ({
       url: absoluteUrl(path),

@@ -1,0 +1,88 @@
+export const description =
+  "Estimate your 2026 Ohio take-home pay using Ohio's new withholding formula, plus federal tax, Social Security and Medicare, per paycheck.";
+
+export const intro =
+  "Work out an Ohio paycheck after federal income tax, Social Security, Medicare and Ohio state income tax, using the withholding formula that took effect on August 1, 2026. Enter your pay, pay frequency and any pre-tax 401(k) or health insurance.";
+
+export const faqs = [
+  {
+    question: "How is Ohio income tax withheld in 2026?",
+    answer:
+      "From August 1, 2026, Ohio employers can use a formula with three rows: 1.6% on annual taxable wages up to $26,050, then $416.80 plus 2.99% of wages over $26,050, then $2,627.91 plus 3.40% of wages over $100,000. Taxable wages are your annual wages minus $650 for each exemption on Form IT 4.",
+  },
+  {
+    question: "Why did my Ohio withholding change in August 2026?",
+    answer:
+      "The Ohio Department of Taxation issued new withholding tables and a new computer formula effective August 1, 2026. Paychecks before that date used the earlier tables, so withholding for the year as a whole may differ slightly from this estimate.",
+  },
+  {
+    question: "Does this include Ohio city income tax?",
+    answer:
+      "No. Most Ohio cities and villages levy their own municipal income tax, and some school districts levy a school district income tax. Rates depend on where you live and work, so they aren't included here. Check your pay stub or your city's tax office for your rate.",
+  },
+  {
+    question: "How many exemptions should I claim on Ohio Form IT 4?",
+    answer:
+      "Generally one for yourself, one for your spouse if married, and one for each dependent. Each exemption reduces your Ohio taxable wages by $650 a year for withholding. The calculator assumes one exemption, or two if you're married filing jointly.",
+  },
+  {
+    question: "Do Ohio employees pay state disability or family leave tax?",
+    answer:
+      "No. Ohio has no state disability insurance or paid family leave payroll tax for employees; your Ohio state deduction is income tax only.",
+  },
+];
+
+## How Ohio withholding works in 2026
+
+Ohio's withholding formula changed on **August 1, 2026**. The new optional computer formula from the Ohio Department of Taxation has three rows:
+
+| Annual taxable wages | Ohio withholding                         |
+| -------------------- | ---------------------------------------- |
+| $26,050 or less      | 1.6% of taxable wages                    |
+| $26,050 to $100,000  | $416.80 + 2.99% of wages over $26,050    |
+| More than $100,000   | $2,627.91 + 3.40% of wages over $100,000 |
+
+**Taxable wages** are your yearly wages (after pre-tax 401(k) and health insurance) minus **$650** for each exemption you claim on Form IT 4. Your employer annualizes each paycheck, applies the formula and divides by the number of pay periods.
+
+The formula is a withholding estimate, not your final Ohio tax. Your actual liability is worked out on Form IT 1040, which has its own rates and credits.
+
+### Worked example
+
+<Callout type="example" title="$65,000 a year in Ohio, single, paid bi-weekly, one exemption">
+
+- Ohio taxable wages: $65,000 − $650 = **$64,350**
+- Ohio withholding: $416.80 + 2.99% × ($64,350 − $26,050) = **$1,561.97** a year, or **$60.08** per paycheck
+- Federal taxable income: $65,000 − $16,100 = $48,900; federal income tax **$5,620**
+- Social Security **$4,030** and Medicare **$942.50**
+- Take-home pay: **$52,845.53** a year, or **$2,032.52** per paycheck, before any city or school district tax
+
+</Callout>
+
+## Ohio's local income taxes
+
+Ohio is known for its local income taxes. Most cities and villages tax wages earned there, and many tax residents who work elsewhere too, often with a credit for tax paid to the work city. Some school districts add their own income tax for residents.
+
+These taxes vary from one place to the next, so this calculator leaves them out. To include yours, look at the local tax lines on your pay stub, or multiply your wages by your city's rate and subtract it from the take-home pay shown here.
+
+## Lowering your Ohio tax
+
+- **401(k) contributions**: in this calculator, traditional 401(k) contributions reduce Ohio wages as they do federal wages.
+- **Pre-tax health insurance**: premiums through a cafeteria plan reduce Ohio wages, and Social Security and Medicare too.
+- **Exemptions**: claim the exemptions you're entitled to on Form IT 4. Each one lowers your yearly Ohio taxable wages by $650.
+
+These are estimates of what's withheld. Your Ohio refund or balance due is settled when you file your state and local returns.
+
+## The same Ohio salary at other pay frequencies
+
+For the $65,000 example (single, one exemption, no pre-tax deductions):
+
+| Pay frequency     | Gross per paycheck | Ohio tax | Take-home per paycheck |
+| ----------------- | ------------------ | -------- | ---------------------- |
+| Weekly (52)       | $1,250.00          | $30.04   | $1,016.25              |
+| Bi-weekly (26)    | $2,500.00          | $60.08   | $2,032.52              |
+| Semi-monthly (24) | $2,708.33          | $65.08   | $2,201.89              |
+| Monthly (12)      | $5,416.67          | $130.16  | $4,403.81              |
+
+## Filing status and 401(k) in Ohio
+
+Married filing jointly adds a second $650 exemption, so Ohio withholding on $65,000 falls slightly to **$1,542.54**, while federal income tax drops to **$3,440**. A 6% 401(k) contribution ($3,900) lowers Ohio withholding to **$1,445.36** and federal income tax to **$5,152**.

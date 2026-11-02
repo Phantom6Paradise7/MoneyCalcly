@@ -1,0 +1,124 @@
+export const faqs = [
+  {
+    question: "How is federal income tax withheld from my paycheck?",
+    answer:
+      "Your employer estimates your yearly wages from each paycheck, subtracts pre-tax deductions such as 401(k) contributions and the standard deduction for your filing status, applies the 2026 tax brackets, and spreads the result across your paychecks. The exact amount also depends on what you entered on Form W-4, such as other income, extra withholding or credits for dependents.",
+  },
+  {
+    question: "What are Social Security and Medicare taxes?",
+    answer:
+      "Together they're called FICA taxes. In 2026 you pay 6.2% of your wages for Social Security, up to a wage base of $184,500, and 1.45% for Medicare on all wages. Once your wages for the year pass $200,000, your employer also withholds a 0.9% Additional Medicare Tax on the amount above that.",
+  },
+  {
+    question: "Does a 401(k) contribution lower my taxes?",
+    answer:
+      "A traditional pre-tax 401(k) contribution lowers the wages your federal income tax is based on, and in most states your state income tax too. It does not lower Social Security or Medicare tax. Roth 401(k) contributions are taken after tax, so they don't reduce your withholding.",
+  },
+  {
+    question: "Why does my paycheck differ from this estimate?",
+    answer:
+      "Payroll systems calculate each paycheck separately, your W-4 may include extra withholding, credits or other income, and your pay may include bonuses, overtime or deductions this calculator doesn't cover, such as dental, vision, HSA or local taxes. Use the estimate as a starting point and compare it with your pay stub.",
+  },
+  {
+    question: "What's the difference between bi-weekly and semi-monthly pay?",
+    answer:
+      "Bi-weekly pay comes every two weeks, so you get 26 paychecks a year, and two months a year have three paydays. Semi-monthly pay comes twice a month on set dates, so you get 24 paychecks a year, each slightly larger than a bi-weekly one for the same salary.",
+  },
+  {
+    question: "Which filing status should I choose?",
+    answer:
+      "Pick the status you expect to use on your tax return: single, married filing jointly or head of household. Head of household generally applies to unmarried people who pay more than half the cost of keeping up a home for a qualifying person. If you're unsure, the IRS has an interactive tool to help you decide.",
+  },
+];
+
+## How to use this paycheck calculator
+
+1. **Gross pay**: enter your salary for the year, or switch to pay per paycheck and enter the amount before any deductions.
+2. **Pay frequency**: weekly (52 paychecks), bi-weekly (26), semi-monthly (24) or monthly (12).
+3. **Filing status**: single, married filing jointly or head of household.
+4. **401(k) contribution**: the percentage of your gross pay you put into a traditional, pre-tax 401(k).
+5. **Health insurance**: the pre-tax premium taken out of each paycheck, as shown on your pay stub.
+6. **State**: choose your state to add state income tax and any state payroll taxes, or leave it on federal only.
+
+The results show your take-home pay per paycheck and for the year, with every deduction listed in both columns.
+
+## Paycheck calculators by state
+
+Each state page uses that state's official 2026 withholding tables and explains its own payroll taxes:
+
+- [California paycheck calculator](/salary/paycheck-calculator/california): income tax plus 1.3% State Disability Insurance
+- [Texas paycheck calculator](/salary/paycheck-calculator/texas): no state income tax
+- [Florida paycheck calculator](/salary/paycheck-calculator/florida): no state income tax
+- [New York paycheck calculator](/salary/paycheck-calculator/new-york): state tax, disability and Paid Family Leave, plus New York City or Yonkers tax
+- [Pennsylvania paycheck calculator](/salary/paycheck-calculator/pennsylvania): flat 3.07% tax and local earned income tax
+- [Illinois paycheck calculator](/salary/paycheck-calculator/illinois): flat 4.95% tax
+- [Ohio paycheck calculator](/salary/paycheck-calculator/ohio): Ohio's 2026 withholding formula
+- [Georgia paycheck calculator](/salary/paycheck-calculator/georgia): flat 4.99% tax
+
+## How your paycheck is calculated
+
+<Callout type="formula" title="From gross pay to take-home pay">
+
+- **Federal wages** = gross pay − 401(k) − pre-tax health insurance
+- **Federal income tax** = 2026 brackets applied to federal wages − standard deduction
+- **Social Security** = 6.2% × (gross pay − health insurance), on wages up to $184,500
+- **Medicare** = 1.45% × (gross pay − health insurance), plus 0.9% on wages over $200,000
+- **Take-home pay** = gross pay − all taxes − 401(k) − health insurance
+
+</Callout>
+
+The calculator works out each amount for the whole year and divides it by the number of paychecks. That's how payroll withholding works too: your employer annualizes each paycheck to find the right bracket.
+
+### 2026 standard deduction and tax brackets
+
+The 2026 standard deduction is **$16,100** for single filers, **$32,200** for married couples filing jointly and **$24,150** for heads of household. For a single filer, the brackets on taxable income are:
+
+| Taxable income (single) | Rate |
+| ----------------------- | ---- |
+| Up to $12,400           | 10%  |
+| $12,400 to $50,400      | 12%  |
+| $50,400 to $105,700     | 22%  |
+| $105,700 to $201,775    | 24%  |
+| $201,775 to $256,225    | 32%  |
+| $256,225 to $640,600    | 35%  |
+| Over $640,600           | 37%  |
+
+Only the income inside each bracket is taxed at that bracket's rate, so moving into a higher bracket never lowers your take-home pay.
+
+### Worked example
+
+<Callout type="example" title="$60,000 a year, single, paid bi-weekly, 5% 401(k), $100 health insurance per paycheck">
+
+- 401(k): 5% × $60,000 = **$3,000** a year; health insurance: $100 × 26 = **$2,600**
+- Federal wages: $60,000 − $3,000 − $2,600 = $54,400; taxable after the $16,100 standard deduction: **$38,300**
+- Federal income tax: $1,240 + 12% × ($38,300 − $12,400) = **$4,348** a year, or **$167.23** per paycheck
+- Social Security: 6.2% × $57,400 = **$3,558.80**; Medicare: 1.45% × $57,400 = **$832.30**
+- Take-home pay: **$45,660.90** a year, or **$1,756.19** per paycheck (federal taxes only)
+
+</Callout>
+
+Your state's income tax and payroll taxes would come out on top of this. Pick your state above to see the full picture.
+
+## Pre-tax deductions: why they matter
+
+A traditional 401(k) contribution comes out before federal income tax, so every $100 you contribute costs you less than $100 of take-home pay. In the example, the $3,000 contribution is taxed at 12%, so it lowers federal income tax by $360 a year. It doesn't change Social Security or Medicare, which still apply to the money you put in your 401(k).
+
+Health, dental and vision premiums paid through a cafeteria plan (Section 125) are usually pre-tax for income tax and for Social Security and Medicare. Check your pay stub: pre-tax deductions are normally listed separately from after-tax ones.
+
+The 2026 limit on employee 401(k) contributions is **$24,500**, plus catch-up contributions from age 50. If your percentage would go over the limit, the calculator caps it and tells you.
+
+## Social Security wage base and Additional Medicare Tax
+
+Social Security stops once your wages for the year reach **$184,500**. If you earn more, your paychecks get bigger later in the year when Social Security stops being withheld. The calculator spreads the yearly amount evenly, so it shows your average paycheck rather than that mid-year jump.
+
+Medicare has no cap. Once your wages pass **$200,000** in a year, your employer withholds an extra 0.9% on the amount above it, whatever your filing status. The tax you finally owe uses a threshold that depends on filing status, so married couples may get some back, or owe more, when they file.
+
+## Your W-4 and getting withholding right
+
+Form W-4 tells your employer how much federal tax to withhold. If you have a second job, a working spouse, large deductions or credits for children, your withholding may be quite different from this estimate. The IRS Tax Withholding Estimator on irs.gov can help you fill in your W-4 so your withholding is close to what you'll owe.
+
+Too much withholding means a refund but smaller paychecks during the year. Too little can mean a tax bill, and possibly a penalty, when you file.
+
+## What this calculator doesn't include
+
+The estimate doesn't include tax credits, other income, extra withholding from your W-4, after-tax deductions, Roth contributions, HSA or FSA contributions, bonuses and overtime, or most local income taxes. State pages note which state and local taxes are included. Your actual pay stub is the final word on what's withheld.

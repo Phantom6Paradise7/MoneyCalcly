@@ -26,6 +26,7 @@ app/
   (site)/page.tsx            home: all categories + tools from the registry
   (site)/[category]/page.tsx        category listing (generateStaticParams from registry)
   (site)/[category]/[tool]/page.tsx tool page template (generateStaticParams from registry)
+  (site)/[category]/[tool]/[state]/page.tsx  paycheck state pages (paycheckStates in lib/tools.ts)
   (site)/about/ contact/ privacy-policy/ terms/   static legal/info pages
   embed/[tool]/page.tsx      iframe widget: calculator only, no chrome/ads/analytics, noindex
   sitemap.ts robots.ts not-found.tsx (root 404 brings its own SiteChrome)
@@ -40,9 +41,11 @@ lib/
   site.ts                    site name, URL, env helpers
   formulas/                  pure calculation functions + *.test.ts next to them
   data/                      country-specific rates/tables (with source URL + date)
+  data/us-states/            per-state 2026 payroll tax rules for the paycheck calculator
   utils/                     formatting (currency, percent), URL param helpers
 content/
   guides/                    <tool-slug>.mdx: long-form guide + FAQs per tool
+  paycheck/                  <state>.mdx: state paycheck guide exporting description, intro, 5 faqs
 public/                      ads.txt, static assets
 ```
 

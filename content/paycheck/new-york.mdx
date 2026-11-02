@@ -1,0 +1,79 @@
+export const description =
+  "Estimate your 2026 New York take-home pay after federal and state tax, disability and Paid Family Leave, with optional NYC or Yonkers tax.";
+
+export const intro =
+  "Work out a New York paycheck after federal income tax, Social Security, Medicare, New York State income tax, disability insurance and Paid Family Leave. Switch on New York City or Yonkers resident tax if it applies to you.";
+
+export const faqs = [
+  {
+    question: "How much is New York Paid Family Leave in 2026?",
+    answer:
+      "Employees contribute 0.432% of gross wages per pay period in 2026, up to a maximum of $411.91 for the year. The rate is set each year by the Department of Financial Services.",
+  },
+  {
+    question: "What is NY SDI on my pay stub?",
+    answer:
+      "It's the employee contribution for statutory disability benefits: one-half of one percent of your wages, but no more than 60 cents a week, or $31.20 for a full year. Employers are allowed, but not required, to collect it from employees.",
+  },
+  {
+    question: "Who pays New York City income tax?",
+    answer:
+      "New York City personal income tax applies to city residents, whether they work in the city or elsewhere. If you live outside the city and commute in, you don't pay it. Choose New York City resident in the calculator only if you live in one of the five boroughs.",
+  },
+  {
+    question: "How is Yonkers tax calculated?",
+    answer:
+      "Yonkers residents pay a surcharge withheld at 16.75% of their New York State withholding. Nonresidents who work in Yonkers pay a separate 0.5% earnings tax, which this calculator doesn't include.",
+  },
+  {
+    question: "Why does New York use single tables for head of household?",
+    answer:
+      "New York's withholding tables have single and married columns only, and head of household filers use the single tables. Your actual tax, worked out on your New York return, uses the head of household rates.",
+  },
+];
+
+## The taxes on a New York paycheck
+
+New York paychecks carry more separate deductions than most. On top of the federal taxes, you'll usually see:
+
+- **New York State income tax**, with rates from 3.9% upward on the 2026 withholding tables
+- **Disability (SDI)**: 0.5% of wages, capped at $0.60 a week
+- **Paid Family Leave (PFL)**: 0.432% of gross wages, capped at $411.91 a year
+- **New York City or Yonkers tax**, if you live there
+
+New York cut several income tax rates for 2026, and the 2026 withholding tables (Publication NYS-50-T-NYS) reflect the lower rates. If your paycheck changed in January 2026, this is likely part of the reason.
+
+## How New York State withholding works
+
+Your employer subtracts a deduction allowance from your annual wages: **$7,400** if you're single or **$7,950** if you're married, plus $1,000 for each dependent exemption on Form IT-2104. The calculator assumes no dependent exemptions. The rest runs through the annual tax rate schedule. Some rows on the withholding schedule have higher rates than the rows above them; they gradually recapture the benefit of the lower brackets for higher earners, as New York's tax law does.
+
+### Worked example
+
+<Callout type="example" title="$90,000 a year, New York City resident, single, paid bi-weekly">
+
+- New York taxable wages: $90,000 − $7,400 = **$82,600**
+- New York State tax: $4,190 + 5.9% × ($82,600 − $80,650) = **$4,305.05** a year, or **$165.58** per paycheck
+- New York City tax: $90,000 − $5,000 = $85,000 taxable; $2,236 + 4.25% × $25,000 = **$3,298.50**, or **$126.87** per paycheck
+- SDI **$31.20** and Paid Family Leave 0.432% × $90,000 = **$388.80** a year
+- Federal income tax **$10,970**, Social Security **$5,580**, Medicare **$1,305**
+- Take-home pay: **$64,121.45** a year, or **$2,466.21** per paycheck
+
+</Callout>
+
+The same paycheck outside New York City, with no local tax, would be $126.87 higher.
+
+## New York City and Yonkers
+
+**New York City** taxes its residents at rates from 2.05% to 4.25% on its 2026 withholding schedule, after a deduction allowance of $5,000 (single) or $5,500 (married). It's based on where you live, not where you work.
+
+**Yonkers** residents have a surcharge withheld at **16.75%** of their New York State withholding. In the example above, a Yonkers resident would pay 16.75% × $4,305.05 = $721.10 a year instead of the New York City tax.
+
+## Disability and Paid Family Leave
+
+The two small deductions on New York pay stubs fund different programs. Disability benefits replace part of your pay if you can't work because of an off-the-job illness or injury. Paid Family Leave pays you while you bond with a new child, care for a seriously ill family member or help when a family member is deployed abroad on active military service.
+
+Because the disability contribution is capped at 60 cents a week, almost everyone pays the maximum of $31.20 a year. Paid Family Leave is capped at $411.91, which you reach on wages of about $95,350.
+
+## Lowering your New York tax
+
+Traditional 401(k) contributions and pre-tax health insurance lower federal, New York State and New York City income tax in this calculator. They don't lower Social Security, Medicare, SDI or Paid Family Leave. Your final New York tax, including any credits, is worked out on Form IT-201 when you file.

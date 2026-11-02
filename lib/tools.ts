@@ -149,7 +149,12 @@ export const tools: readonly Tool[] = [
       "Enter an amount, the inflation rate you expect and a number of years to see what the same spending will cost in the future, and what your money will be worth in today's dollars.",
     methodology:
       "Applies one constant annual inflation rate that you choose: future cost = amount × (1 + rate)^years and purchasing power = amount ÷ (1 + rate)^years. It does not use historical CPI data.",
-    related: ["compound-interest-calculator", "savings-goal-calculator", "raise-calculator"],
+    related: [
+      "compound-interest-calculator",
+      "savings-goal-calculator",
+      "raise-calculator",
+      "paycheck-calculator",
+    ],
     updated: "2026-11-01",
   },
   {
@@ -163,7 +168,12 @@ export const tools: readonly Tool[] = [
       "Enter your annual salary and your working schedule to see what you earn per hour, day, week, paycheck and month, and how much each hour you actually work is worth once paid time off is counted.",
     methodology:
       "Hourly rate = salary ÷ (hours per week × paid weeks per year). Paid days off are paid but not worked, so they raise the rate per hour actually worked. Monthly pay is yearly ÷ 12; bi-weekly is two working weeks. Amounts are before tax.",
-    related: ["hourly-to-salary-calculator", "overtime-calculator", "raise-calculator"],
+    related: [
+      "hourly-to-salary-calculator",
+      "overtime-calculator",
+      "raise-calculator",
+      "paycheck-calculator",
+    ],
     updated: "2026-11-01",
   },
   {
@@ -205,7 +215,12 @@ export const tools: readonly Tool[] = [
       "Enter your current salary and your raise as a percentage or a dollar amount to see your new salary and the difference per year, per month and per bi-weekly paycheck.",
     methodology:
       "New salary = current salary + raise, where a percentage raise is salary × percent. Monthly figures are yearly ÷ 12 and bi-weekly figures are yearly ÷ 26. Amounts are before tax and deductions.",
-    related: ["salary-to-hourly-calculator", "inflation-calculator", "savings-goal-calculator"],
+    related: [
+      "salary-to-hourly-calculator",
+      "inflation-calculator",
+      "savings-goal-calculator",
+      "paycheck-calculator",
+    ],
     updated: "2026-11-01",
   },
   {
@@ -357,7 +372,42 @@ export const tools: readonly Tool[] = [
     country: "UK",
     updated: "2026-11-01",
   },
+  {
+    slug: "paycheck-calculator",
+    category: "salary",
+    name: "Paycheck Calculator",
+    metaTitle: "Paycheck Calculator 2026: Take-Home Pay",
+    description:
+      "Estimate your 2026 take-home pay per paycheck after federal tax, Social Security, Medicare, state tax, 401(k) and health insurance.",
+    intro:
+      "Enter your pay, how often you're paid, your filing status and any pre-tax 401(k) or health insurance to see what each paycheck takes home, with every deduction per paycheck and for the year. Pick your state for state taxes too.",
+    methodology:
+      "Uses the 2026 federal brackets and standard deduction (IRS Rev. Proc. 2025-32), Social Security at 6.2% up to $184,500 (SSA) and Medicare at 1.45% plus 0.9% over $200,000 (IRS), checked 2 November 2026. State taxes follow each state's official 2026 withholding method. Pay is annualized, so a single paycheck can differ slightly.",
+    related: ["salary-to-hourly-calculator", "401k-calculator", "raise-calculator"],
+    country: "US",
+    updated: "2026-11-02",
+  },
 ];
+
+/**
+ * US states with their own paycheck page at /salary/paycheck-calculator/<slug>. Tax data lives in
+ * lib/data/us-states/<slug>.ts (a test keeps the two lists identical). Kept here as plain data so
+ * the sitemap and scripts/indexnow.mjs can read it without importing the tax tables.
+ */
+export const paycheckStates = [
+  { slug: "california", name: "California", updated: "2026-11-02" },
+  { slug: "texas", name: "Texas", updated: "2026-11-02" },
+  { slug: "florida", name: "Florida", updated: "2026-11-02" },
+  { slug: "new-york", name: "New York", updated: "2026-11-02" },
+  { slug: "pennsylvania", name: "Pennsylvania", updated: "2026-11-02" },
+  { slug: "illinois", name: "Illinois", updated: "2026-11-02" },
+  { slug: "ohio", name: "Ohio", updated: "2026-11-02" },
+  { slug: "georgia", name: "Georgia", updated: "2026-11-02" },
+] as const;
+
+export type PaycheckState = (typeof paycheckStates)[number];
+
+export const PAYCHECK_TOOL = "paycheck-calculator";
 
 // --- Lookups -------------------------------------------------------------------------------
 
@@ -396,4 +446,12 @@ export function categoryPath(category: CategorySlug): string {
 
 export function toolPath(tool: Pick<Tool, "category" | "slug">): string {
   return `/${tool.category}/${tool.slug}`;
+}
+
+export function paycheckStatePath(stateSlug: string): string {
+  return `/salary/${PAYCHECK_TOOL}/${stateSlug}`;
+}
+
+export function getPaycheckState(slug: string): PaycheckState | undefined {
+  return paycheckStates.find((s) => s.slug === slug);
 }

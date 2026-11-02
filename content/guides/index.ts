@@ -38,4 +38,5 @@ export const guides: Record<string, () => Promise<Guide>> = {
   "mortgage-calculator-uk": () => import("./mortgage-calculator-uk.mdx") as Promise<Guide>,
   "take-home-pay-calculator-uk": () =>
     import("./take-home-pay-calculator-uk.mdx") as Promise<Guide>,
+  "paycheck-calculator": () => import("./paycheck-calculator.mdx") as Promise<Guide>,
 };
