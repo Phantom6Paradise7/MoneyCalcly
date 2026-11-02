@@ -77,5 +77,7 @@ export type StaticPagePath = keyof typeof STATIC_PAGES;
 /**
  * IndexNow key (indexnow.org). Served as public/<key>.txt, i.e. https://clearmoneycalcs.com/<key>.txt;
  * scripts/indexnow.mjs submits changed URLs with it. Changing it means renaming that file too.
+ * public/8aefacc67d5b4da6bf1cf5bbaccb9215.txt is a second key generated in Bing Webmaster Tools;
+ * it is only served so Bing can verify it. The script keeps using INDEXNOW_KEY.
  */
 export const INDEXNOW_KEY = "f556dfd9f32637bd6b408f0284cf0e8b";
