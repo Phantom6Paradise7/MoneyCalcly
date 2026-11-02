@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { MARK_PATHS } from "@/components/layout/Logo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const OG_SIZE = { width: 1200, height: 630 };
@@ -44,32 +45,18 @@ export function renderOgImage({
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-        <div
-          style={{
-            width: 64,
-            height: 64,
-            borderRadius: 16,
-            background: ACCENT,
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-            gap: 6,
-            paddingBottom: 16,
-          }}
-        >
-          {[14, 22, 32].map((h, i) => (
-            <div
-              key={h}
-              style={{
-                width: 8,
-                height: h,
-                borderRadius: 3,
-                background: "#ffffff",
-                opacity: [0.7, 0.85, 1][i],
-              }}
-            />
-          ))}
-        </div>
+        <svg width="64" height="64" viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="7" fill={ACCENT} />
+          <path d={MARK_PATHS.bar} stroke="#fff" strokeWidth="2.75" strokeLinecap="round" />
+          <path
+            d={MARK_PATHS.s}
+            fill="none"
+            stroke="#fff"
+            strokeWidth="3.25"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
         <div style={{ display: "flex", gap: 10, fontSize: 36 }}>
           <span style={{ color: ACCENT, fontWeight: 800 }}>ClearMoney</span>
           <span style={{ color: "#52525b", fontWeight: 400 }}>Calcs</span>

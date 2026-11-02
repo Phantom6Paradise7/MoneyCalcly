@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { pageOpenGraph, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { BRAND_COLOR } from "./manifest";
 import "./globals.css";
 
 const inter = Inter({
@@ -11,7 +12,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME}: Free Money Calculators`, template: `%s | ${SITE_NAME}` },
+  title: { default: `Free Money Calculators | ${SITE_NAME}`, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   openGraph: pageOpenGraph("/", { defaultImage: true }),
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f766e",
+  themeColor: BRAND_COLOR,
 };
 
 // Bare document shell shared by the site (app/(site)/layout.tsx adds the header, footer, ads and

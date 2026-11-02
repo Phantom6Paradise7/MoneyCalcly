@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { calculators } from "@/components/calculators";
 import { EmbedProvider } from "@/components/calculators/EmbedContext";
-import { absoluteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, SITE_NAME, NOT_FOUND_METADATA } from "@/lib/site";
 import { getTool, toolPath, tools } from "@/lib/tools";
 
 // Chrome-free calculator for other sites to iframe: no header, footer, ads or analytics (those
@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/embed/[tool]">): Promise<Metadata> {
   const tool = getTool((await params).tool);
-  if (!tool) return {};
+  if (!tool) return NOT_FOUND_METADATA;
   return {
     title: { absolute: `${tool.name} widget | ${SITE_NAME}` },
     description: tool.description,

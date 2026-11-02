@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { stateGuides } from "@/content/paycheck";
 import { getUsState } from "@/lib/data/us-states";
-import { absoluteUrl, pageOpenGraph, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, SITE_NAME, NOT_FOUND_METADATA } from "@/lib/site";
 import {
   categoryPath,
   getCategory,
@@ -48,7 +48,7 @@ const metaTitle = (name: string) => `${name} Paycheck Calculator 2026`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await resolve(params);
-  if (!found) return {};
+  if (!found) return NOT_FOUND_METADATA;
   const { entry } = found;
   const { description } = await stateGuides[entry.slug]();
   const path = paycheckStatePath(entry.slug);

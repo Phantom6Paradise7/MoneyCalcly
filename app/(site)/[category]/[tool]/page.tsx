@@ -11,7 +11,7 @@ import { ToolCard } from "@/components/layout/ToolCard";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { guides } from "@/content/guides";
-import { absoluteUrl, pageOpenGraph, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, SITE_NAME, NOT_FOUND_METADATA } from "@/lib/site";
 import {
   categoryPath,
   getCategory,
@@ -31,7 +31,7 @@ export async function generateMetadata({
 }: PageProps<"/[category]/[tool]">): Promise<Metadata> {
   const { category, tool: slug } = await params;
   const tool = getToolInCategory(category, slug);
-  if (!tool) return {};
+  if (!tool) return NOT_FOUND_METADATA;
   return {
     title: tool.metaTitle,
     description: tool.description,

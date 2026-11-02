@@ -81,3 +81,6 @@ export type StaticPagePath = keyof typeof STATIC_PAGES;
  * it is only served so Bing can verify it. The script keeps using INDEXNOW_KEY.
  */
 export const INDEXNOW_KEY = "f556dfd9f32637bd6b408f0284cf0e8b";
+
+/** Metadata for a URL that 404s via notFound(), so the tab shows a real title. */
+export const NOT_FOUND_METADATA = { title: "Page not found", robots: { index: false } } as const;

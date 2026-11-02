@@ -17,7 +17,7 @@ import { formatCurrency } from "@/lib/utils/format";
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: pageOpenGraph("/", {
-    title: `${SITE_NAME}: Free Money Calculators`,
+    title: `Free Money Calculators | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
   }),
 };

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
 import { ToolCard } from "@/components/layout/ToolCard";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
-import { absoluteUrl, pageOpenGraph } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, NOT_FOUND_METADATA } from "@/lib/site";
 import {
   type Category,
   categoryPath,
@@ -23,7 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[category]">): Promise<Metadata> {
   const category = findActiveCategory((await params).category);
-  if (!category) return {};
+  if (!category) return NOT_FOUND_METADATA;
   const title = category.title;
   const description = `Free ${category.name.toLowerCase()} calculators. ${category.description}`;
   return {
