@@ -1,20 +1,24 @@
 // Latest official annual CPI inflation (CLAUDE.md rule 4: official source + date checked).
 // Shown on the inflation calculator page ("Latest inflation rate" box, the "What is the
-// inflation rate today?" section and its FAQ). Update after each monthly release:
-//   US: BLS CPI-U all items, 12-month change, not seasonally adjusted. Released mid-month.
-//   UK: ONS CPI, 12-month rate. Released mid-month.
-//   Canada: Statistics Canada CPI all-items, year over year. Released mid-month.
+// inflation rate today?" section and its FAQ).
 //
-// Checked 2026-11-03:
-//   US 3.7%: "The all items index rose 3.7 percent for the 12 months ending September"
-//     (BLS CPI news release, September 2026, released 14 October 2026). Also matches the BLS API
-//     index for series CUUR0000SA0: 336.940 (Sep 2026) / 324.800 (Sep 2025) − 1 = 3.7%.
-//   UK 3.5%: "The Consumer Prices Index (CPI) rose by 3.5% in the 12 months to September 2026"
-//     (ONS bulletin, released 21 October 2026).
-//   Canada 3.1%: "The Consumer Price Index (CPI) rose 3.1% year over year in September"
-//     (Statistics Canada, The Daily, released 19 October 2026).
+// The values live in inflation-latest.json, which scripts/update-inflation.mjs refreshes from the
+// official data APIs (a daily GitHub Action commits it when a new month is published):
+//   US: BLS public API, series CUUR0000SA0 (CPI-U all items, not seasonally adjusted); the
+//       12-month change is computed from the published index, as BLS does.
+//       https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0
+//   UK: ONS time series D7G7 (CPI annual rate, all items), dataset MM23.
+//       https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23
+//   Canada: Statistics Canada WDS, vector v41690973 (CPI all-items, table 18-10-0004-01); the
+//       year-over-year change is computed from the published index, as Statistics Canada does.
+//       https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401
+//
+// September 2026 figures were also checked by hand against each release on 2026-11-03:
+//   BLS "rose 3.7 percent for the 12 months ending September"; ONS "CPI rose by 3.5% in the 12
+//   months to September 2026"; Statistics Canada "rose 3.1% year over year in September".
 
 import type { Country } from "@/lib/tools";
+import data from "./inflation-latest.json";
 
 export interface LatestInflation {
   country: Country;
@@ -24,42 +28,40 @@ export interface LatestInflation {
   period: string;
   /** ISO date the figure was published. */
   released: string;
+  /** ISO date the stored figure last changed. */
+  updated: string;
   agency: string;
   measure: string;
   url: string;
 }
 
-export const INFLATION_LAST_CHECKED = "2026-11-03";
+const AGENCIES: Record<Country, { agency: string; measure: string }> = {
+  US: { agency: "U.S. Bureau of Labor Statistics", measure: "CPI-U, all items" },
+  UK: { agency: "Office for National Statistics", measure: "CPI" },
+  CA: { agency: "Statistics Canada", measure: "CPI, all items" },
+};
 
-export const LATEST_INFLATION: LatestInflation[] = [
-  {
-    country: "US",
-    rate: 3.7,
-    period: "September 2026",
-    released: "2026-10-14",
-    agency: "U.S. Bureau of Labor Statistics",
-    measure: "CPI-U, all items",
-    url: "https://www.bls.gov/news.release/cpi.nr0.htm",
-  },
-  {
-    country: "UK",
-    rate: 3.5,
-    period: "September 2026",
-    released: "2026-10-21",
-    agency: "Office for National Statistics",
-    measure: "CPI",
-    url: "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/latest",
-  },
-  {
-    country: "CA",
-    rate: 3.1,
-    period: "September 2026",
-    released: "2026-10-19",
-    agency: "Statistics Canada",
-    measure: "CPI, all items",
-    url: "https://www150.statcan.gc.ca/daily-quotidien/261019/dq261019a-eng.htm",
-  },
-];
+/** "2026-09" → "September 2026". */
+export function monthLabel(period: string): string {
+  const [year, month] = period.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, 1)).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export const LATEST_INFLATION: LatestInflation[] = (["US", "UK", "CA"] as const).map((country) => ({
+  country,
+  ...AGENCIES[country],
+  ...data[country],
+  period: monthLabel(data[country].period),
+}));
+
+/** Most recent date any figure changed. */
+export const INFLATION_LAST_UPDATED = LATEST_INFLATION.map((i) => i.updated)
+  .sort()
+  .at(-1)!;
 
 export function latestInflation(country: Country): LatestInflation {
   return LATEST_INFLATION.find((i) => i.country === country)!;

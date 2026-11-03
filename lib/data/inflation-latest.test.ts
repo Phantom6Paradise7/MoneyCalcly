@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { getTool, toolPath } from "@/lib/tools";
-import { inflationTodayAnswer, INFLATION_LAST_CHECKED, LATEST_INFLATION } from "./inflation-latest";
+import { inflationTodayAnswer, LATEST_INFLATION, monthLabel } from "./inflation-latest";
 
 const OFFICIAL = /^https:\/\/(www\.bls\.gov|www\.ons\.gov\.uk|www150\.statcan\.gc\.ca)\//;
 
@@ -15,7 +15,7 @@ describe("latest inflation data", () => {
       expect(i.rate).toBeLessThan(30);
       expect(i.period).toMatch(/^[A-Z][a-z]+ \d{4}$/);
       expect(i.released).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(i.released <= INFLATION_LAST_CHECKED).toBe(true);
+      expect(i.released <= i.updated).toBe(true);
     }
   });
 
@@ -35,5 +35,12 @@ describe("latest inflation data", () => {
     );
     expect(guide).toContain("## What is the inflation rate today?");
     expect(guide).toContain('question: "What is the inflation rate today?"');
+  });
+});
+
+describe("monthLabel", () => {
+  it("formats YYYY-MM as a month name", () => {
+    expect(monthLabel("2026-09")).toBe("September 2026");
+    expect(monthLabel("2027-01")).toBe("January 2027");
   });
 });

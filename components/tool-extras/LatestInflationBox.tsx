@@ -1,5 +1,5 @@
 import { CountryFlag, COUNTRY_NAMES } from "@/components/ui/CountryBadge";
-import { INFLATION_LAST_CHECKED, LATEST_INFLATION } from "@/lib/data/inflation-latest";
+import { INFLATION_LAST_UPDATED, LATEST_INFLATION } from "@/lib/data/inflation-latest";
 import { formatDate } from "@/lib/utils/format";
 
 /** "Latest inflation rate" box on the inflation calculator page (data: lib/data/inflation-latest). */
@@ -38,8 +38,8 @@ export function LatestInflationBox() {
         ))}
       </ul>
       <p className="mt-3 text-xs text-zinc-500">
-        Annual CPI inflation from each official release. Last checked{" "}
-        <time dateTime={INFLATION_LAST_CHECKED}>{formatDate(INFLATION_LAST_CHECKED)}</time>.
+        Annual CPI inflation from each official release, updated automatically. Last updated{" "}
+        <time dateTime={INFLATION_LAST_UPDATED}>{formatDate(INFLATION_LAST_UPDATED)}</time>.
       </p>
     </section>
   );

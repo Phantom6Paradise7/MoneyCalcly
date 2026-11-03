@@ -63,6 +63,8 @@ public/                      ads.txt, static assets
    query params (shareable links) with sensible defaults. Everything else stays server-rendered.
 4. **Country-specific data** (tax bands, contribution limits, rates) goes in `lib/data/` with
    a comment giving the official source URL and the date it was checked. Never invent numbers.
+   Exception: `lib/data/inflation-latest.json` is refreshed by `scripts/update-inflation.mjs` from
+   the BLS, ONS and Statistics Canada APIs (daily GitHub Action, optional `BLS_API_KEY` secret).
 5. **Tool page layout order** (`app/[category]/[tool]/page.tsx`):
    1. Breadcrumb
    2. H1 + one-paragraph intro (from registry)
