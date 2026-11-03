@@ -123,12 +123,14 @@ async function getJson(url, init) {
 const sources = {
   async US() {
     const year = String(new Date().getUTCFullYear());
-    // Without a key the API allows only a few requests a day per IP; a free key from
-    // https://data.bls.gov/registrationEngine/ (env BLS_API_KEY) raises that to 500.
+    // API v1 is open without registration (a few requests a day per IP). With a free key from
+    // https://data.bls.gov/registrationEngine/ (env BLS_API_KEY) we use v2, which allows 500.
+    const key = process.env.BLS_API_KEY;
+    const version = key ? "v2" : "v1";
     const body = { seriesid: ["CUUR0000SA0"], startyear: String(year - 2), endyear: year };
-    if (process.env.BLS_API_KEY) body.registrationkey = process.env.BLS_API_KEY;
+    if (key) body.registrationkey = key;
     return parseBls(
-      await getJson("https://api.bls.gov/publicAPI/v2/timeseries/data/", {
+      await getJson(`https://api.bls.gov/publicAPI/${version}/timeseries/data/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

@@ -4,7 +4,7 @@
 //
 // The values live in inflation-latest.json, which scripts/update-inflation.mjs refreshes from the
 // official data APIs (a daily GitHub Action commits it when a new month is published):
-//   US: BLS public API, series CUUR0000SA0 (CPI-U all items, not seasonally adjusted); the
+//   US: BLS public API (v1 without a key, v2 with BLS_API_KEY), series CUUR0000SA0 (CPI-U all items, not seasonally adjusted); the
 //       12-month change is computed from the published index, as BLS does.
 //       https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0
 //   UK: ONS time series D7G7 (CPI annual rate, all items), dataset MM23.
