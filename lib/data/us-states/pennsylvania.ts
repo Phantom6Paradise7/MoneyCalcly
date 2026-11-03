@@ -21,6 +21,39 @@ export const pennsylvania: UsState = {
   },
   payrollTaxes: [{ label: "PA unemployment (UC)", rate: 0.0007, base: "gross" }],
   localTaxes: [{ id: "eit", label: "Local earned income tax", kind: "userRate", maxRate: 10 }],
+  vehicleTax: {
+    // PennDOT Form MV-4ST instructions: taxable amount = purchase price − trade-in; 6%, 7% for
+    // Allegheny County residents, 8% for City of Philadelphia residents.
+    system: "sales-tax",
+    stateRate: 6,
+    local: {
+      kind: "options",
+      label: "Where you live",
+      options: [
+        { id: "none", label: "Rest of Pennsylvania (6%)", rate: 0 },
+        { id: "allegheny", label: "Allegheny County (7%)", rate: 1 },
+        { id: "philadelphia", label: "City of Philadelphia (8%)", rate: 2 },
+      ],
+    },
+    tradeIn: "deducted",
+    rebates: null,
+    notes: [
+      "Pennsylvania charges 6% on the price minus your trade-in, 7% in Allegheny County and 8% in Philadelphia.",
+      "Title and registration fees are paid to PennDOT and aren't included.",
+    ],
+    sources: [
+      {
+        label: "PennDOT: Form MV-4ST instructions fact sheet (PDF)",
+        url: "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-fact-sheets/fs-mv4st.pdf",
+      },
+      {
+        label: "PennDOT: Buying and selling a vehicle fact sheet (PDF)",
+        url: "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/public/dvspubsforms/bmv/bmv-fact-sheets/fs-buysell.pdf",
+      },
+    ],
+    verified: "2026-11-03",
+    todo: ["How manufacturer rebates are taxed", "PennDOT title and registration fee amounts"],
+  },
   notes: [
     "Pennsylvania taxes wages at a flat 3.07% with no standard deduction. Your 401(k) contributions are still taxed by Pennsylvania; qualified pre-tax health premiums are not.",
     "Employees also pay 0.07% of all wages for unemployment compensation.",

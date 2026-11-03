@@ -2,15 +2,7 @@
 import type { CountryLinks } from "@/components/home/CountryChips";
 import type { SearchEntry } from "@/components/home/ToolSearch";
 import { COUNTRY_NAMES } from "@/components/ui/CountryBadge";
-import {
-  type Country,
-  getCategory,
-  PAYCHECK_TOOL,
-  paycheckStatePath,
-  paycheckStates,
-  toolPath,
-  tools,
-} from "./tools";
+import { allStatePages, type Country, getCategory, getTool, toolPath, tools } from "./tools";
 
 const COUNTRIES: Country[] = ["US", "UK", "CA"];
 
@@ -28,17 +20,21 @@ export function searchEntries(): SearchEntry[] {
         .toLowerCase(),
     };
   });
-  const stateEntries = paycheckStates.map((s) => ({
-    slug: `${PAYCHECK_TOOL}/${s.slug}`,
-    name: `${s.name} Paycheck Calculator`,
-    href: paycheckStatePath(s.slug),
-    detail: "Salary · US",
-    terms: `${s.name} paycheck calculator take home pay salary after tax us state`.toLowerCase(),
-  }));
+  const stateEntries = allStatePages().map((p) => {
+    const tool = getTool(p.toolSlug)!;
+    const category = getCategory(tool.category)!;
+    return {
+      slug: `${p.toolSlug}/${p.stateSlug}`,
+      name: p.name,
+      href: p.path,
+      detail: `${category.name} · US`,
+      terms: [p.name, ...tool.keywords, category.name, "us state"].join(" ").toLowerCase(),
+    };
+  });
   return [...toolEntries, ...stateEntries];
 }
 
-/** Each country's tools; the US list also links every paycheck state page. */
+/** Each country's tools; the US list also links every state page. */
 export function countryLinks(): CountryLinks[] {
   return COUNTRIES.map((country) => ({
     country,
@@ -47,10 +43,10 @@ export function countryLinks(): CountryLinks[] {
         .filter((t) => t.country === country)
         .map((t) => ({ slug: t.slug, name: t.name, href: toolPath(t) })),
       ...(country === "US"
-        ? paycheckStates.map((s) => ({
-            slug: `${PAYCHECK_TOOL}/${s.slug}`,
-            name: `${s.name} Paycheck Calculator`,
-            href: paycheckStatePath(s.slug),
+        ? allStatePages().map((p) => ({
+            slug: `${p.toolSlug}/${p.stateSlug}`,
+            name: p.name,
+            href: p.path,
           }))
         : []),
     ],

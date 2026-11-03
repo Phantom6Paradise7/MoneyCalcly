@@ -1,5 +1,6 @@
 // Car loan = fixed-rate loan (lib/formulas/loan.ts) on the amount financed after down payment,
 // trade-in and sales tax.
+import type { VehicleTaxRules } from "@/lib/data/us-states/types";
 import { PROVINCES, provincialVehicleRate, type ProvinceCode } from "@/lib/data/canada";
 import {
   calculateMonthlyPayment,
@@ -129,5 +130,82 @@ export function calculateCarLoanCanada(input: CanadaCarLoanInput): CanadaCarLoan
     biweeklyPayment: periodicPayment(amountFinanced, annualRate, 26, biweeklyPayments),
     biweeklyPayments,
     biweeklyTotalInterest: roundCents(biweekly.reduce((s, r) => s + r.interest, 0)),
+  };
+}
+
+// ---- US state rules: trade-in credit, rebates, local tax, Georgia TAVT ---------------------
+
+export interface StateCarLoanInput {
+  price: number;
+  downPayment: number;
+  tradeIn: number;
+  /** Rebate applied at purchase (taxed or not according to the state's rule). */
+  rebate: number;
+  /** Local rate in percent (the "rate"/"first5000" kinds, or the chosen "options" rate). */
+  localRate: number;
+  /** Ohio: the trade-in credit only applies to new vehicles. */
+  isNew: boolean;
+  /** Annual interest rate in percent. */
+  annualRate: number;
+  months: number;
+}
+
+export interface StateCarLoanResult {
+  /** Price the tax is charged on, after any allowed trade-in and rebate credits. */
+  taxableAmount: number;
+  stateTax: number;
+  localTax: number;
+  totalTax: number;
+  /** Whether the trade-in reduced the taxable amount. */
+  tradeInCredited: boolean;
+  amountFinanced: number;
+  monthlyPayment: number;
+  totalInterest: number;
+  /** Price + tax + interest. */
+  totalCost: number;
+}
+
+/** Florida's county surtax applies only to the first $5,000 of a vehicle's price. */
+export const SURTAX_LIMIT = 5_000;
+
+export function calculateStateCarLoan(
+  input: StateCarLoanInput,
+  rules: VehicleTaxRules,
+): StateCarLoanResult | null {
+  const { price, downPayment, tradeIn, rebate, localRate, isNew, annualRate, months } = input;
+  const amounts = [price, downPayment, tradeIn, rebate, localRate];
+  if (amounts.some((n) => !Number.isFinite(n) || n < 0) || price === 0) return null;
+
+  const tradeInCredited =
+    tradeIn > 0 &&
+    (rules.tradeIn === "deducted" || (rules.tradeIn === "new-vehicles-only" && isNew));
+  const taxableAmount = roundCents(
+    Math.max(
+      0,
+      price - (tradeInCredited ? tradeIn : 0) - (rules.rebates === "reduces" ? rebate : 0),
+    ),
+  );
+  const stateTax = roundCents((taxableAmount * rules.stateRate) / 100);
+  const local = rules.local.kind === "none" ? 0 : localRate;
+  const localBase =
+    rules.local.kind === "first5000" ? Math.min(taxableAmount, SURTAX_LIMIT) : taxableAmount;
+  const localTax = roundCents((localBase * local) / 100);
+  const totalTax = roundCents(stateTax + localTax);
+
+  const amountFinanced = roundCents(Math.max(0, price + totalTax - downPayment - tradeIn - rebate));
+  const monthlyPayment = calculateMonthlyPayment(amountFinanced, annualRate, months);
+  if (Number.isNaN(monthlyPayment)) return null;
+  const interest = totalInterest(amountFinanced, annualRate, months);
+
+  return {
+    taxableAmount,
+    stateTax,
+    localTax,
+    totalTax,
+    tradeInCredited,
+    amountFinanced,
+    monthlyPayment,
+    totalInterest: interest,
+    totalCost: roundCents(price + totalTax + interest),
   };
 }

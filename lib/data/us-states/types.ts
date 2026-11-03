@@ -67,8 +67,40 @@ export interface UsState {
   incomeTax: StateIncomeTax | null;
   payrollTaxes: StatePayrollTax[];
   localTaxes: LocalTax[];
+  /** Vehicle sales tax for the car loan state pages. */
+  vehicleTax: VehicleTaxRules;
   /** Assumptions the calculator makes for this state, shown under the results. */
   notes: string[];
   sources: StateSource[];
   lastChecked: string;
+}
+
+/** How a state taxes a vehicle bought from a dealer (car loan state pages). */
+export interface VehicleTaxRules {
+  /** "tavt" = Georgia's Title Ad Valorem Tax, which replaces sales tax on vehicles. */
+  system: "sales-tax" | "tavt";
+  /** State rate, percent. */
+  stateRate: number;
+  local:
+    | { kind: "none" }
+    /** A local rate the buyer enters, added on the same taxable amount. */
+    | { kind: "rate"; label: string; defaultRate: number; maxRate: number; hint: string }
+    /** Florida: county surtax on only the first $5,000 of the taxable price. */
+    | { kind: "first5000"; label: string; defaultRate: number; maxRate: number; hint: string }
+    /** Fixed local add-ons by place (Pennsylvania). */
+    | { kind: "options"; label: string; options: { id: string; label: string; rate: number }[] };
+  /** Whether a trade-in reduces the taxable price. */
+  tradeIn: "deducted" | "not-deducted" | "new-vehicles-only";
+  /**
+   * How a rebate is treated: "taxable" (tax on the price before the rebate) or "reduces" (the
+   * rebate lowers the taxable price). null = not verified, so the calculator doesn't offer it.
+   */
+  rebates: "taxable" | "reduces" | null;
+  /** Plain-English summaries shown under the results. */
+  notes: string[];
+  sources: StateSource[];
+  /** ISO date the rules were checked against the sources. */
+  verified: string;
+  /** Rules that couldn't be verified from an official source. */
+  todo: string[];
 }

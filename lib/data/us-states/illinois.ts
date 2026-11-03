@@ -19,6 +19,48 @@ export const illinois: UsState = {
   },
   payrollTaxes: [],
   localTaxes: [],
+  vehicleTax: {
+    // IDOR PIO-101: general merchandise rate 6.25% plus locally imposed taxes (Tax Rate Finder).
+    // 86 Ill. Adm. Code 130.425: like-kind trade-ins aren't gross receipts. IDOR ST-556-X
+    // instructions: P.A. 102-0353 removed the $10,000 trade-in limit from January 1, 2022.
+    // 86 Ill. Adm. Code 130.2125: a manufacturer rebate applied to the price is taxable receipts.
+    // ilga.gov refused our connections; the rules were read via their indexed text.
+    system: "sales-tax",
+    stateRate: 6.25,
+    local: {
+      kind: "rate",
+      label: "Local tax",
+      defaultRate: 0,
+      maxRate: 5,
+      hint: "Look up the dealer location's rate with IDOR's Tax Rate Finder",
+    },
+    tradeIn: "deducted",
+    rebates: "taxable",
+    notes: [
+      "Illinois taxes the price minus your trade-in (no cap since January 1, 2022) at 6.25% plus local taxes.",
+      "Manufacturer rebates applied to the price are taxed.",
+      "Title and registration fees are paid to the Secretary of State and aren't included.",
+    ],
+    sources: [
+      {
+        label: "IDOR: Sales and Use Tax Matrix (PIO-101)",
+        url: "https://tax.illinois.gov/research/taxinformation/sales/rot/pio-101.html",
+      },
+      {
+        label: "86 Ill. Adm. Code 130.425: Traded-In Property",
+        url: "https://ilga.gov/commission/jcar/admincode/086/086001300D04250R.html",
+      },
+      {
+        label: "IDOR: ST-556-X instructions (trade-in limit removed)",
+        url: "https://tax.illinois.gov/forms/sales/vehicleusetax/st-556-x-amended-sales-tax-transaction-return-instructions.html",
+      },
+    ],
+    verified: "2026-11-03",
+    todo: [
+      "Typical range of local rates on vehicle sales (IDOR only offers a per-address Tax Rate Finder), so no default local rate is set",
+      "Secretary of State title and registration fee amounts",
+    ],
+  },
   notes: [
     "Illinois withholds a flat 4.95% after a $2,925 allowance for you (and one for your spouse if married) on Form IL-W-4.",
     "Illinois has no state disability or family leave payroll tax for employees.",

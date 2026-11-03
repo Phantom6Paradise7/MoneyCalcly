@@ -18,6 +18,8 @@ import {
   getCategory,
   getRelatedTools,
   getToolInCategory,
+  STATE_PAGE_TOOLS,
+  statePagePath,
   toolPath,
   tools,
 } from "@/lib/tools";
@@ -62,6 +64,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
   }
   const { default: Guide, faqs } = await loadGuide();
   const related = getRelatedTools(tool);
+  const statePages = STATE_PAGE_TOOLS[tool.slug] ?? [];
   const updated = formatDate(tool.updated);
 
   const crumbs = [
@@ -121,6 +124,29 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
           Results are estimates for educational purposes and are not financial advice.
         </p>
         <EmbedButton src={absoluteUrl(`/embed/${tool.slug}`)} title={tool.name} />
+
+        {statePages.length > 0 && (
+          <section aria-labelledby="by-state" className="mt-10">
+            <h2 id="by-state" className="text-xl font-bold tracking-tight text-zinc-900">
+              Calculate by state
+            </h2>
+            <p className="mt-1 text-sm text-zinc-600">
+              Pre-filled with each state&rsquo;s own tax rules, with a guide to how they work.
+            </p>
+            <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {statePages.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={statePagePath(tool.slug, s.slug)}
+                    className="block rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-zinc-800 hover:border-accent hover:text-accent"
+                  >
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* 4. Ad slot */}
         <AdSlot position="toolTop" />

@@ -79,6 +79,40 @@ export const newYork: UsState = {
     },
     { id: "yonkers", label: "Yonkers resident", kind: "surcharge", rate: 0.1675 },
   ],
+  vehicleTax: {
+    // NY Publication 838 (A Guide to Sales Tax for Automobile Dealers): trade-in credit may be
+    // deducted if the dealer intends to resell it; manufacturer rebates reimbursed to the dealer
+    // are not deducted. Publication 718: combined rates 7% to 8 7/8% (New York City: 4% state +
+    // 4.5% city + 0.375% MCTD).
+    system: "sales-tax",
+    stateRate: 4,
+    local: {
+      kind: "rate",
+      label: "Local sales tax",
+      defaultRate: 4.875,
+      maxRate: 4.875,
+      hint: "City/county (and MCTD) rate. New York City: 4.875% (8.875% in total)",
+    },
+    tradeIn: "deducted",
+    rebates: "taxable",
+    notes: [
+      "New York taxes the price minus your trade-in, at 4% plus your local rate.",
+      "Manufacturer rebates are taxed; a rebate the dealer funds itself is deducted.",
+      "DMV registration, title and plate fees are extra and not included.",
+    ],
+    sources: [
+      {
+        label: "NY Publication 838: A Guide to Sales Tax for Automobile Dealers (PDF)",
+        url: "https://www.tax.ny.gov/pdf/publications/sales/pub838.pdf",
+      },
+      {
+        label: "NY Publication 718: Sales and Use Tax Rates by Jurisdiction (PDF)",
+        url: "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+      },
+    ],
+    verified: "2026-11-03",
+    todo: ["DMV registration, title and plate fee amounts"],
+  },
   notes: [
     "New York income tax uses the 2026 NYS-50-T exact calculation method with 0 dependent exemptions; head of household uses the single table, as New York withholding does.",
     "Disability insurance is 0.5% of wages up to $0.60 a week. Paid Family Leave is 0.432% of gross wages up to $411.91 a year. Some employers pay the disability share themselves.",

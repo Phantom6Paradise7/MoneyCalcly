@@ -10,6 +10,46 @@ export const florida: UsState = {
   incomeTax: null,
   payrollTaxes: [],
   localTaxes: [],
+  vehicleTax: {
+    // Florida Department of Revenue (Discretionary Sales Surtax brochure GT-800019 and page):
+    // the surtax applies only to the first $5,000 of a motor vehicle's sales price, at the rate of
+    // the county on the buyer's title or registration. Trade-in allowance deductible by a
+    // registered dealer in the same transaction (DOR motor vehicle guidance). 6% state rate.
+    // floridarevenue.com refused our connections; these were read via its indexed documents.
+    system: "sales-tax",
+    stateRate: 6,
+    local: {
+      kind: "first5000",
+      label: "County surtax",
+      defaultRate: 0,
+      maxRate: 2.5,
+      hint: "Your county's discretionary surtax, charged on the first $5,000 only",
+    },
+    tradeIn: "deducted",
+    rebates: null,
+    notes: [
+      "Florida charges 6% on the price minus your trade-in, plus your county's surtax on only the first $5,000.",
+      "The county is the one on your title or registration address.",
+      "Registration and title fees are extra and not included.",
+    ],
+    sources: [
+      {
+        label: "Florida Department of Revenue: Discretionary Sales Surtax",
+        url: "https://floridarevenue.com/taxes/taxesfees/Pages/discretionary.aspx",
+      },
+      {
+        label: "Florida Department of Revenue: Sales and Use Tax on Motor Vehicles (GT-800030)",
+        url: "https://floridarevenue.com/Forms_library/gt800030.pdf",
+      },
+    ],
+    verified: "2026-11-03",
+    todo: [
+      "2026 county surtax rates (Form DR-15DSS) could not be downloaded, so no default county rate is set",
+      "How manufacturer rebates are taxed",
+      "Whether the $5,000 surtax limit applies before or after the trade-in (only matters below $5,000)",
+      "Registration and title fee amounts",
+    ],
+  },
   notes: [
     "Florida has no state income tax on individuals; its constitution prohibits one. Only federal taxes come out of your paycheck.",
   ],

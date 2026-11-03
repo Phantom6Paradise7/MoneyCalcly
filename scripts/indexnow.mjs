@@ -10,14 +10,7 @@
 // Node imports the .ts registry files directly; they have no imports of their own.
 import { pathToFileURL } from "node:url";
 import { INDEXNOW_KEY, SITE_URL, STATIC_PAGES } from "../lib/site.ts";
-import {
-  categoryPath,
-  getActiveCategories,
-  paycheckStatePath,
-  paycheckStates,
-  toolPath,
-  tools,
-} from "../lib/tools.ts";
+import { categoryPath, getActiveCategories, allStatePages, toolPath, tools } from "../lib/tools.ts";
 
 const ENDPOINT = "https://api.indexnow.org/indexnow";
 const HOST = new URL(SITE_URL).host;
@@ -25,13 +18,13 @@ const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 /** IndexNow accepts at most 10,000 URLs per request. */
 const MAX_URLS = 10_000;
 
-/** Same pages as the sitemap: home, active categories, every tool, paycheck states, info pages. */
+/** Same pages as the sitemap: home, active categories, every tool, state pages, info pages. */
 export function allUrls() {
   return [
     "/",
     ...getActiveCategories().map((c) => categoryPath(c.slug)),
     ...tools.map((t) => toolPath(t)),
-    ...paycheckStates.map((s) => paycheckStatePath(s.slug)),
+    ...allStatePages().map((s) => s.path),
     ...Object.keys(STATIC_PAGES),
   ].map((path) => `${SITE_URL}${path}`);
 }

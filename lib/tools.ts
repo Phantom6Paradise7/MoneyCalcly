@@ -526,6 +526,72 @@ export const POPULAR_TOOLS = [
 
 export const PAYCHECK_TOOL = "paycheck-calculator";
 
+/**
+ * US states with their own car loan page at /loans/car-loan-calculator/<slug>, each with three
+ * states whose vehicle tax rules are most alike. Rules live in lib/data/us-states/<slug>.ts.
+ */
+export const carLoanStates = [
+  {
+    slug: "california",
+    name: "California",
+    updated: "2026-11-03",
+    similar: ["new-york", "illinois", "ohio"],
+  },
+  {
+    slug: "texas",
+    name: "Texas",
+    updated: "2026-11-03",
+    similar: ["georgia", "pennsylvania", "florida"],
+  },
+  {
+    slug: "florida",
+    name: "Florida",
+    updated: "2026-11-03",
+    similar: ["ohio", "texas", "georgia"],
+  },
+  {
+    slug: "new-york",
+    name: "New York",
+    updated: "2026-11-03",
+    similar: ["california", "illinois", "ohio"],
+  },
+  {
+    slug: "pennsylvania",
+    name: "Pennsylvania",
+    updated: "2026-11-03",
+    similar: ["texas", "ohio", "illinois"],
+  },
+  {
+    slug: "illinois",
+    name: "Illinois",
+    updated: "2026-11-03",
+    similar: ["new-york", "ohio", "california"],
+  },
+  {
+    slug: "ohio",
+    name: "Ohio",
+    updated: "2026-11-03",
+    similar: ["pennsylvania", "illinois", "florida"],
+  },
+  {
+    slug: "georgia",
+    name: "Georgia",
+    updated: "2026-11-03",
+    similar: ["texas", "florida", "pennsylvania"],
+  },
+] as const;
+
+export const CAR_LOAN_TOOL = "car-loan-calculator";
+
+/** Tools with per-state pages, and their states. */
+export const STATE_PAGE_TOOLS: Record<
+  string,
+  readonly { slug: string; name: string; updated: string }[]
+> = {
+  [PAYCHECK_TOOL]: paycheckStates,
+  [CAR_LOAN_TOOL]: carLoanStates,
+};
+
 // --- Lookups -------------------------------------------------------------------------------
 
 export function getCategory(slug: string): Category | undefined {
@@ -567,6 +633,39 @@ export function toolPath(tool: Pick<Tool, "category" | "slug">): string {
 
 export function paycheckStatePath(stateSlug: string): string {
   return `/salary/${PAYCHECK_TOOL}/${stateSlug}`;
+}
+
+export function carLoanStatePath(stateSlug: string): string {
+  return `/loans/${CAR_LOAN_TOOL}/${stateSlug}`;
+}
+
+/** Path of a state page of a tool, e.g. /loans/car-loan-calculator/texas. */
+export function statePagePath(toolSlug: string, stateSlug: string): string {
+  const tool = getTool(toolSlug);
+  if (!tool) throw new Error(`Unknown tool ${toolSlug}`);
+  return `${toolPath(tool)}/${stateSlug}`;
+}
+
+export interface StatePage {
+  toolSlug: string;
+  stateSlug: string;
+  /** e.g. "Texas Car Loan Calculator". */
+  name: string;
+  path: string;
+  updated: string;
+}
+
+/** Every state page of every tool (sitemap, IndexNow, search). */
+export function allStatePages(): StatePage[] {
+  return Object.entries(STATE_PAGE_TOOLS).flatMap(([toolSlug, states]) =>
+    states.map((s) => ({
+      toolSlug,
+      stateSlug: s.slug,
+      name: `${s.name} ${getTool(toolSlug)!.name}`,
+      path: statePagePath(toolSlug, s.slug),
+      updated: s.updated,
+    })),
+  );
 }
 
 export function getPaycheckState(slug: string): PaycheckState | undefined {

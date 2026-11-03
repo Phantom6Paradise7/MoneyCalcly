@@ -62,6 +62,39 @@ export const california: UsState = {
   },
   payrollTaxes: [{ label: "CA SDI", rate: 0.013, base: "grossLessHealth" }],
   localTaxes: [],
+  vehicleTax: {
+    // CDTFA rate table (effective October 1, 2026): combined rates 7.25% to 11.75%; Los Angeles
+    // 10.25%. CDTFA motor vehicle dealer guide: trade-ins can't be deducted; manufacturer rebates
+    // assigned to the dealer are part of the taxable selling price.
+    system: "sales-tax",
+    stateRate: 7.25,
+    local: {
+      kind: "rate",
+      label: "District tax",
+      defaultRate: 3,
+      maxRate: 4.5,
+      hint: "Added by many cities and counties. Los Angeles: 3% (10.25% in total)",
+    },
+    tradeIn: "not-deducted",
+    rebates: "taxable",
+    notes: [
+      "California taxes the full selling price: a trade-in doesn't reduce the sales tax.",
+      "Manufacturer rebates are taxed: tax is worked out on the price before the rebate.",
+      "Registration, title and other DMV fees are extra and not included.",
+    ],
+    sources: [
+      {
+        label: "CDTFA: Tax Guide for Motor Vehicle Dealers, industry topics",
+        url: "https://cdtfa.ca.gov/industry/motor-vehicle-dealers/industry-topics.htm",
+      },
+      {
+        label: "CDTFA: California city and county sales and use tax rates",
+        url: "https://cdtfa.ca.gov/taxes-and-fees/rates.aspx",
+      },
+    ],
+    verified: "2026-11-03",
+    todo: ["DMV registration, title and vehicle license fee amounts"],
+  },
   notes: [
     "California income tax uses the EDD 2026 Method B withholding schedules with 1 allowance (2 if married) on Form DE 4.",
     "State Disability Insurance (SDI) is 1.3% of wages, with no yearly cap since 2024.",

@@ -19,6 +19,34 @@ export const georgia: UsState = {
   },
   payrollTaxes: [],
   localTaxes: [],
+  vehicleTax: {
+    // Georgia DOR: "The current TAVT rate is 7.0% of the fair market value of the vehicle"; TAVT
+    // replaced sales tax and annual ad valorem tax. TAVT FAQ: for a new vehicle, fair market value
+    // is the greater of the selling price or the assessment manual value, reduced by the trade-in
+    // (dealer sales only) and by rebates or cash discounts from the selling dealer.
+    system: "tavt",
+    stateRate: 7,
+    local: { kind: "none" },
+    tradeIn: "deducted",
+    rebates: "reduces",
+    notes: [
+      "Georgia charges a one-time 7% Title Ad Valorem Tax (TAVT) instead of sales tax.",
+      "TAVT is based on fair market value: for a new car, the higher of the price or the state's value. This calculator uses the price.",
+      "A dealer trade-in and the selling dealer's rebates or cash discounts reduce the taxable value.",
+    ],
+    sources: [
+      {
+        label: "Georgia DOR: Vehicle Taxes, TAVT and Annual Ad Valorem Tax",
+        url: "https://dor.georgia.gov/motor-vehicles/vehicle-registration-license-plates/vehicle-taxes-title-ad-valorem-tax-tavt-and",
+      },
+      {
+        label: "Georgia DOR: TAVT FAQ",
+        url: "https://dor.georgia.gov/title-ad-valorem-tax-tavt-faq",
+      },
+    ],
+    verified: "2026-11-03",
+    todo: ["Title and registration fee amounts"],
+  },
   notes: [
     "Georgia withholds a flat 4.99% after a standard deduction of $15,000 ($30,000 if married filing jointly), with no dependent allowances.",
     "Payrolls before May 11, 2026 could still withhold at the old 5.19% rate, so your actual 2026 withholding may be slightly higher.",
