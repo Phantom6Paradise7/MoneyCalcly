@@ -24,6 +24,8 @@ export const georgia: UsState = {
     // replaced sales tax and annual ad valorem tax. TAVT FAQ: for a new vehicle, fair market value
     // is the greater of the selling price or the assessment manual value, reduced by the trade-in
     // (dealer sales only) and by rebates or cash discounts from the selling dealer.
+    // Rate re-checked on dor.georgia.gov in Nov 2026: 7.0% (a temporary 6.6% rate applied from
+    // January 1, 2020 to June 30, 2023). Verified Nov 2026.
     system: "tavt",
     stateRate: 7,
     local: { kind: "none" },

@@ -96,6 +96,8 @@ export interface VehicleTaxRules {
    * rebate lowers the taxable price). null = not verified, so the calculator doesn't offer it.
    */
   rebates: "taxable" | "reduces" | null;
+  /** Shown under the rebate input, or in the notes when the input is hidden. */
+  rebateNote?: string;
   /** Plain-English summaries shown under the results. */
   notes: string[];
   sources: StateSource[];

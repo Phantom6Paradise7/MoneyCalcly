@@ -152,6 +152,7 @@ function StateCarLoanView({
                 decimals={0}
                 value={v.rebate}
                 onChange={(n) => onChange({ rebate: n })}
+                hint={rules.rebateNote}
                 {...LIMITS.money}
               />
             )}
@@ -219,7 +220,11 @@ function StateCarLoanView({
               <ResultCard
                 label={taxName}
                 value={money(r.totalTax)}
-                detail={`${formatPercent(totalRate, { decimals: 3 })} on ${money(r.taxableAmount, 0)}`}
+                detail={
+                  local.kind === "first5000" && localRate > 0
+                    ? `${formatPercent(rules.stateRate, { decimals: 3 })} on ${money(r.taxableAmount, 0)} + ${formatPercent(localRate, { decimals: 3 })} on up to $5,000`
+                    : `${formatPercent(totalRate, { decimals: 3 })} on ${money(r.taxableAmount, 0)}`
+                }
               />
               <ResultCard
                 label="Trade-in credit"
@@ -245,7 +250,10 @@ function StateCarLoanView({
               </p>
             )}
             <ul className="list-disc space-y-1 pl-4 text-xs leading-5 text-zinc-500">
-              {rules.notes.map((n) => (
+              {[
+                ...rules.notes,
+                ...(!rules.rebates && rules.rebateNote ? [rules.rebateNote] : []),
+              ].map((n) => (
                 <li key={n}>{n}</li>
               ))}
             </ul>

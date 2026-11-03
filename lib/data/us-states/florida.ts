@@ -16,6 +16,9 @@ export const florida: UsState = {
     // the county on the buyer's title or registration. Trade-in allowance deductible by a
     // registered dealer in the same transaction (DOR motor vehicle guidance). 6% state rate.
     // floridarevenue.com refused our connections; these were read via its indexed documents.
+    // Rebates: manufacturer rebates don't reduce the taxable price, per the Florida Recreational
+    // Vehicle Trade Association knowledge base citing the Florida DOR (supplied by the site owner,
+    // Nov 2026; not yet read on a floridarevenue.com page). Verified Nov 2026.
     system: "sales-tax",
     stateRate: 6,
     local: {
@@ -23,10 +26,11 @@ export const florida: UsState = {
       label: "County surtax",
       defaultRate: 0,
       maxRate: 2.5,
-      hint: "Your county's discretionary surtax, charged on the first $5,000 only",
+      hint: "Most counties charge 0.5%–1.5%; enter your county's rate (see Florida DOR Form DR-15DSS)",
     },
     tradeIn: "deducted",
-    rebates: null,
+    rebates: "taxable",
+    rebateNote: "Rebates don't reduce Florida sales tax",
     notes: [
       "Florida charges 6% on the price minus your trade-in, plus your county's surtax on only the first $5,000.",
       "The county is the one on your title or registration address.",
@@ -45,8 +49,7 @@ export const florida: UsState = {
     verified: "2026-11-03",
     todo: [
       "2026 county surtax rates (Form DR-15DSS) could not be downloaded, so no default county rate is set",
-      "How manufacturer rebates are taxed",
-      "Whether the $5,000 surtax limit applies before or after the trade-in (only matters below $5,000)",
+      "Rebate rule taken from a trade association summary of DOR guidance; confirm it on a floridarevenue.com page",
       "Registration and title fee amounts",
     ],
   },

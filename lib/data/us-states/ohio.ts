@@ -30,6 +30,8 @@ export const ohio: UsState = {
     // (Cuyahoga and Franklin). Motor vehicle FAQ: "A trade-in allowance reduces the price only if
     // you are purchasing a: New motor vehicle..."; not on used vehicles. tax.ohio.gov blocked
     // automated reads; the FAQ was read via its indexed text, the rate map directly.
+    // Dealer FAQ: "the rebate amount ... is part of the price paid upon which the tax is based"
+    // (manufacturer rebates don't reduce the taxable price). Verified Nov 2026.
     system: "sales-tax",
     stateRate: 5.75,
     local: {
@@ -40,10 +42,12 @@ export const ohio: UsState = {
       hint: "Your county of residence. Franklin and Cuyahoga: 2.25% (8% in total)",
     },
     tradeIn: "new-vehicles-only",
-    rebates: null,
+    rebates: "taxable",
+    rebateNote: "Rebates don't reduce Ohio sales tax",
     notes: [
       "Ohio uses the tax rate of the county you live in: 5.75% state plus 0.75% to 2.25% county.",
       "A trade-in reduces the taxable price only when you buy a new vehicle, not a used one.",
+      "Manufacturer rebates don't reduce the taxable price; a cash discount from the dealer at the time of sale does.",
       "Title fees are paid at a county clerk of courts title office and aren't included.",
     ],
     sources: [
@@ -52,12 +56,16 @@ export const ohio: UsState = {
         url: "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/tax_analysis/tax_data_series/sales_and_use/Salestaxmap.pdf",
       },
       {
+        label: "Ohio Department of Taxation: Motor Vehicle Taxability FAQ (dealers)",
+        url: "https://tax.ohio.gov/help-center/faqs/vehicle-taxability-compliance-dealers/motor-vehicle-taxability-dealers",
+      },
+      {
         label: "Ohio Department of Taxation: Motor Vehicle Taxability FAQ",
         url: "https://tax.ohio.gov/help-center/faqs/vehicle-taxability-compliance-exemptions-and-taxability/motor-vehicle-taxability-exemptions-and-taxability",
       },
     ],
     verified: "2026-11-03",
-    todo: ["How manufacturer rebates are taxed", "BMV title and registration fee amounts"],
+    todo: ["BMV title and registration fee amounts"],
   },
   notes: [
     "Ohio income tax uses the withholding formula effective August 1, 2026, with 1 exemption (2 if married) on Form IT 4.",

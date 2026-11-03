@@ -92,6 +92,7 @@ export const california: UsState = {
         url: "https://cdtfa.ca.gov/taxes-and-fees/rates.aspx",
       },
     ],
+    // Verified Nov 2026.
     verified: "2026-11-03",
     todo: ["DMV registration, title and vehicle license fee amounts"],
   },

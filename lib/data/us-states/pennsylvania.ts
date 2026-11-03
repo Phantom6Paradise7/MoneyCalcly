@@ -23,7 +23,7 @@ export const pennsylvania: UsState = {
   localTaxes: [{ id: "eit", label: "Local earned income tax", kind: "userRate", maxRate: 10 }],
   vehicleTax: {
     // PennDOT Form MV-4ST instructions: taxable amount = purchase price − trade-in; 6%, 7% for
-    // Allegheny County residents, 8% for City of Philadelphia residents.
+    // Allegheny County residents, 8% for City of Philadelphia residents. Verified Nov 2026.
     system: "sales-tax",
     stateRate: 6,
     local: {
@@ -37,6 +37,7 @@ export const pennsylvania: UsState = {
     },
     tradeIn: "deducted",
     rebates: null,
+    rebateNote: "Rebate tax treatment varies — confirm with your dealer.",
     notes: [
       "Pennsylvania charges 6% on the price minus your trade-in, 7% in Allegheny County and 8% in Philadelphia.",
       "Title and registration fees are paid to PennDOT and aren't included.",

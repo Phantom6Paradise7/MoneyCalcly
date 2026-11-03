@@ -35,6 +35,7 @@ export const texas: UsState = {
         url: "https://comptroller.texas.gov/taxes/publications/96-254/total-consideration.php",
       },
     ],
+    // Verified Nov 2026.
     verified: "2026-11-03",
     todo: ["County title and registration fee amounts"],
   },

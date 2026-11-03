@@ -24,7 +24,9 @@ export const illinois: UsState = {
     // 86 Ill. Adm. Code 130.425: like-kind trade-ins aren't gross receipts. IDOR ST-556-X
     // instructions: P.A. 102-0353 removed the $10,000 trade-in limit from January 1, 2022.
     // 86 Ill. Adm. Code 130.2125: a manufacturer rebate applied to the price is taxable receipts.
-    // ilga.gov refused our connections; the rules were read via their indexed text.
+    // ilga.gov refused our connections; the rules were read via their indexed text. IDOR ST-556-X
+    // instructions, read directly: "For sales made on or after January 1, 2022, the $10,000
+    // trade-in credit limit no longer applies." Verified Nov 2026.
     system: "sales-tax",
     stateRate: 6.25,
     local: {
@@ -32,7 +34,7 @@ export const illinois: UsState = {
       label: "Local tax",
       defaultRate: 0,
       maxRate: 5,
-      hint: "Look up the dealer location's rate with IDOR's Tax Rate Finder",
+      hint: "Added to 6.25% and varies by location: look up the dealer's address in IDOR's Tax Rate Finder",
     },
     tradeIn: "deducted",
     rebates: "taxable",

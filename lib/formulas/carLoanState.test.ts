@@ -153,3 +153,40 @@ describe("validation", () => {
     expect(calculateStateCarLoan({ ...base, localRate: NaN }, rules)).toBeNull();
   });
 });
+
+describe("updated state rules (Nov 2026)", () => {
+  it("Florida: surtax on min(taxable after trade-in, $5,000)", () => {
+    const r = run("florida", { price: 25_000, tradeIn: 4_000, localRate: 1, downPayment: 0 });
+    expect(r.taxableAmount).toBe(21_000);
+    expect(r.stateTax).toBe(1_260);
+    expect(r.localTax).toBe(50);
+  });
+
+  it("Florida: a rebate doesn't reduce the taxable price", () => {
+    const r = run("florida", { localRate: 1, rebate: 1_000 });
+    expect(r.taxableAmount).toBe(25_000);
+    expect(r.totalTax).toBe(1_550);
+    expect(r.amountFinanced).toBe(20_550);
+  });
+
+  it("Ohio: a rebate doesn't reduce the taxable price", () => {
+    const r = run("ohio", { localRate: 2.25, rebate: 1_000 });
+    expect(r.taxableAmount).toBe(25_000);
+    expect(r.totalTax).toBe(2_000);
+    expect(r.amountFinanced).toBe(21_000);
+  });
+
+  it("Pennsylvania keeps the rebate field hidden with a note; Allegheny and Philadelphia options", () => {
+    const rules = getUsState("pennsylvania")!.vehicleTax;
+    expect(rules.rebates).toBeNull();
+    expect(rules.rebateNote).toMatch(/confirm with your dealer/);
+    expect(rules.local.kind === "options" && rules.local.options.map((o) => o.rate)).toEqual([
+      0, 1, 2,
+    ]);
+  });
+
+  it("Georgia TAVT is 7%; Illinois trade-in credit is uncapped", () => {
+    expect(getUsState("georgia")!.vehicleTax.stateRate).toBe(7);
+    expect(run("illinois", { tradeIn: 25_000, price: 40_000 }).taxableAmount).toBe(15_000);
+  });
+});

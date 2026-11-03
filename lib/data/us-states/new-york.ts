@@ -110,6 +110,7 @@ export const newYork: UsState = {
         url: "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
       },
     ],
+    // Verified Nov 2026.
     verified: "2026-11-03",
     todo: ["DMV registration, title and plate fee amounts"],
   },
