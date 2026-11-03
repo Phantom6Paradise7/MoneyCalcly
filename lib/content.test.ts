@@ -41,10 +41,10 @@ describe("tool content", () => {
         for (const slug of tool.related) expect(getTool(slug), slug).toBeDefined();
       });
 
-      it("has a guide of 800+ words with a worked example and exactly 6 FAQs", () => {
+      it("has a guide of 800+ words with a worked example and at least 6 FAQs", () => {
         expect(guideWords(body), "guide words").toBeGreaterThanOrEqual(MIN_GUIDE_WORDS);
         expect(body).toMatch(/Worked example/);
-        expect(faqBlock.match(/question:/g)?.length).toBe(6);
+        expect(faqBlock.match(/question:/g)?.length).toBeGreaterThanOrEqual(6);
         // Guides use h2/h3 only: the page template owns the single H1.
         expect(body).not.toMatch(/^# /m);
       });

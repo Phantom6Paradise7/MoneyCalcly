@@ -164,21 +164,21 @@ export const tools: readonly Tool[] = [
     category: "savings",
     name: "Inflation Calculator",
     short: "What today's money is worth in the future",
-    keywords: ["purchasing power", "cpi", "prices"],
-    metaTitle: "Inflation Calculator: Purchasing Power",
+    keywords: ["purchasing power", "cpi", "prices", "inflation rate today", "current inflation"],
+    metaTitle: "Inflation Rate Today & Calculator",
     description:
-      "Estimate what today's prices will cost in the future and how much purchasing power your money loses, using an inflation rate you choose.",
+      "See the latest official inflation rate for the US, UK and Canada, then estimate future prices and how much purchasing power your money loses.",
     intro:
-      "Enter an amount, the inflation rate you expect and a number of years to see what the same spending will cost in the future, and what your money will be worth in today's dollars.",
+      "Check today's official inflation rate, then enter an amount, the rate you expect and a number of years to see what the same spending will cost in the future, and what your money will be worth in today's dollars.",
     methodology:
-      "Applies one constant annual inflation rate that you choose: future cost = amount × (1 + rate)^years and purchasing power = amount ÷ (1 + rate)^years. It does not use historical CPI data.",
+      "Applies one constant annual inflation rate: future cost = amount × (1 + rate)^years and purchasing power = amount ÷ (1 + rate)^years. The rate starts at the latest US CPI inflation from the BLS; latest rates come from the BLS, ONS and Statistics Canada releases.",
     related: [
       "compound-interest-calculator",
       "savings-goal-calculator",
       "raise-calculator",
       "paycheck-calculator",
     ],
-    updated: "2026-11-01",
+    updated: "2026-11-03",
   },
   {
     slug: "salary-to-hourly-calculator",

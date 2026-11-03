@@ -5,6 +5,7 @@ import { CHART_COLORS } from "@/components/ui/chartConfig";
 import { ChartTable } from "@/components/ui/ChartTable";
 import { NumberInput } from "@/components/ui/NumberInput";
 import { ResultCard } from "@/components/ui/ResultCard";
+import { latestInflation } from "@/lib/data/inflation-latest";
 import { inflationImpact } from "@/lib/formulas/growth";
 import { formatCurrency, formatPercent } from "@/lib/utils/format";
 import { defaultValues, type ParamValues } from "@/lib/utils/searchParams";
@@ -20,7 +21,8 @@ const LIMITS = {
 
 const schema = {
   amount: { type: "number", default: 1_000, ...LIMITS.amount },
-  rate: { type: "number", default: 3, ...LIMITS.rate },
+  // Pre-filled with the latest official US CPI inflation (lib/data/inflation-latest.ts).
+  rate: { type: "number", default: latestInflation("US").rate, ...LIMITS.rate },
   years: { type: "number", default: 10, ...LIMITS.years },
 } as const;
 

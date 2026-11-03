@@ -1,4 +1,10 @@
+import { inflationTodayAnswer } from "@/lib/data/inflation-latest";
+
 export const faqs = [
+  {
+    question: "What is the inflation rate today?",
+    answer: inflationTodayAnswer(),
+  },
   {
     question: "What inflation rate should I use?",
     answer:
@@ -30,6 +36,12 @@ export const faqs = [
       "Yes. A general fall in prices is called deflation. Enter a negative rate to model it: future costs come out lower than today's and the purchasing power of money rises.",
   },
 ];
+
+## What is the inflation rate today?
+
+<p>{inflationTodayAnswer()}</p>
+
+These are annual rates: they compare prices in the latest month with the same month a year earlier. The calculator above starts at the US rate. Change it to the UK or Canadian figure, or to the rate you expect, to see what it means for your money over time. A single month's rate is a snapshot, so for long-term plans it's worth trying a range of rates too.
 
 ## How to use this inflation calculator
 

@@ -95,7 +95,7 @@ public/                      ads.txt, static assets
    whose fallback is the same view with default values), registered in
    `components/calculators/index.ts`.
 4. `content/guides/<slug>.mdx` (~1000 words, worked example) exporting `faqs` (6 plain-text
-   Q&As, used for both the FAQ section and FAQPage JSON-LD), registered in `content/guides/index.ts`.
+   Q&As or more, used for both the FAQ section and FAQPage JSON-LD), registered in `content/guides/index.ts`.
    The tool page throws at build time if either registration is missing.
 5. Related tools: link to 3 existing tools and add this tool to their related lists.
 6. Country data in `lib/data/` with source + date, if needed.

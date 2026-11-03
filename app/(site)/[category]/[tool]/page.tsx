@@ -5,6 +5,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import { calculators } from "@/components/calculators";
 import { EmbedButton } from "@/components/calculators/EmbedButton";
 import { FaqList, faqJsonLd } from "@/components/layout/FaqList";
+import { toolExtras } from "@/components/tool-extras";
 import { PageHero } from "@/components/layout/PageHero";
 import { TableOfContents } from "@/components/layout/TableOfContents";
 import { ToolCard } from "@/components/layout/ToolCard";
@@ -51,6 +52,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
   if (!tool || !category) notFound();
 
   const Calculator = calculators[tool.slug];
+  const Extra = toolExtras[tool.slug];
   const loadGuide = guides[tool.slug];
   // Fail the build loudly rather than ship a half-empty tool page.
   if (!Calculator || !loadGuide) {
@@ -106,6 +108,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
             Private: runs in your browser
           </li>
         </ul>
+        {Extra && <Extra />}
       </PageHero>
 
       <div className="container-page">
