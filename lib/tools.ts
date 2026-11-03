@@ -335,7 +335,12 @@ export const tools: readonly Tool[] = [
       "Enter your rent, the home you're considering and how long you'll stay. The calculator compares your net worth if you buy with your net worth if you rent and invest the difference, year by year, to show which comes out ahead and when.",
     methodology:
       "Buying: down payment and closing costs upfront, then mortgage, property tax and upkeep; net worth is the home's value after selling costs minus the loan balance. Renting: the upfront cash is invested, and each month whoever pays less invests the difference at your chosen return. Taxes on gains and mortgage interest deductions are not included.",
-    related: ["mortgage-calculator", "compound-interest-calculator", "inflation-calculator"],
+    related: [
+      "mortgage-calculator",
+      "compound-interest-calculator",
+      "inflation-calculator",
+      "first-time-buyer-mortgage-calculator-uk",
+    ],
     updated: "2026-11-01",
   },
   {
@@ -394,17 +399,52 @@ export const tools: readonly Tool[] = [
     category: "mortgage",
     name: "UK Mortgage Calculator",
     short: "UK repayments, LTV and Stamp Duty",
-    keywords: ["stamp duty", "ltv", "uk home loan"],
-    metaTitle: "UK Mortgage Calculator: Repayments & LTV",
+    keywords: [
+      "stamp duty",
+      "ltv",
+      "uk home loan",
+      "how much will my mortgage cost",
+      "mortgage payments",
+    ],
+    metaTitle: "How Much Will My Mortgage Cost? (UK)",
     description:
-      "Work out your monthly mortgage repayments in the UK for a repayment or interest-only mortgage, with your loan-to-value and a Stamp Duty estimate.",
+      "How much will my mortgage cost? Work out UK monthly repayments, total interest and LTV, with payments for £30k to £300k and a Stamp Duty estimate.",
     intro:
       "Enter the property price, your deposit, the interest rate and the mortgage term to see your monthly payment, total interest and loan-to-value, plus an optional Stamp Duty estimate for England and Northern Ireland.",
     methodology:
       "Repayment mortgages use the standard fixed-rate formula with monthly payments; interest-only payments are the loan × rate ÷ 12. Stamp Duty uses the 2026/27 residential rates from gov.uk (checked 1 November 2026) for a main home, without surcharges.",
-    related: ["take-home-pay-calculator-uk", "rent-vs-buy-calculator", "mortgage-calculator"],
+    related: [
+      "take-home-pay-calculator-uk",
+      "rent-vs-buy-calculator",
+      "mortgage-calculator",
+      "first-time-buyer-mortgage-calculator-uk",
+    ],
     country: "UK",
-    updated: "2026-11-01",
+    updated: "2026-11-03",
+  },
+  {
+    slug: "first-time-buyer-mortgage-calculator-uk",
+    category: "mortgage",
+    name: "First-Time Buyer Mortgage Calculator (UK)",
+    short: "Payment, deposit and Stamp Duty relief",
+    keywords: [
+      "first time buyer",
+      "ftb",
+      "how much can i borrow",
+      "deposit",
+      "stamp duty relief",
+      "uk mortgage",
+    ],
+    metaTitle: "First-Time Buyer Mortgage Calculator UK",
+    description:
+      "For UK first-time buyers: monthly payment, LTV, deposits for 5%, 10% and 15%, a rough borrowing estimate and Stamp Duty with first-time buyer relief.",
+    intro:
+      "Enter the price of the home, your deposit, your income (and a second applicant's) and an example rate to see your monthly payment, loan-to-value, the deposit you'd need at 5%, 10% and 15%, a rough idea of what lenders may offer and the Stamp Duty you'd pay with first-time buyer relief.",
+    methodology:
+      "Payments use the standard repayment mortgage formula with monthly payments. The borrowing estimate is an assumption of 4 to 4.5 times total income; real lenders vary and assess spending too. Stamp Duty uses the 2026/27 rates and first-time buyer relief for England and Northern Ireland from gov.uk (checked 1 November 2026).",
+    related: ["mortgage-calculator-uk", "take-home-pay-calculator-uk", "rent-vs-buy-calculator"],
+    country: "UK",
+    updated: "2026-11-03",
   },
   {
     slug: "take-home-pay-calculator-uk",
@@ -419,7 +459,12 @@ export const tools: readonly Tool[] = [
       "Enter your salary or hourly rate, where you pay tax, your pension contribution, student loan plan and tax code to see your take-home pay and every deduction by year, month and week.",
     methodology:
       "Uses the 2026/27 Income Tax bands for England, Wales and Northern Ireland or Scotland, employee National Insurance and student loan thresholds from gov.uk (checked 1 November 2026). Pension is deducted before tax (net pay arrangement). Figures are yearly; payroll works per pay period, so payslips can differ slightly.",
-    related: ["mortgage-calculator-uk", "salary-to-hourly-calculator", "raise-calculator"],
+    related: [
+      "mortgage-calculator-uk",
+      "salary-to-hourly-calculator",
+      "raise-calculator",
+      "first-time-buyer-mortgage-calculator-uk",
+    ],
     country: "UK",
     updated: "2026-11-01",
   },

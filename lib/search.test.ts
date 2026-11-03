@@ -14,7 +14,11 @@ describe("home search", () => {
 
   it("finds tools by keyword", () => {
     expect(names("take home")).toContain("Paycheck Calculator");
-    expect(names("stamp duty")).toEqual(["UK Mortgage Calculator"]);
+    expect(names("stamp duty")).toEqual([
+      "UK Mortgage Calculator",
+      "First-Time Buyer Mortgage Calculator (UK)",
+    ]);
+    expect(names("first time buyer")[0]).toBe("First-Time Buyer Mortgage Calculator (UK)");
     expect(names("pmi")).toContain("Mortgage Calculator");
   });
 
@@ -58,6 +62,7 @@ describe("home page lists", () => {
   it("groups country tools; the US list includes the paycheck state pages", () => {
     const byCountry = Object.fromEntries(countryLinks().map((c) => [c.country, c.links]));
     expect(byCountry.UK.map((l) => l.slug).sort()).toEqual([
+      "first-time-buyer-mortgage-calculator-uk",
       "mortgage-calculator-uk",
       "take-home-pay-calculator-uk",
     ]);

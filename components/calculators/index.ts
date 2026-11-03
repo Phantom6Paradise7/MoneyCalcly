@@ -61,4 +61,7 @@ export const calculators: Record<string, ComponentType> = {
   "paycheck-calculator": dynamic(() =>
     import("./PaycheckCalculator").then((m) => m.PaycheckCalculator),
   ),
+  "first-time-buyer-mortgage-calculator-uk": dynamic(() =>
+    import("./FirstTimeBuyerUkCalculator").then((m) => m.FirstTimeBuyerUkCalculator),
+  ),
 };

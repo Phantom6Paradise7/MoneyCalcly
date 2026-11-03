@@ -11,6 +11,7 @@ import {
   planDebtPayoff,
   studentLoan,
 } from "./formulas/debt";
+import { firstTimeBuyer } from "./formulas/firstTimeBuyer";
 import { compoundGrowth, inflationImpact, requiredMonthlySaving } from "./formulas/growth";
 import { calculateMonthlyPayment, totalInterest } from "./formulas/loan";
 import { calculateMortgage, ukMortgage } from "./formulas/mortgage";
@@ -293,6 +294,58 @@ describe("guide worked examples match the calculators", () => {
       fmt(t.takeHome / 12),
       fmt(t.incomeTax, 0),
       fmt(t.nationalInsurance),
+    );
+  });
+
+  it("mortgage-calculator-uk: payments by mortgage size (example rates, 25 years)", () => {
+    const pay = (loan: number, rate: number) => calculateMonthlyPayment(loan, rate, 300);
+    const interest = (loan: number) => Math.round(totalInterest(loan, 4.5, 300));
+    expectInGuide(
+      "mortgage-calculator-uk",
+      fmt(pay(75_000, 4.5)),
+      fmt(pay(75_000, 4)),
+      fmt(pay(75_000, 5)),
+      fmt(interest(75_000), 0),
+      fmt(75_000 + interest(75_000), 0),
+      fmt(pay(70_000, 4.5)),
+      fmt(pay(70_000, 4)),
+      fmt(pay(70_000, 5)),
+      fmt(interest(70_000), 0),
+      fmt(pay(30_000, 4.5)),
+      fmt(interest(30_000), 0),
+    );
+  });
+
+  it("first-time-buyer-mortgage-calculator-uk", () => {
+    const r = firstTimeBuyer({
+      price: 250_000,
+      deposit: 25_000,
+      incomes: [55_000],
+      annualRate: 4.5,
+      years: 30,
+    })!;
+    expectInGuide(
+      "first-time-buyer-mortgage-calculator-uk",
+      fmt(r.loanAmount, 0),
+      fmt(r.monthlyPayment),
+      fmt(Math.round(r.totalInterest), 0),
+      fmt(r.borrowing.low, 0),
+      fmt(r.borrowing.high, 0),
+      fmt(r.stampDutyWithoutRelief, 0),
+      fmt(r.depositTargets[0].monthlyPayment),
+      fmt(r.depositTargets[2].monthlyPayment),
+    );
+    const couple = firstTimeBuyer({
+      price: 350_000,
+      deposit: 35_000,
+      incomes: [40_000, 35_000],
+      annualRate: 4.5,
+      years: 30,
+    })!;
+    expectInGuide(
+      "first-time-buyer-mortgage-calculator-uk",
+      fmt(couple.stampDuty, 0),
+      fmt(couple.stampDutyWithoutRelief, 0),
     );
   });
 });
