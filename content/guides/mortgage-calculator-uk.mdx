@@ -1,4 +1,4 @@
-import { UkMortgageSizeTable } from "@/components/guides/UkMortgageSizeTable";
+import { PerTenThousandTable, UkMortgageSizeTable } from "@/components/guides/UkMortgageSizeTable";
 
 export const faqs = [
   {
@@ -7,9 +7,14 @@ export const faqs = [
       "On a repayment mortgage over 25 years at an example rate of 4.5%, a £75,000 mortgage costs about £416.87 a month, with about £50,063 of interest over the term. At 4% it would be about £395.88 a month and at 5% about £438.44. Your actual rate depends on your lender, deposit and the deal you choose.",
   },
   {
-    question: "What are the payments on a £70,000 mortgage?",
+    question: "How much is a £70,000 mortgage a month?",
     answer:
       "About £389.08 a month on a 25-year repayment mortgage at an example rate of 4.5%, with roughly £46,726 of interest in total. At 4% the payment is about £369.49 and at 5% about £409.21.",
+  },
+  {
+    question: "How much is a £65,000 mortgage per month?",
+    answer:
+      "About £361.29 a month on a 25-year repayment mortgage at an example rate of 4.5%, with about £43,388 of interest over the term. The rate you're offered will change this, so check it in the calculator.",
   },
   {
     question: "How much would a £30,000 mortgage cost?",
@@ -88,15 +93,69 @@ How much will my mortgage cost? The table shows the monthly repayment for common
 
 ## How much will a £75,000 mortgage cost?
 
-At an example rate of **4.5%** over **25 years** on a repayment basis, a **£75,000** mortgage costs about **£416.87 a month**. Over the full term you'd repay about £125,063 in total, of which **£50,063** is interest. At 4% the payment would be £395.88; at 5%, £438.44.
+At an example rate of **4.5%** over **25 years** on a repayment basis, a **£75,000** mortgage costs about **£416.87 a month**. Over the full term you'd repay about £125,063 in total, of which **£50,063** is interest. At 4% the payment would be £395.88; at 5%, £438.44. [See a £75,000 mortgage in the calculator](/mortgage/mortgage-calculator-uk?price=75000&deposit=0&depMode=amount&rate=4.5&years=25&sdlt=none).
 
-## What are the payments on a £70,000 mortgage?
+## How much is a £65,000 mortgage per month?
 
-A **£70,000** repayment mortgage at an example **4.5%** over **25 years** works out at about **£389.08 a month**, with about **£46,726** of interest over the term. At 4% it's £369.49 a month and at 5% it's £409.21.
+A **£65,000** repayment mortgage at an example **4.5%** over **25 years** costs about **£361.29 a month**, with about **£43,388** of interest over the term. [See a £65,000 mortgage in the calculator](/mortgage/mortgage-calculator-uk?price=65000&deposit=0&depMode=amount&rate=4.5&years=25&sdlt=none).
+
+## How much is a £70,000 mortgage a month?
+
+A **£70,000** repayment mortgage at an example **4.5%** over **25 years** works out at about **£389.08 a month**, with about **£46,726** of interest over the term. At 4% the payments on a £70,000 mortgage would be £369.49 a month and at 5% they'd be £409.21. [See a £70,000 mortgage in the calculator](/mortgage/mortgage-calculator-uk?price=70000&deposit=0&depMode=amount&rate=4.5&years=25&sdlt=none).
 
 ## How much would a £30,000 mortgage cost?
 
-A **£30,000** mortgage at an example **4.5%** over **25 years** costs about **£166.75 a month**, and about **£20,025** in interest in total. Over 15 years instead, the payment rises but you'd pay much less interest, so try a few terms in the calculator.
+A **£30,000** mortgage at an example **4.5%** over **25 years** costs about **£166.75 a month**, and about **£20,025** in interest in total. Over 15 years instead, the payment rises but you'd pay much less interest, so try a few terms in the calculator. [See a £30,000 mortgage in the calculator](/mortgage/mortgage-calculator-uk?price=30000&deposit=0&depMode=amount&rate=4.5&years=25&sdlt=none).
+
+## How to calculate a fixed-rate mortgage payment
+
+Every repayment mortgage with a fixed rate uses the same formula:
+
+**M = P × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1)**
+
+In plain English: **M** is the monthly payment, **P** is the amount you borrow, **r** is the monthly interest rate (the annual rate divided by 12) and **n** is the number of monthly payments. The formula finds the one fixed payment that covers each month's interest and clears the loan exactly by the last payment.
+
+To work out a payment by hand:
+
+1. **Convert the rate to a monthly decimal.** Divide the annual rate by 100 and then by 12.
+2. **Count the payments.** Multiply the term in years by 12.
+3. **Work out (1 + r)<sup>n</sup>**, the growth factor over the whole term.
+4. **Multiply** the loan by r and by that factor.
+5. **Divide** by the factor minus 1. The result is the monthly payment.
+
+<Callout type="example" title="£150,000 over 25 years at 4.5%">
+
+- r = 4.5 ÷ 100 ÷ 12 = **0.00375**
+- n = 25 × 12 = **300** payments
+- (1 + r)<sup>n</sup> = 1.00375<sup>300</sup> ≈ **3.0737**
+- M = 150,000 × 0.00375 × 3.0737 ÷ (3.0737 − 1) = **£833.75** a month
+- Total interest over 25 years: about **£100,124**
+
+</Callout>
+
+[Open this example in the calculator](/mortgage/mortgage-calculator-uk?price=150000&deposit=0&depMode=amount&rate=4.5&years=25&sdlt=none) to see the same result and the full repayment schedule.
+
+## How to estimate your monthly mortgage payment quickly
+
+For a rough figure without a calculator:
+
+1. **Find the payment per £10,000** for your rate in the table below.
+2. **Divide your loan by £10,000.** A £180,000 mortgage is 18 lots.
+3. **Multiply the two.** At 4.5%, 18 × £55.58 ≈ £1,000 a month.
+
+<PerTenThousandTable />
+
+This shortcut assumes a 25-year term and a fixed rate, and it's rounded. For your exact figure, including a different term or deposit, use the calculator at the top of the page.
+
+## How mortgage interest is calculated
+
+On a repayment mortgage, interest is worked out on what you still owe:
+
+**Monthly interest = balance × annual rate ÷ 12**
+
+In the first month of the £150,000 example at 4.5%, the interest is 150,000 × 0.045 ÷ 12 = **£562.50**. The rest of the £833.75 payment, **£271.25**, pays off the loan, so the balance falls to £149,728.75. Next month's interest is charged on that slightly smaller balance, so a little more of each payment goes to the loan.
+
+Over time the split turns around. In year 1 about **£6,682** of your payments is interest; by year 10 it's about **£5,027**, and in year 20 about **£2,204**. The calculator's repayment schedule shows this year by year: [open the £150,000 example](/mortgage/mortgage-calculator-uk?price=150000&deposit=0&depMode=amount&rate=4.5&years=25&sdlt=none) and scroll to the table under the results.
 
 ## Stamp Duty in England and Northern Ireland
 

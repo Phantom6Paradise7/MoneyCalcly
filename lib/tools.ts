@@ -410,7 +410,7 @@ export const tools: readonly Tool[] = [
     description:
       "How much will my mortgage cost? Work out UK monthly repayments, total interest and LTV, with payments for £30k to £300k and a Stamp Duty estimate.",
     intro:
-      "Enter the property price, your deposit, the interest rate and the mortgage term to see your monthly payment, total interest and loan-to-value, plus an optional Stamp Duty estimate for England and Northern Ireland.",
+      "A simple mortgage calculator for the UK: enter the property price, your deposit, the interest rate and the term to see your monthly payment, total interest and loan-to-value. It works as a mortgage loan calculator for repayment and interest-only deals, with an optional Stamp Duty estimate for England and Northern Ireland.",
     methodology:
       "Repayment mortgages use the standard fixed-rate formula with monthly payments; interest-only payments are the loan × rate ÷ 12. Stamp Duty uses the 2026/27 residential rates from gov.uk (checked 1 November 2026) for a main home, without surcharges.",
     related: [

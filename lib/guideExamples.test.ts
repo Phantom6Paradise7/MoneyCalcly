@@ -13,7 +13,12 @@ import {
 } from "./formulas/debt";
 import { firstTimeBuyer } from "./formulas/firstTimeBuyer";
 import { compoundGrowth, inflationImpact, requiredMonthlySaving } from "./formulas/growth";
-import { calculateMonthlyPayment, totalInterest } from "./formulas/loan";
+import {
+  amortizationSchedule,
+  calculateMonthlyPayment,
+  totalInterest,
+  yearlySummary,
+} from "./formulas/loan";
 import { calculateMortgage, ukMortgage } from "./formulas/mortgage";
 import { rentVsBuy } from "./formulas/rentVsBuy";
 import { project401k, projectRrsp } from "./formulas/retirement";
@@ -311,6 +316,11 @@ describe("guide worked examples match the calculators", () => {
       fmt(pay(70_000, 4)),
       fmt(pay(70_000, 5)),
       fmt(interest(70_000), 0),
+      fmt(pay(65_000, 4.5)),
+      fmt(interest(65_000), 0),
+      fmt(pay(150_000, 4.5)),
+      fmt(interest(150_000), 0),
+      fmt(pay(10_000, 4.5)),
       fmt(pay(30_000, 4.5)),
       fmt(interest(30_000), 0),
     );
@@ -346,6 +356,20 @@ describe("guide worked examples match the calculators", () => {
       "first-time-buyer-mortgage-calculator-uk",
       fmt(couple.stampDuty, 0),
       fmt(couple.stampDutyWithoutRelief, 0),
+    );
+  });
+
+  it("mortgage-calculator-uk: how mortgage interest is calculated (£150,000 at 4.5%)", () => {
+    const schedule = amortizationSchedule(150_000, 4.5, 300);
+    const years = yearlySummary(schedule);
+    expectInGuide(
+      "mortgage-calculator-uk",
+      fmt(schedule[0].interest),
+      fmt(schedule[0].principal),
+      fmt(schedule[0].balance),
+      fmt(Math.round(years[0].interest), 0),
+      fmt(Math.round(years[9].interest), 0),
+      fmt(Math.round(years[19].interest), 0),
     );
   });
 });
