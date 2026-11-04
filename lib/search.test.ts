@@ -64,6 +64,8 @@ describe("home page lists", () => {
     expect(byCountry.UK.map((l) => l.slug).sort()).toEqual([
       "first-time-buyer-mortgage-calculator-uk",
       "mortgage-calculator-uk",
+      "mortgage-overpayment-calculator-uk",
+      "remortgage-calculator-uk",
       "take-home-pay-calculator-uk",
     ]);
     expect(byCountry.CA.map((l) => l.slug).sort()).toEqual([

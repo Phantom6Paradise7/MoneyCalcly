@@ -64,4 +64,10 @@ export const calculators: Record<string, ComponentType> = {
   "first-time-buyer-mortgage-calculator-uk": dynamic(() =>
     import("./FirstTimeBuyerUkCalculator").then((m) => m.FirstTimeBuyerUkCalculator),
   ),
+  "remortgage-calculator-uk": dynamic(() =>
+    import("./RemortgageUkCalculator").then((m) => m.RemortgageUkCalculator),
+  ),
+  "mortgage-overpayment-calculator-uk": dynamic(() =>
+    import("./OverpaymentUkCalculator").then((m) => m.OverpaymentUkCalculator),
+  ),
 };

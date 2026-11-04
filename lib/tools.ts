@@ -418,6 +418,8 @@ export const tools: readonly Tool[] = [
       "rent-vs-buy-calculator",
       "mortgage-calculator",
       "first-time-buyer-mortgage-calculator-uk",
+      "remortgage-calculator-uk",
+      "mortgage-overpayment-calculator-uk",
     ],
     country: "UK",
     updated: "2026-11-03",
@@ -442,9 +444,62 @@ export const tools: readonly Tool[] = [
       "Enter the price of the home, your deposit, your income (and a second applicant's) and an example rate to see your monthly payment, loan-to-value, the deposit you'd need at 5%, 10% and 15%, a rough idea of what lenders may offer and the Stamp Duty you'd pay with first-time buyer relief.",
     methodology:
       "Payments use the standard repayment mortgage formula with monthly payments. The borrowing estimate is an assumption of 4 to 4.5 times total income; real lenders vary and assess spending too. Stamp Duty uses the 2026/27 rates and first-time buyer relief for England and Northern Ireland from gov.uk (checked 1 November 2026).",
-    related: ["mortgage-calculator-uk", "take-home-pay-calculator-uk", "rent-vs-buy-calculator"],
+    related: [
+      "mortgage-calculator-uk",
+      "take-home-pay-calculator-uk",
+      "rent-vs-buy-calculator",
+      "mortgage-overpayment-calculator-uk",
+    ],
     country: "UK",
     updated: "2026-11-03",
+  },
+  {
+    slug: "remortgage-calculator-uk",
+    category: "mortgage",
+    name: "Remortgage Calculator (UK)",
+    short: "Is switching deals worth the fees?",
+    keywords: [
+      "remortgage",
+      "switch mortgage",
+      "product transfer",
+      "early repayment charge",
+      "erc",
+    ],
+    metaTitle: "Remortgage Calculator UK: Is It Worth It?",
+    description:
+      "Compare your UK mortgage payment now with a new deal, including fees and early repayment charges, to see your monthly saving and break-even month.",
+    intro:
+      "Enter your balance, current rate and years left, then the new rate, term, deal length and fees to see your payment now and after remortgaging, what you'd save over the deal and the month the savings cover the costs.",
+    methodology:
+      "Both payments use the standard repayment mortgage formula with monthly payments. The saving over the deal is the interest saved during the deal minus fees and any early repayment charge, which keeps a longer new term from looking like a saving. Fees are assumed to be paid upfront.",
+    related: [
+      "mortgage-calculator-uk",
+      "first-time-buyer-mortgage-calculator-uk",
+      "mortgage-overpayment-calculator-uk",
+    ],
+    country: "UK",
+    updated: "2026-11-04",
+  },
+  {
+    slug: "mortgage-overpayment-calculator-uk",
+    category: "mortgage",
+    name: "Mortgage Overpayment Calculator (UK)",
+    short: "Interest and time saved by overpaying",
+    keywords: ["overpay", "overpayment", "lump sum", "pay off mortgage early", "extra payment"],
+    metaTitle: "Mortgage Overpayment Calculator UK",
+    description:
+      "See how much interest and time you'd save by overpaying your UK mortgage each month or with a lump sum, with your new mortgage-free date.",
+    intro:
+      "Enter your mortgage balance, rate and years left, then a regular monthly overpayment, a one-off lump sum or both, to see your new end date, the months and interest you'd save and how your balance falls year by year.",
+    methodology:
+      "Your normal monthly payment comes from the standard repayment formula and stays the same; overpayments reduce the balance, so the term shortens. Interest is charged monthly on the balance at your rate, assumed fixed. A lump sum is applied before the next payment.",
+    related: [
+      "mortgage-calculator-uk",
+      "first-time-buyer-mortgage-calculator-uk",
+      "remortgage-calculator-uk",
+    ],
+    country: "UK",
+    updated: "2026-11-04",
   },
   {
     slug: "take-home-pay-calculator-uk",

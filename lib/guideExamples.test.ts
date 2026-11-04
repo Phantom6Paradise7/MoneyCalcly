@@ -12,6 +12,7 @@ import {
   studentLoan,
 } from "./formulas/debt";
 import { firstTimeBuyer } from "./formulas/firstTimeBuyer";
+import { overpayment, remortgage } from "./formulas/ukMortgageTools";
 import { compoundGrowth, inflationImpact, requiredMonthlySaving } from "./formulas/growth";
 import {
   amortizationSchedule,
@@ -370,6 +371,61 @@ describe("guide worked examples match the calculators", () => {
       fmt(Math.round(years[0].interest), 0),
       fmt(Math.round(years[9].interest), 0),
       fmt(Math.round(years[19].interest), 0),
+    );
+  });
+
+  it("remortgage-calculator-uk", () => {
+    const base = {
+      balance: 180_000,
+      currentRate: 6.5,
+      remainingYears: 20,
+      newRate: 4.5,
+      newYears: 20,
+      fees: 999,
+      ercPercent: 0,
+      dealYears: 5,
+    };
+    const r = remortgage(base)!;
+    const erc = remortgage({ ...base, ercPercent: 2, dealYears: 2 })!;
+    expectInGuide(
+      "remortgage-calculator-uk",
+      fmt(r.currentPayment),
+      fmt(r.newPayment),
+      fmt(r.monthlySaving),
+      fmt(r.currentInterest),
+      fmt(r.newInterest),
+      fmt(r.dealSaving),
+      `month ${r.breakEvenMonth}`,
+      fmt(erc.earlyRepaymentCharge, 0),
+      fmt(erc.switchingCosts, 0),
+      fmt(erc.dealSaving),
+      `month ${erc.breakEvenMonth}`,
+    );
+  });
+
+  it("mortgage-overpayment-calculator-uk", () => {
+    const base = {
+      balance: 200_000,
+      annualRate: 4.5,
+      remainingYears: 25,
+      monthlyOverpayment: 0,
+      lumpSum: 0,
+    };
+    const m = overpayment({ ...base, monthlyOverpayment: 200 })!;
+    const l = overpayment({ ...base, lumpSum: 10_000 })!;
+    const b = overpayment({ ...base, monthlyOverpayment: 200, lumpSum: 10_000 })!;
+    expectInGuide(
+      "mortgage-overpayment-calculator-uk",
+      fmt(m.monthlyPayment),
+      fmt(m.interestWithout),
+      fmt(m.interestWith),
+      fmt(m.interestSaved),
+      `${m.monthsSaved} months`,
+      `${m.monthsWith}`,
+      fmt(l.interestSaved),
+      `${l.monthsSaved} months`,
+      `${b.monthsWith}`,
+      fmt(b.interestSaved),
     );
   });
 });
