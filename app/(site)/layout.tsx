@@ -10,7 +10,11 @@ import { GA_ID } from "@/lib/analytics";
 export const metadata: Metadata = {
   // Lets AdSense verify site ownership during review. The ad script itself loads with
   // lazyOnload (see below) so it never competes with the page for first paint.
-  ...(ADSENSE_CLIENT && { other: { "google-adsense-account": ADSENSE_CLIENT } }),
+  other: {
+    ...(ADSENSE_CLIENT && { "google-adsense-account": ADSENSE_CLIENT }),
+    // Pinterest site ownership verification (public by design).
+    "p:domain_verify": "2f1dd075ee0192853d29bbf97d468488",
+  },
 };
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
