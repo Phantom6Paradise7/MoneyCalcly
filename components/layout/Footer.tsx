@@ -4,6 +4,7 @@ import { categoryPath, getActiveCategories, getTool, POPULAR_TOOLS, toolPath } f
 import { Logo } from "./Logo";
 
 const infoLinks = [
+  { href: "/guides", label: "Guides" },
   { href: "/about", label: "About us" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy-policy", label: "Privacy Policy" },

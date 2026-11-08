@@ -9,6 +9,7 @@ import { StateCarLoanCalculator } from "@/components/calculators/StateCarLoanCal
 import { FaqList, faqJsonLd } from "@/components/layout/FaqList";
 import { PageHero } from "@/components/layout/PageHero";
 import { TableOfContents } from "@/components/layout/TableOfContents";
+import { RelatedGuides } from "@/components/guides/ArticleParts";
 import { RelatedCalculators } from "@/components/layout/RelatedCalculators";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
@@ -16,6 +17,7 @@ import { carLoanGuides } from "@/content/car-loan";
 import { stateGuides, type StateGuide } from "@/content/paycheck";
 import { getUsState, type UsState } from "@/lib/data/us-states";
 import type { StateSource } from "@/lib/data/us-states/types";
+import { articlesForTool } from "@/lib/articles";
 import { absoluteUrl, NOT_FOUND_METADATA, pageOpenGraph, SITE_NAME } from "@/lib/site";
 import {
   CAR_LOAN_TOOL,
@@ -216,6 +218,7 @@ export default async function StatePage({ params }: Props) {
 
             {/* 6. FAQs */}
             <FaqList faqs={faqs} />
+            <RelatedGuides articles={articlesForTool(tool.slug)} />
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">

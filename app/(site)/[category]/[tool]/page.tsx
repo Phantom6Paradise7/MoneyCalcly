@@ -8,10 +8,12 @@ import { FaqList, faqJsonLd } from "@/components/layout/FaqList";
 import { toolExtras } from "@/components/tool-extras";
 import { PageHero } from "@/components/layout/PageHero";
 import { TableOfContents } from "@/components/layout/TableOfContents";
+import { RelatedGuides } from "@/components/guides/ArticleParts";
 import { RelatedCalculators } from "@/components/layout/RelatedCalculators";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { guides } from "@/content/guides";
+import { articlesForTool } from "@/lib/articles";
 import { absoluteUrl, pageOpenGraph, SITE_NAME, NOT_FOUND_METADATA } from "@/lib/site";
 import {
   categoryPath,
@@ -158,6 +160,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
 
             {/* 6. FAQs */}
             <FaqList faqs={faqs} />
+            <RelatedGuides articles={articlesForTool(tool.slug)} />
           </div>
 
           <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">

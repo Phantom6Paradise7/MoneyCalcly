@@ -29,8 +29,10 @@ app/
   (site)/[category]/[tool]/[state]/page.tsx  state pages (STATE_PAGE_TOOLS in lib/tools.ts:
                              paycheck and car loan)
   (site)/about/ contact/ privacy-policy/ terms/   static legal/info pages
+  (site)/guides/ [slug]/    articles index and article pages (lib/articles.ts)
   embed/[tool]/page.tsx      iframe widget: calculator only, no chrome/ads/analytics, noindex
   sitemap.ts robots.ts not-found.tsx (root 404 brings its own SiteChrome)
+proxy.ts                     308s capital-letter and trailing-slash URLs to lowercase (one hop)
 components/
   layout/                    Header, Footer, Breadcrumb
   ui/                        NumberInput, Select, ResultCard, DataTable (generic, no finance logic)
@@ -39,6 +41,8 @@ components/
   ads/                       AdSlot.tsx
 lib/
   tools.ts                   tool + category registry (single source of truth)
+  related.ts                 related calculators per tool (6 links, same country first)
+  articles.ts                guides: reads frontmatter from content/guides/articles
   site.ts                    site name, URL, env helpers
   formulas/                  pure calculation functions + *.test.ts next to them
   data/                      country-specific rates/tables (with source URL + date)
@@ -46,6 +50,9 @@ lib/
   utils/                     formatting (currency, percent), URL param helpers
 content/
   guides/                    <tool-slug>.mdx: long-form guide + FAQs per tool
+  guides/articles/           <slug>.mdx articles with frontmatter (title, description, date,
+                             updated, category, relatedCalculator), registered in index.ts
+  categories/                <category>.mdx: category page section + 3-4 faqs
   paycheck/ car-loan/        <state>.mdx: state guides exporting description, intro, 5 faqs
 public/                      ads.txt, static assets
 ```
@@ -53,7 +60,7 @@ public/                      ads.txt, static assets
 ## Rules
 
 1. **Registry is the single source of truth.** Every tool and category is defined once in
-   `lib/tools.ts`. Navigation, home page, category pages, `generateStaticParams`, sitemap,
+   `lib/tools.ts` (related links in `lib/related.ts`). Navigation, home page, category pages, `generateStaticParams`, sitemap,
    related-tools links and metadata all read from it. Never hard-code a tool list anywhere else.
 2. **Formulas are pure.** All math lives in `lib/formulas/*.ts`: no React, no DOM, no
    formatting. Validate input and return safe results for edge cases (0% rate, 0 or negative
@@ -100,7 +107,7 @@ public/                      ads.txt, static assets
 4. `content/guides/<slug>.mdx` (~1000 words, worked example) exporting `faqs` (6 plain-text
    Q&As or more, used for both the FAQ section and FAQPage JSON-LD), registered in `content/guides/index.ts`.
    The tool page throws at build time if either registration is missing.
-5. Related tools: link to 3 existing tools and add this tool to their related lists.
+5. Related tools: add an entry in `lib/related.ts` and add this tool to other tools' lists there.
 6. Country data in `lib/data/` with source + date, if needed.
 7. Run lint, test, build.
 

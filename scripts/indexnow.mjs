@@ -9,6 +9,7 @@
 // The URL list comes from the same registry as app/sitemap.ts (a test keeps them identical).
 // Node imports the .ts registry files directly; they have no imports of their own.
 import { pathToFileURL } from "node:url";
+import { articlePath, getArticles, GUIDES_PATH } from "../lib/articles.ts";
 import { INDEXNOW_KEY, SITE_URL, STATIC_PAGES } from "../lib/site.ts";
 import { categoryPath, getActiveCategories, allStatePages, toolPath, tools } from "../lib/tools.ts";
 
@@ -25,6 +26,8 @@ export function allUrls() {
     ...getActiveCategories().map((c) => categoryPath(c.slug)),
     ...tools.map((t) => toolPath(t)),
     ...allStatePages().map((s) => s.path),
+    GUIDES_PATH,
+    ...getArticles().map((a) => articlePath(a.slug)),
     ...Object.keys(STATIC_PAGES),
   ].map((path) => `${SITE_URL}${path}`);
 }

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { articlePath, getArticles, GUIDES_PATH } from "@/lib/articles";
 import { absoluteUrl, STATIC_PAGES } from "@/lib/site";
 import {
   categoryPath,
@@ -38,6 +39,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(s.updated),
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    {
+      url: absoluteUrl(GUIDES_PATH),
+      lastModified: latest(getArticles().map((a) => a.updated)),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    ...getArticles().map((a) => ({
+      url: absoluteUrl(articlePath(a.slug)),
+      lastModified: new Date(a.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
     ...Object.entries(STATIC_PAGES).map(([path, updated]) => ({
       url: absoluteUrl(path),

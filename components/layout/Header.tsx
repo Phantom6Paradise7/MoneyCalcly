@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
+import { GUIDES_PATH } from "@/lib/articles";
 import { categoryPath, getActiveCategories } from "@/lib/tools";
 import { Logo } from "./Logo";
 
@@ -22,8 +23,17 @@ export function Header() {
                   </Link>
                 </li>
               ))}
-              {/* About is in the footer too; hidden on phones so all five categories fit at 375px. */}
-              <li className="ml-auto hidden sm:ml-2 sm:block sm:border-l sm:border-zinc-200 sm:pl-2">
+              <li className="sm:ml-2 sm:border-l sm:border-zinc-200 sm:pl-2">
+                <Link
+                  href={GUIDES_PATH}
+                  className="flex items-center gap-1.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-accent-soft hover:text-accent-strong"
+                >
+                  <Icon name="book" className="hidden size-4 text-accent sm:block" />
+                  Guides
+                </Link>
+              </li>
+              {/* About is in the footer too; hidden on phones to keep the bar short. */}
+              <li className="hidden sm:block">
                 <Link
                   href="/about"
                   className="block rounded-lg px-2.5 py-2 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
