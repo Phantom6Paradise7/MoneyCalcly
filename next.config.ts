@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // streams the fallback shell with HTTP 200 before notFound() runs (a soft 404 for SEO).
   partialPrefetching: false,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
+  // proxy.ts handles trailing slashes together with lowercasing, so /Loans/ reaches /loans in one
+  // 308 redirect instead of two.
+  skipTrailingSlashRedirect: true,
   // Footer copyright year, fixed per build so every page stays fully static (no revalidate).
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
   turbopack: {
