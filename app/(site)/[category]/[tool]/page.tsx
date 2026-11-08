@@ -8,7 +8,7 @@ import { FaqList, faqJsonLd } from "@/components/layout/FaqList";
 import { toolExtras } from "@/components/tool-extras";
 import { PageHero } from "@/components/layout/PageHero";
 import { TableOfContents } from "@/components/layout/TableOfContents";
-import { ToolCard } from "@/components/layout/ToolCard";
+import { RelatedCalculators } from "@/components/layout/RelatedCalculators";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { guides } from "@/content/guides";
@@ -16,7 +16,6 @@ import { absoluteUrl, pageOpenGraph, SITE_NAME, NOT_FOUND_METADATA } from "@/lib
 import {
   categoryPath,
   getCategory,
-  getRelatedTools,
   getToolInCategory,
   STATE_PAGE_TOOLS,
   statePagePath,
@@ -63,7 +62,6 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
     );
   }
   const { default: Guide, faqs } = await loadGuide();
-  const related = getRelatedTools(tool);
   const statePages = STATE_PAGE_TOOLS[tool.slug] ?? [];
   const updated = formatDate(tool.updated);
 
@@ -186,20 +184,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
         <AdSlot position="toolBottom" />
 
         {/* 8. Related tools */}
-        {related.length > 0 && (
-          <section aria-labelledby="related" className="mt-16">
-            <h2 id="related" className="text-2xl font-bold tracking-tight text-zinc-900">
-              Related calculators
-            </h2>
-            <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((t) => (
-                <li key={t.slug}>
-                  <ToolCard tool={t} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <RelatedCalculators tool={tool} />
       </div>
     </main>
   );

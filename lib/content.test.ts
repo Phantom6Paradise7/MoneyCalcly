@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SITE_NAME } from "./site";
-import { getTool, tools } from "./tools";
+import { getRelatedTools, tools } from "./tools";
 
 const MIN_GUIDE_WORDS = 800;
 
@@ -36,9 +36,8 @@ describe("tool content", () => {
         expect(tool.description.length).toBeGreaterThanOrEqual(110);
       });
 
-      it("links to at least 3 existing related tools", () => {
-        expect(tool.related.length).toBeGreaterThanOrEqual(3);
-        for (const slug of tool.related) expect(getTool(slug), slug).toBeDefined();
+      it("has 6 related calculators", () => {
+        expect(getRelatedTools(tool)).toHaveLength(6);
       });
 
       it("has a guide of 800+ words with a worked example and at least 6 FAQs", () => {

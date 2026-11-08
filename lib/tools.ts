@@ -1,5 +1,8 @@
 // Tool + category registry: single source of truth (CLAUDE.md rule 1).
-// Navigation, home, category pages, static params, sitemap and related links all read from here.
+// Navigation, home, category pages, static params and sitemap read from here; related links
+// live in lib/related.ts.
+
+import { RELATED } from "./related";
 
 export type CategorySlug = "loans" | "mortgage" | "salary" | "savings" | "debt";
 
@@ -32,8 +35,6 @@ export interface Tool {
   intro: string;
   /** "How we calculate" note shown beside the guide: formula used and its assumptions. */
   methodology: string;
-  /** Slugs of related tools (any category). */
-  related: string[];
   /** Set only for country-specific tools. */
   country?: Country;
   /** ISO date of the last meaningful content/formula change (sitemap lastModified). */
@@ -92,7 +93,6 @@ export const tools: readonly Tool[] = [
       "Enter a loan amount, interest rate and term to see your monthly payment, how much interest you'll pay in total, and how each payment splits between principal and interest over the life of the loan.",
     methodology:
       "Uses the standard amortization formula for fixed-rate loans with monthly payments and monthly compounding. Fees, insurance and taxes are not included.",
-    related: ["personal-loan-calculator", "car-loan-calculator", "mortgage-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -108,7 +108,6 @@ export const tools: readonly Tool[] = [
       "Enter the home price, your down payment and the interest rate to see your full monthly housing payment: principal and interest plus property tax, insurance, PMI and HOA dues, with a year-by-year amortization schedule.",
     methodology:
       "Principal and interest use the standard fixed-rate amortization formula with monthly compounding. Yearly tax, insurance, PMI and HOA amounts are divided by 12. The PMI end date assumes automatic cancellation at 78% of the original home price. Closing costs are not included.",
-    related: ["rent-vs-buy-calculator", "loan-calculator", "savings-goal-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -124,7 +123,6 @@ export const tools: readonly Tool[] = [
       "Enter the vehicle price, your down payment, trade-in value, sales tax and APR to see your monthly car payment, how much you'll finance, the total interest and what the car really costs you over the loan.",
     methodology:
       "Amount financed = price + sales tax − down payment − trade-in. The payment uses the standard fixed-rate amortization formula with monthly compounding. Registration, title, dealer fees and add-ons are not included.",
-    related: ["loan-calculator", "car-loan-calculator-canada", "savings-goal-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -140,7 +138,6 @@ export const tools: readonly Tool[] = [
       "Enter a starting amount, a monthly contribution, an interest rate and a number of years to see your final balance, how much of it is interest, and how your money grows year by year.",
     methodology:
       "Interest compounds at the chosen frequency, converted to an equivalent monthly rate. Contributions are added at the end of each month. The rate is assumed constant; taxes, fees and inflation are not included.",
-    related: ["savings-goal-calculator", "inflation-calculator", "401k-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -156,7 +153,6 @@ export const tools: readonly Tool[] = [
       "Enter your goal, what you've already saved, your savings rate and a target date to see the monthly amount you need to put aside, how much you'll deposit in total and how much interest helps.",
     methodology:
       "Assumes monthly compounding at a constant rate and a deposit at the end of each month until the target month. Taxes on interest and changes in the rate are not included.",
-    related: ["compound-interest-calculator", "inflation-calculator", "debt-snowball-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -172,12 +168,6 @@ export const tools: readonly Tool[] = [
       "Check today's official inflation rate, then enter an amount, the rate you expect and a number of years to see what the same spending will cost in the future, and what your money will be worth in today's dollars.",
     methodology:
       "Applies one constant annual inflation rate: future cost = amount × (1 + rate)^years and purchasing power = amount ÷ (1 + rate)^years. The rate starts at the latest US CPI inflation from the BLS; latest rates come from the BLS, ONS and Statistics Canada releases.",
-    related: [
-      "compound-interest-calculator",
-      "savings-goal-calculator",
-      "raise-calculator",
-      "paycheck-calculator",
-    ],
     updated: "2026-11-03",
   },
   {
@@ -193,12 +183,6 @@ export const tools: readonly Tool[] = [
       "Enter your annual salary and your working schedule to see what you earn per hour, day, week, paycheck and month, and how much each hour you actually work is worth once paid time off is counted.",
     methodology:
       "Hourly rate = salary ÷ (hours per week × paid weeks per year). Paid days off are paid but not worked, so they raise the rate per hour actually worked. Monthly pay is yearly ÷ 12; bi-weekly is two working weeks. Amounts are before tax.",
-    related: [
-      "hourly-to-salary-calculator",
-      "overtime-calculator",
-      "raise-calculator",
-      "paycheck-calculator",
-    ],
     updated: "2026-11-01",
   },
   {
@@ -214,7 +198,6 @@ export const tools: readonly Tool[] = [
       "Enter your hourly wage and working schedule to see your yearly salary and pay for every period, along with the value of your paid days off and what you really earn per hour worked.",
     methodology:
       "Yearly pay = hourly wage × hours per week × paid weeks per year. Paid days off are included in pay and valued at your normal daily hours. Monthly pay is yearly ÷ 12; bi-weekly is two working weeks. Amounts are before tax.",
-    related: ["salary-to-hourly-calculator", "overtime-calculator", "raise-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -230,7 +213,6 @@ export const tools: readonly Tool[] = [
       "Enter your hourly rate, regular hours and overtime hours, and choose time and a half or double time to see your overtime rate, overtime pay and total pay before taxes.",
     methodology:
       "Overtime rate = hourly rate × multiplier (1.5 or 2). Total pay = regular hours × rate + overtime hours × overtime rate. Which hours count as overtime depends on the law where you work and your contract.",
-    related: ["hourly-to-salary-calculator", "salary-to-hourly-calculator", "raise-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -246,12 +228,6 @@ export const tools: readonly Tool[] = [
       "Enter your current salary and your raise as a percentage or a dollar amount to see your new salary and the difference per year, per month and per bi-weekly paycheck.",
     methodology:
       "New salary = current salary + raise, where a percentage raise is salary × percent. Monthly figures are yearly ÷ 12 and bi-weekly figures are yearly ÷ 26. Amounts are before tax and deductions.",
-    related: [
-      "salary-to-hourly-calculator",
-      "inflation-calculator",
-      "savings-goal-calculator",
-      "paycheck-calculator",
-    ],
     updated: "2026-11-01",
   },
   {
@@ -267,7 +243,6 @@ export const tools: readonly Tool[] = [
       "Enter your card balance and APR, then either a fixed monthly payment to see when you'll be debt-free, or a number of months to see the payment you need. If a payment can't keep up with the interest, the calculator tells you.",
     methodology:
       "Interest is the APR ÷ 12 charged on the remaining balance each month, rounded to the cent, with no new purchases. Card issuers usually charge interest on the average daily balance, so real statements can differ slightly.",
-    related: ["debt-snowball-calculator", "personal-loan-calculator", "loan-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -283,11 +258,6 @@ export const tools: readonly Tool[] = [
       "List your debts with their balances, APRs and minimum payments, add any extra you can pay each month, and compare paying the smallest balance first (snowball) with paying the highest rate first (avalanche).",
     methodology:
       "Each month every debt is charged APR ÷ 12 interest, all minimums are paid, and the extra plus any freed-up minimums goes to the target debt. The total monthly payment stays the same until every debt is paid. Amounts are rounded to the cent.",
-    related: [
-      "credit-card-payoff-calculator",
-      "personal-loan-calculator",
-      "savings-goal-calculator",
-    ],
     updated: "2026-11-01",
   },
   {
@@ -303,7 +273,6 @@ export const tools: readonly Tool[] = [
       "Enter the loan amount, interest rate, term and any origination fee to see your monthly payment, how much you actually receive, the APR including the fee and the total cost of borrowing.",
     methodology:
       "The payment uses the standard fixed-rate amortization formula. The fee is assumed to be deducted from the loan, so the APR is the rate at which your payments equal the amount you actually receive.",
-    related: ["loan-calculator", "credit-card-payoff-calculator", "debt-snowball-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -319,7 +288,6 @@ export const tools: readonly Tool[] = [
       "Enter your student loan balance, interest rate and repayment term to see the standard monthly payment, then add an extra monthly amount to see how much sooner you'd be debt-free and how much interest you'd save.",
     methodology:
       "Uses fixed monthly payments on a fixed-rate loan with interest at the rate ÷ 12 each month, rounded to the cent. Federal student loans accrue interest daily and offer other repayment plans, so actual figures can differ slightly.",
-    related: ["loan-calculator", "personal-loan-calculator", "debt-snowball-calculator"],
     updated: "2026-11-01",
   },
   {
@@ -335,12 +303,6 @@ export const tools: readonly Tool[] = [
       "Enter your rent, the home you're considering and how long you'll stay. The calculator compares your net worth if you buy with your net worth if you rent and invest the difference, year by year, to show which comes out ahead and when.",
     methodology:
       "Buying: down payment and closing costs upfront, then mortgage, property tax and upkeep; net worth is the home's value after selling costs minus the loan balance. Renting: the upfront cash is invested, and each month whoever pays less invests the difference at your chosen return. Taxes on gains and mortgage interest deductions are not included.",
-    related: [
-      "mortgage-calculator",
-      "compound-interest-calculator",
-      "inflation-calculator",
-      "first-time-buyer-mortgage-calculator-uk",
-    ],
     updated: "2026-11-01",
   },
   {
@@ -356,7 +318,6 @@ export const tools: readonly Tool[] = [
       "Enter your age, salary, contribution rate and employer match to see how much your 401(k) could be worth at retirement, how much of it comes from you, your employer and investment growth, and whether you're above the IRS limit.",
     methodology:
       "Contributions are invested monthly and grow at your expected return. Your contribution is capped at the 2026 IRS limit for your age ($24,500, plus catch-up from 50; source: IRS, checked November 1, 2026), and the limit is not projected to rise. The match is applied to what you contribute. Taxes, fees and inflation are not included.",
-    related: ["compound-interest-calculator", "savings-goal-calculator", "raise-calculator"],
     country: "US",
     updated: "2026-11-01",
   },
@@ -373,7 +334,6 @@ export const tools: readonly Tool[] = [
       "Enter your current RRSP balance, yearly contribution, expected return and marginal tax rate to see your future RRSP value, your estimated yearly tax refund and your contribution room based on last year's earned income.",
     methodology:
       "Contributions are added at the end of each year and the balance grows at your chosen return. The refund estimate is the contribution × your marginal tax rate. Room is 18% of last year's earned income up to the 2026 limit of $33,810 (CRA, checked November 1, 2026) plus any unused room.",
-    related: ["compound-interest-calculator", "savings-goal-calculator", "inflation-calculator"],
     country: "CA",
     updated: "2026-11-01",
   },
@@ -390,7 +350,6 @@ export const tools: readonly Tool[] = [
       "Enter the vehicle price, your down payment and trade-in, your province and the loan rate and term to see your monthly and bi-weekly payments, the sales tax you'll pay and the total interest.",
     methodology:
       "Sales tax is charged on the price minus the trade-in using GST/HST rates from the CRA and provincial rates checked November 1, 2026. The payment uses the standard fixed-rate formula; bi-weekly payments use 26 payments a year at the annual rate ÷ 26.",
-    related: ["car-loan-calculator", "personal-loan-calculator", "loan-calculator"],
     country: "CA",
     updated: "2026-11-01",
   },
@@ -413,14 +372,6 @@ export const tools: readonly Tool[] = [
       "A simple mortgage calculator for the UK: enter the property price, your deposit, the interest rate and the term to see your monthly payment, total interest and loan-to-value. It works as a mortgage loan calculator for repayment and interest-only deals, with an optional Stamp Duty estimate for England and Northern Ireland.",
     methodology:
       "Repayment mortgages use the standard fixed-rate formula with monthly payments; interest-only payments are the loan × rate ÷ 12. Stamp Duty uses the 2026/27 residential rates from gov.uk (checked 1 November 2026) for a main home, without surcharges.",
-    related: [
-      "take-home-pay-calculator-uk",
-      "rent-vs-buy-calculator",
-      "mortgage-calculator",
-      "first-time-buyer-mortgage-calculator-uk",
-      "remortgage-calculator-uk",
-      "mortgage-overpayment-calculator-uk",
-    ],
     country: "UK",
     updated: "2026-11-03",
   },
@@ -444,12 +395,6 @@ export const tools: readonly Tool[] = [
       "Enter the price of the home, your deposit, your income (and a second applicant's) and an example rate to see your monthly payment, loan-to-value, the deposit you'd need at 5%, 10% and 15%, a rough idea of what lenders may offer and the Stamp Duty you'd pay with first-time buyer relief.",
     methodology:
       "Payments use the standard repayment mortgage formula with monthly payments. The borrowing estimate is an assumption of 4 to 4.5 times total income; real lenders vary and assess spending too. Stamp Duty uses the 2026/27 rates and first-time buyer relief for England and Northern Ireland from gov.uk (checked 1 November 2026).",
-    related: [
-      "mortgage-calculator-uk",
-      "take-home-pay-calculator-uk",
-      "rent-vs-buy-calculator",
-      "mortgage-overpayment-calculator-uk",
-    ],
     country: "UK",
     updated: "2026-11-03",
   },
@@ -472,11 +417,6 @@ export const tools: readonly Tool[] = [
       "Enter your balance, current rate and years left, then the new rate, term, deal length and fees to see your payment now and after remortgaging, what you'd save over the deal and the month the savings cover the costs.",
     methodology:
       "Both payments use the standard repayment mortgage formula with monthly payments. The saving over the deal is the interest saved during the deal minus fees and any early repayment charge, which keeps a longer new term from looking like a saving. Fees are assumed to be paid upfront.",
-    related: [
-      "mortgage-calculator-uk",
-      "first-time-buyer-mortgage-calculator-uk",
-      "mortgage-overpayment-calculator-uk",
-    ],
     country: "UK",
     updated: "2026-11-04",
   },
@@ -493,11 +433,6 @@ export const tools: readonly Tool[] = [
       "Enter your mortgage balance, rate and years left, then a regular monthly overpayment, a one-off lump sum or both, to see your new end date, the months and interest you'd save and how your balance falls year by year.",
     methodology:
       "Your normal monthly payment comes from the standard repayment formula and stays the same; overpayments reduce the balance, so the term shortens. Interest is charged monthly on the balance at your rate, assumed fixed. A lump sum is applied before the next payment.",
-    related: [
-      "mortgage-calculator-uk",
-      "first-time-buyer-mortgage-calculator-uk",
-      "remortgage-calculator-uk",
-    ],
     country: "UK",
     updated: "2026-11-04",
   },
@@ -514,12 +449,6 @@ export const tools: readonly Tool[] = [
       "Enter your salary or hourly rate, where you pay tax, your pension contribution, student loan plan and tax code to see your take-home pay and every deduction by year, month and week.",
     methodology:
       "Uses the 2026/27 Income Tax bands for England, Wales and Northern Ireland or Scotland, employee National Insurance and student loan thresholds from gov.uk (checked 1 November 2026). Pension is deducted before tax (net pay arrangement). Figures are yearly; payroll works per pay period, so payslips can differ slightly.",
-    related: [
-      "mortgage-calculator-uk",
-      "salary-to-hourly-calculator",
-      "raise-calculator",
-      "first-time-buyer-mortgage-calculator-uk",
-    ],
     country: "UK",
     updated: "2026-11-01",
   },
@@ -536,7 +465,6 @@ export const tools: readonly Tool[] = [
       "Enter your pay, how often you're paid, your filing status and any pre-tax 401(k) or health insurance to see what each paycheck takes home, with every deduction per paycheck and for the year. Pick your state for state taxes too.",
     methodology:
       "Uses the 2026 federal brackets and standard deduction (IRS Rev. Proc. 2025-32), Social Security at 6.2% up to $184,500 (SSA) and Medicare at 1.45% plus 0.9% over $200,000 (IRS), checked 2 November 2026. State taxes follow each state's official 2026 withholding method. Pay is annualized, so a single paycheck can differ slightly.",
-    related: ["salary-to-hourly-calculator", "401k-calculator", "raise-calculator"],
     country: "US",
     updated: "2026-11-02",
   },
@@ -672,8 +600,13 @@ export function getActiveCategories(): Category[] {
   return categories.filter((c) => tools.some((t) => t.category === c.slug));
 }
 
-export function getRelatedTools(tool: Tool): Tool[] {
-  return tool.related.map(getTool).filter((t): t is Tool => t !== undefined);
+/** The tool's related calculators from lib/related.ts: same category first, 6 in all. */
+export function getRelatedTools(tool: Pick<Tool, "slug">): Tool[] {
+  const links = RELATED[tool.slug];
+  if (!links) return [];
+  return [...links.sameCategory, ...links.otherCategories]
+    .map(getTool)
+    .filter((t): t is Tool => t !== undefined);
 }
 
 // --- Paths ---------------------------------------------------------------------------------

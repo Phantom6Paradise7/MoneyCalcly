@@ -9,7 +9,7 @@ import { StateCarLoanCalculator } from "@/components/calculators/StateCarLoanCal
 import { FaqList, faqJsonLd } from "@/components/layout/FaqList";
 import { PageHero } from "@/components/layout/PageHero";
 import { TableOfContents } from "@/components/layout/TableOfContents";
-import { ToolCard } from "@/components/layout/ToolCard";
+import { RelatedCalculators } from "@/components/layout/RelatedCalculators";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { carLoanGuides } from "@/content/car-loan";
@@ -22,13 +22,11 @@ import {
   carLoanStates,
   categoryPath,
   getCategory,
-  getRelatedTools,
   getTool,
   PAYCHECK_TOOL,
   STATE_PAGE_TOOLS,
   statePagePath,
   toolPath,
-  type Tool,
 } from "@/lib/tools";
 import { formatDate } from "@/lib/utils/format";
 
@@ -81,8 +79,15 @@ const CONFIG: Record<string, StatePageConfig> = {
     sources: (s) => s.vehicleTax.sources,
     checked: (s) => s.vehicleTax.verified,
     sourcesNote: "Payments use the standard fixed-rate loan formula.",
-    otherStates: (slug) => carLoanStates.find((s) => s.slug === slug)?.similar ?? [],
-    otherStatesHeading: "Car loan calculators for similar states",
+    // The three most similar states first, then the rest.
+    otherStates: (slug) => {
+      const similar: readonly string[] = carLoanStates.find((s) => s.slug === slug)?.similar ?? [];
+      const rest = carLoanStates
+        .map((s) => s.slug)
+        .filter((s) => s !== slug && !similar.includes(s));
+      return [...similar, ...rest];
+    },
+    otherStatesHeading: "Car loan calculators for other states",
     embed: false,
   },
 };
@@ -146,7 +151,6 @@ export default async function StatePage({ params }: Props) {
     .otherStates(entry.slug)
     .map((slug) => STATE_PAGE_TOOLS[tool.slug].find((s) => s.slug === slug)!)
     .filter(Boolean);
-  const related: Tool[] = [tool, ...getRelatedTools(tool)];
 
   return (
     <main className="flex-1">
@@ -277,18 +281,7 @@ export default async function StatePage({ params }: Props) {
             </li>
           </ul>
         </section>
-        <section aria-labelledby="related" className="mt-12">
-          <h2 id="related" className="text-2xl font-bold tracking-tight text-zinc-900">
-            Related calculators
-          </h2>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((t) => (
-              <li key={t.slug}>
-                <ToolCard tool={t} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <RelatedCalculators tool={tool} />
       </div>
     </main>
   );

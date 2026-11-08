@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { SITE_NAME } from "./site";
-import { categories, getActiveCategories, getToolInCategory, toolPath, tools } from "./tools";
+import {
+  categories,
+  getActiveCategories,
+  getToolInCategory,
+  toolPath,
+  tools,
+  getRelatedTools,
+} from "./tools";
 
 // Guards the registry against typos as it grows.
 describe("tool registry", () => {
@@ -21,7 +28,7 @@ describe("tool registry", () => {
   it("only relates to existing tools, never itself", () => {
     const slugs = new Set(tools.map((t) => t.slug));
     for (const t of tools) {
-      for (const r of t.related) {
+      for (const r of getRelatedTools(t).map((x) => x.slug)) {
         expect(slugs.has(r), `${t.slug} → ${r}`).toBe(true);
         expect(r).not.toBe(t.slug);
       }
