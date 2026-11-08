@@ -23,6 +23,8 @@ export const metadata: Metadata = {
   openGraph: pageOpenGraph("/", {
     title: `Free Money Calculators | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
+    // A page's own openGraph replaces the root one, so keep the site-wide card.
+    defaultImage: true,
   }),
 };
 

@@ -8,6 +8,6 @@ export const contentType = "image/png";
 export default async function Image() {
   return renderOgImage({
     title: "Free money calculators",
-    description: "Loan, car and mortgage payments, with plain-English guides.",
+    description: "Loans, mortgages, pay, savings and debt, explained simply.",
   });
 }
