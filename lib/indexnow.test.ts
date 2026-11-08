@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -55,5 +56,17 @@ describe("IndexNow", () => {
     expect(describeStatus(403)).toMatch(/key not valid/);
     expect(describeStatus(422)).toMatch(/don't belong/);
     expect(describeStatus(429)).toMatch(/try again later/);
+  });
+});
+
+describe("IndexNow script under plain Node", () => {
+  it("loads the registry without a bundler (npm run indexnow -- --dry-run)", () => {
+    const out = execFileSync(
+      process.execPath,
+      ["--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/indexnow.mjs", "--dry-run"],
+      { encoding: "utf8" },
+    );
+    expect(out).toMatch(/Submitting all \d+ URL\(s\)/);
+    expect(out).toContain("nothing was sent");
   });
 });

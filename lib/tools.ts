@@ -2,7 +2,8 @@
 // Navigation, home, category pages, static params and sitemap read from here; related links
 // live in lib/related.ts.
 
-import { RELATED } from "./related";
+// The .ts extension lets scripts/indexnow.mjs load this file directly with Node.
+import { RELATED } from "./related.ts";
 
 export type CategorySlug = "loans" | "mortgage" | "salary" | "savings" | "debt";
 

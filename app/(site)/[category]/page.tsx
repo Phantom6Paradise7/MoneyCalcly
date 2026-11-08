@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FaqList, faqJsonLd } from "@/components/layout/FaqList";
 import { PageHero } from "@/components/layout/PageHero";
 import { ToolCard } from "@/components/layout/ToolCard";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
+import { categoryGuides } from "@/content/categories";
 import { absoluteUrl, pageOpenGraph, NOT_FOUND_METADATA } from "@/lib/site";
 import {
   type Category,
@@ -39,6 +41,7 @@ export default async function CategoryPage({ params }: PageProps<"/[category]">)
   if (!category) notFound();
 
   const categoryTools = getToolsByCategory(category.slug);
+  const { default: Guide, faqs } = await categoryGuides[category.slug]();
   const crumbs = [{ name: category.name, href: categoryPath(category.slug) }];
 
   return (
@@ -57,6 +60,7 @@ export default async function CategoryPage({ params }: PageProps<"/[category]">)
               url: absoluteUrl(toolPath(t)),
             })),
           },
+          faqJsonLd(faqs),
         ]}
       />
       <PageHero crumbs={crumbs} title={category.title} description={category.description}>
@@ -73,6 +77,13 @@ export default async function CategoryPage({ params }: PageProps<"/[category]">)
             </li>
           ))}
         </ul>
+
+        <div className="mt-14 max-w-3xl">
+          <article className="prose-content">
+            <Guide />
+          </article>
+          <FaqList faqs={faqs} />
+        </div>
       </div>
     </main>
   );
