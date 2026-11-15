@@ -6,4 +6,7 @@ export const articleContent: Record<string, () => Promise<{ default: MDXContent 
   "how-much-car-can-i-afford": () => import("./how-much-car-can-i-afford.mdx"),
   "debt-snowball-vs-avalanche": () => import("./debt-snowball-vs-avalanche.mdx"),
   "25-dollars-an-hour-after-taxes": () => import("./25-dollars-an-hour-after-taxes.mdx"),
+  "how-much-interest-will-i-pay-on-a-mortgage": () =>
+    import("./how-much-interest-will-i-pay-on-a-mortgage.mdx"),
+  "how-to-pay-off-mortgage-early": () => import("./how-to-pay-off-mortgage-early.mdx"),
 };

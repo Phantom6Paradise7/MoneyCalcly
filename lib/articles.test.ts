@@ -6,7 +6,14 @@ import { articlesForTool, ARTICLES_DIR, getArticles, parseFrontmatter } from "./
 import { guideWords } from "./content.test";
 import { getUsState } from "./data/us-states";
 import { planDebtPayoff } from "./formulas/debt";
-import { calculateMonthlyPayment, totalInterest } from "./formulas/loan";
+import {
+  amortizationSchedule,
+  calculateMonthlyPayment,
+  totalInterest,
+  yearlySummary,
+} from "./formulas/loan";
+import { extraToPayOffIn } from "./formulas/mortgagePayoff";
+import { overpayment } from "./formulas/ukMortgageTools";
 import { calculatePaycheck } from "./formulas/paycheck";
 import { SITE_NAME } from "./site";
 import { getCategory, getTool } from "./tools";
@@ -149,5 +156,73 @@ describe("guide figures match the calculators", () => {
     const k = pay("texas", "single", 5);
     expect(text).toContain(fmt(k.annual.federalIncomeTax));
     expect(text).toContain(fmt(k.annual.takeHome));
+  });
+
+  it("how-much-interest-will-i-pay-on-a-mortgage", () => {
+    const text = read("how-much-interest-will-i-pay-on-a-mortgage");
+    const s = amortizationSchedule(300_000, 6.5, 360);
+    const y = yearlySummary(s);
+    expect(text).toContain(fmt(s[0].interest));
+    expect(text).toContain(fmt(s[0].principal));
+    expect(text).toContain(fmt(s[0].balance));
+    expect(text).toContain(`month ${s.find((r) => r.principal > r.interest)!.month}`);
+    for (const i of [0, 9, 19, 29]) {
+      for (const n of [y[i].interest, y[i].principal]) expect(text).toContain(fmt(n));
+    }
+    const first10 = y.slice(0, 10);
+    expect(text).toContain(fmt(Math.round(first10.reduce((t, r) => t + r.interest, 0))));
+    expect(text).toContain(fmt(Math.round(first10.reduce((t, r) => t + r.principal, 0))));
+    for (const r of [5.5, 6, 6.5, 7, 7.5]) {
+      expect(text).toContain(fmt(calculateMonthlyPayment(300_000, r, 360)));
+      expect(text).toContain(fmt(totalInterest(300_000, r, 360)));
+    }
+    for (const t of [240, 180]) {
+      expect(text).toContain(fmt(calculateMonthlyPayment(300_000, 6.5, t)));
+      expect(text).toContain(fmt(totalInterest(300_000, 6.5, t)));
+    }
+    const extra = overpayment({
+      balance: 300_000,
+      annualRate: 6.5,
+      remainingYears: 30,
+      monthlyOverpayment: 200,
+      lumpSum: 0,
+    })!;
+    expect(text).toContain(fmt(Math.round(extra.interestSaved)));
+    expect(text).toContain(`${extra.monthsSaved} months`);
+  });
+
+  it("how-to-pay-off-mortgage-early", () => {
+    const text = read("how-to-pay-off-mortgage-early");
+    const base = {
+      balance: 300_000,
+      annualRate: 6.5,
+      remainingYears: 30,
+      monthlyOverpayment: 0,
+      lumpSum: 0,
+    };
+    const payment = calculateMonthlyPayment(300_000, 6.5, 360);
+    expect(text).toContain(fmt(payment));
+    expect(text).toContain(fmt(totalInterest(300_000, 6.5, 360)));
+    const cases: [number, number][] = [
+      [100, 0],
+      [200, 0],
+      [500, 0],
+      [0, 10_000],
+      [2_000 - payment, 0],
+      [Math.round((payment / 12) * 100) / 100, 0],
+    ];
+    for (const [m, l] of cases) {
+      const r = overpayment({ ...base, monthlyOverpayment: m, lumpSum: l })!;
+      expect(text, `${m}/${l}`).toContain(fmt(r.interestSaved));
+      expect(text, `${m}/${l}`).toContain(`${r.monthsSaved} months`);
+    }
+    expect(text).toContain(fmt(Math.round((payment / 12) * 100) / 100));
+    const t20 = extraToPayOffIn(300_000, 6.5, 30, 20)!;
+    expect(text).toContain(`$${t20.extraMonthly}`);
+    expect(text).toContain(
+      fmt(overpayment({ ...base, monthlyOverpayment: t20.extraMonthly })!.interestSaved),
+    );
+    expect(text).toContain(`$${extraToPayOffIn(300_000, 6.5, 30, 15)!.extraMonthly}`);
+    expect(text).toContain(fmt(totalInterest(300_000, 6.5, 180)));
   });
 });
