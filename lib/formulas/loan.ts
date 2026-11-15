@@ -129,3 +129,27 @@ export function yearlySummary(schedule: AmortizationRow[]): AmortizationYear[] {
   }
   return years;
 }
+
+/**
+ * The largest loan a monthly payment covers at a fixed rate (the payment formula solved for the
+ * principal), rounded down to whole dollars. NaN for invalid input.
+ */
+export function loanForPayment(monthlyPayment: number, annualRate: number, months: number): number {
+  if (
+    !Number.isFinite(monthlyPayment) ||
+    !Number.isFinite(annualRate) ||
+    monthlyPayment < 0 ||
+    annualRate < 0 ||
+    !Number.isInteger(months) ||
+    months <= 0
+  ) {
+    return NaN;
+  }
+  const r = annualRate / 100 / 12;
+  const principal =
+    r === 0 ? monthlyPayment * months : (monthlyPayment * (1 - (1 + r) ** -months)) / r;
+  // Floor, then step down if rounding the payment to cents would push it over the budget.
+  let loan = Math.floor(principal);
+  while (loan > 0 && calculateMonthlyPayment(loan, annualRate, months) > monthlyPayment) loan--;
+  return loan;
+}

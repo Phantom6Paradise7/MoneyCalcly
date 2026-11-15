@@ -12,11 +12,13 @@ import {
   studentLoan,
 } from "./formulas/debt";
 import { firstTimeBuyer } from "./formulas/firstTimeBuyer";
+import { extraToPayOffIn } from "./formulas/mortgagePayoff";
 import { overpayment, remortgage } from "./formulas/ukMortgageTools";
 import { compoundGrowth, inflationImpact, requiredMonthlySaving } from "./formulas/growth";
 import {
   amortizationSchedule,
   calculateMonthlyPayment,
+  loanForPayment,
   totalInterest,
   yearlySummary,
 } from "./formulas/loan";
@@ -427,5 +429,71 @@ describe("guide worked examples match the calculators", () => {
       `${b.monthsWith}`,
       fmt(b.interestSaved),
     );
+  });
+
+  it("mortgage-calculator: taxes and insurance, interest, amounts and affordability", () => {
+    const m = calculateMortgage({
+      homePrice: 300_000,
+      downPayment: 60_000,
+      annualRate: 6.5,
+      years: 30,
+      propertyTaxYear: 3_600,
+      insuranceYear: 1_500,
+    })!;
+    expectInGuide(
+      "mortgage-calculator",
+      fmt(m.principalAndInterest),
+      fmt(m.totalMonthly),
+      fmt(calculateMonthlyPayment(300_000, 6.5, 360)),
+      fmt(Math.round(totalInterest(300_000, 6.5, 360)), 0),
+      fmt(calculateMonthlyPayment(300_000, 6.5, 180)),
+      fmt(Math.round(totalInterest(300_000, 6.5, 180)), 0),
+      fmt(calculateMonthlyPayment(60_000, 6.5, 360)),
+      fmt(calculateMonthlyPayment(64_000, 6.5, 360)),
+      fmt(loanForPayment(3_000, 6.5, 360), 0),
+      fmt(loanForPayment(2_500, 6.5, 360), 0),
+    );
+  });
+
+  it("mortgage-payoff-calculator", () => {
+    const base = {
+      balance: 250_000,
+      annualRate: 6.5,
+      remainingYears: 25,
+      monthlyOverpayment: 0,
+      lumpSum: 0,
+    };
+    const m = overpayment({ ...base, monthlyOverpayment: 200 })!;
+    const l = overpayment({ ...base, lumpSum: 10_000 })!;
+    const big = overpayment({ ...base, monthlyOverpayment: 500 })!;
+    const figures = [
+      fmt(m.monthlyPayment),
+      fmt(m.interestWithout),
+      fmt(m.interestWith),
+      fmt(m.interestSaved),
+      `${m.monthsWith}`,
+      `${m.monthsSaved} months`,
+      `${l.monthsSaved} months`,
+      fmt(l.interestSaved),
+      `${big.monthsWith}`,
+      fmt(big.interestSaved),
+    ];
+    for (const years of [15, 20]) {
+      const t = extraToPayOffIn(250_000, 6.5, 25, years)!;
+      figures.push(
+        `$${t.extraMonthly}`,
+        fmt(overpayment({ ...base, monthlyOverpayment: t.extraMonthly })!.interestSaved),
+      );
+    }
+    const t30 = extraToPayOffIn(300_000, 6.5, 30, 15)!;
+    const r30 = overpayment({
+      balance: 300_000,
+      annualRate: 6.5,
+      remainingYears: 30,
+      monthlyOverpayment: t30.extraMonthly,
+      lumpSum: 0,
+    })!;
+    figures.push(`$${t30.extraMonthly}`, fmt(t30.normalPayment), fmt(r30.interestSaved));
+    expectInGuide("mortgage-payoff-calculator", ...figures);
   });
 });

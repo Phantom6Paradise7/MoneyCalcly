@@ -70,4 +70,7 @@ export const calculators: Record<string, ComponentType> = {
   "mortgage-overpayment-calculator-uk": dynamic(() =>
     import("./OverpaymentUkCalculator").then((m) => m.OverpaymentUkCalculator),
   ),
+  "mortgage-payoff-calculator": dynamic(() =>
+    import("./MortgagePayoffCalculator").then((m) => m.MortgagePayoffCalculator),
+  ),
 };

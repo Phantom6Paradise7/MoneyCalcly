@@ -54,23 +54,30 @@ export const RELATED: Record<string, RelatedLinks> = {
 
   // ---- Mortgage (only two general tools; the other four are UK)
   "mortgage-calculator": {
-    sameCategory: ["rent-vs-buy-calculator"],
+    sameCategory: ["mortgage-payoff-calculator", "rent-vs-buy-calculator"],
     otherCategories: [
       "loan-calculator",
       "paycheck-calculator",
       "savings-goal-calculator",
       "compound-interest-calculator",
-      "inflation-calculator",
     ],
   },
   "rent-vs-buy-calculator": {
-    sameCategory: ["mortgage-calculator"],
+    sameCategory: ["mortgage-calculator", "mortgage-payoff-calculator"],
     otherCategories: [
       "compound-interest-calculator",
       "inflation-calculator",
       "savings-goal-calculator",
       "paycheck-calculator",
+    ],
+  },
+  "mortgage-payoff-calculator": {
+    sameCategory: ["mortgage-calculator", "rent-vs-buy-calculator"],
+    otherCategories: [
       "loan-calculator",
+      "savings-goal-calculator",
+      "compound-interest-calculator",
+      "debt-snowball-calculator",
     ],
   },
   "mortgage-calculator-uk": {
@@ -232,6 +239,7 @@ export const RELATED: Record<string, RelatedLinks> = {
 export const COUNTRY_VERSIONS: string[][] = [
   ["car-loan-calculator", "car-loan-calculator-canada"],
   ["mortgage-calculator", "mortgage-calculator-uk"],
+  ["mortgage-payoff-calculator", "mortgage-overpayment-calculator-uk"],
   ["paycheck-calculator", "take-home-pay-calculator-uk"],
   ["401k-calculator", "rrsp-calculator"],
 ];

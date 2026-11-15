@@ -44,4 +44,5 @@ export const guides: Record<string, () => Promise<Guide>> = {
   "remortgage-calculator-uk": () => import("./remortgage-calculator-uk.mdx") as Promise<Guide>,
   "mortgage-overpayment-calculator-uk": () =>
     import("./mortgage-overpayment-calculator-uk.mdx") as Promise<Guide>,
+  "mortgage-payoff-calculator": () => import("./mortgage-payoff-calculator.mdx") as Promise<Guide>,
 };

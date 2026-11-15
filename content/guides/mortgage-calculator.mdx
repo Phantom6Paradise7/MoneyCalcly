@@ -1,4 +1,25 @@
+import {
+  UsMortgageAffordTable,
+  UsMortgageAmountTable,
+  UsMortgageInterestTable,
+} from "@/components/guides/UsMortgageTables";
+
 export const faqs = [
+  {
+    question: "What will my mortgage payment be with taxes and insurance?",
+    answer:
+      "Add one-twelfth of your yearly property tax and homeowners insurance to the principal and interest payment, plus PMI and HOA dues if you have them. For example, a $240,000 loan at an example 6.5% for 30 years is $1,516.96 a month in principal and interest; with $3,600 a year of property tax and $1,500 of insurance, the total is $1,941.96.",
+  },
+  {
+    question: "How much interest will I pay on a $300,000 mortgage?",
+    answer:
+      "At an example 6.5% fixed rate, about $382,637 over 30 years, with a monthly principal and interest payment of $1,896.20. Over 15 years the payment rises to $2,613.32, but the total interest falls to about $170,398.",
+  },
+  {
+    question: "How much mortgage can I get with a $3,000 monthly payment?",
+    answer:
+      "If the whole $3,000 goes to principal and interest, it covers a 30-year loan of about $474,632 at an example 6.5% rate. Property tax, insurance and any PMI also come out of your monthly budget, so the loan you can afford is usually smaller.",
+  },
   {
     question: "What does PITI mean?",
     answer:
@@ -79,6 +100,45 @@ The calculator then adds one-twelfth of each yearly cost: property tax, insuranc
 </Callout>
 
 Over 30 years, the principal and interest payments add up to $728,140.64, which means **$408,140.64 in interest** on top of the $320,000 borrowed. In the very first payment, $1,733.33 is interest and only $289.29 reduces the balance. The balance falls slowly at first and faster in later years, which you can see in the amortization schedule.
+
+## What will my mortgage payment be with taxes and insurance?
+
+Most US mortgage payments are more than principal and interest. If your lender collects property tax and homeowners insurance through an escrow account, one-twelfth of each yearly bill is added to every payment, and so are PMI and HOA dues if you pay them.
+
+<Callout type="example" title="$300,000 home, 20% down, 6.5% for 30 years, with taxes and insurance">
+
+- Loan: $300,000 − $60,000 down = **$240,000**
+- Principal and interest: **$1,516.96** a month
+- Property tax of $3,600 a year: **$300** a month; insurance of $1,500 a year: **$125** a month
+- Total monthly payment: **$1,941.96**
+
+</Callout>
+
+The tax and insurance figures in this example are illustrations: use the property tax for the home you're buying and a real insurance quote. Enter both in the calculator above to see your own total.
+
+## How much interest will I pay on a mortgage?
+
+On a fixed-rate mortgage, total interest depends on the amount, the rate and above all the term. The table shows the monthly payment and total interest at an example 6.5% rate. Select an amount to open it in the calculator.
+
+<UsMortgageInterestTable />
+
+Over 30 years, a $300,000 loan at 6.5% costs about **$382,637** in interest, more than the amount borrowed. The same loan over 15 years costs about **$170,398**, with a higher monthly payment. Interest is charged on the remaining balance each month, so most of each payment goes to interest at first and more goes to the principal later; the calculator's amortization schedule shows the split year by year.
+
+## Monthly payments by mortgage amount
+
+How much is a mortgage payment on a $75,000 or $80,000 loan, or on $180,000 or $400,000? The table gives monthly principal and interest on a 30-year fixed loan at three example rates.
+
+<UsMortgageAmountTable />
+
+The table uses the loan amount, not the house price. On a **$75,000 house** with 20% down, you'd borrow $60,000, which is about **$379.24** a month at 6.5%; on an **$80,000 house**, a $64,000 loan is about **$404.52**. Taxes and insurance are extra. [See a $300,000 loan in the calculator](/mortgage/mortgage-calculator?price=300000&down=0&downMode=amount&rate=6.5&term=30&tax=0&ins=0).
+
+## How much mortgage can I afford with a $3,000 monthly payment?
+
+Working backwards from a payment you can afford shows the loan it supports. This table assumes the whole amount goes to principal and interest on a 30-year loan.
+
+<UsMortgageAffordTable />
+
+So $3,000 a month in principal and interest covers about **$474,632** at an example 6.5%. In practice, property tax, insurance and PMI come out of the same budget: if they total $500 a month, only $2,500 is left for the loan, which covers about **$395,527**. Lenders also look at your debt-to-income ratio, so the loan you're approved for can be different.
 
 ## 15-year vs 30-year mortgage
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   amortizationSchedule,
   calculateMonthlyPayment,
+  loanForPayment,
   totalInterest,
   yearlySummary,
 } from "./loan";
@@ -120,5 +121,30 @@ describe("rounding", () => {
     const interest = years.reduce((s, y) => s + cents(y.interest), 0);
     expect(principal).toBe(cents(10_000));
     expect(interest).toBe(cents(totalInterest(10_000, 5, 36)));
+  });
+});
+
+describe("loanForPayment", () => {
+  it("inverts the payment formula", () => {
+    // $2,022.62 is the payment on $320,000 at 6.5% for 30 years.
+    expect(loanForPayment(2_022.62, 6.5, 360)).toBe(320_000);
+  });
+
+  it("never exceeds the budget once the payment is rounded to cents", () => {
+    for (const budget of [1_500, 2_000, 3_000]) {
+      const loan = loanForPayment(budget, 6.5, 360);
+      expect(calculateMonthlyPayment(loan, 6.5, 360)).toBeLessThanOrEqual(budget);
+      expect(calculateMonthlyPayment(loan + 100, 6.5, 360)).toBeGreaterThan(budget);
+    }
+  });
+
+  it("0% rate is payment × months", () => {
+    expect(loanForPayment(1_000, 0, 120)).toBe(120_000);
+  });
+
+  it("rejects invalid input", () => {
+    expect(loanForPayment(-1, 6, 360)).toBeNaN();
+    expect(loanForPayment(1_000, 6, 0)).toBeNaN();
+    expect(loanForPayment(NaN, 6, 360)).toBeNaN();
   });
 });

@@ -355,6 +355,28 @@ export const tools: readonly Tool[] = [
     updated: "2026-11-01",
   },
   {
+    slug: "mortgage-payoff-calculator",
+    category: "mortgage",
+    name: "Mortgage Payoff Calculator",
+    short: "Pay off your mortgage early with extra payments",
+    keywords: [
+      "pay off mortgage early",
+      "extra payments",
+      "payoff date",
+      "when will my mortgage be paid off",
+      "lump sum",
+      "how much extra",
+    ],
+    metaTitle: "Mortgage Payoff Calculator: Pay Off Early",
+    description:
+      "See when your mortgage will be paid off with extra monthly payments or a lump sum, how much interest you'll save, or the extra needed to pay it off sooner.",
+    intro:
+      "Enter your loan balance, rate and years left, then an extra monthly payment or a one-time payment to see your new payoff date and the interest you'd save. Or pick a target, like 15 years, to see how much extra you'd need to pay each month.",
+    methodology:
+      "Your regular principal and interest payment comes from the standard fixed-rate formula and stays the same; extra payments go to the principal, so the loan ends sooner. Interest is charged monthly on the remaining balance at your rate, assumed fixed. The target mode finds the payment that clears the balance in the time you choose.",
+    updated: "2026-11-15",
+  },
+  {
     slug: "mortgage-calculator-uk",
     category: "mortgage",
     name: "UK Mortgage Calculator",
