@@ -15,9 +15,9 @@
   },
   "CA": {
     "rate": 3.1,
-    "period": "2026-09",
-    "released": "2026-10-19",
-    "url": "https://www150.statcan.gc.ca/daily-quotidien/261019/dq261019a-eng.htm",
-    "updated": "2026-11-03"
+    "period": "2026-10",
+    "released": "2026-11-16",
+    "url": "https://www150.statcan.gc.ca/daily-quotidien/261116/dq261116a-eng.htm",
+    "updated": "2026-11-16"
   }
 }
