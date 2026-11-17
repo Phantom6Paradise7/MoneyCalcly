@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPage } from "@/components/layout/ContentPage";
+import { getArticles } from "@/lib/articles";
 import { pageOpenGraph, SITE_NAME, SITE_OWNER } from "@/lib/site";
+import { allStatePages, tools } from "@/lib/tools";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -51,13 +53,52 @@ export default function AboutPage() {
         </li>
       </ul>
 
-      <h2>How we keep calculators accurate</h2>
+      <h2>What you&rsquo;ll find here</h2>
       <p>
-        Each calculator uses standard, published financial formulas, such as the amortization
-        formula used by lenders for fixed-rate loans. The calculation code is tested automatically
-        against known correct results before any change goes live. Where a tool depends on
-        country-specific rules (for example tax bands or contribution limits), we use figures from
-        official government sources and note when they were last checked.
+        {tools.length} calculators across loans, mortgages, salary, savings and debt, plus{" "}
+        {allStatePages().length} state-specific pages for paycheck and car loan calculations in the
+        US, tools for the UK and Canada, and {getArticles().length} in-depth{" "}
+        <Link href="/guides">guides</Link>. Every calculator page includes a plain-English guide
+        with a worked example, frequently asked questions and the date it was last reviewed.
+      </p>
+
+      <h2>How we research and build each calculator</h2>
+      <ol>
+        <li>
+          <strong>Start from the question people ask.</strong> We look at what people search for,
+          such as &ldquo;how much interest will I pay on a mortgage&rdquo;, and build the tool and
+          guide that answer it directly.
+        </li>
+        <li>
+          <strong>Use standard formulas.</strong> Payments use the same amortization formula lenders
+          use for fixed-rate loans; money is rounded to the cent the way statements are.
+        </li>
+        <li>
+          <strong>Take rules from official sources only.</strong> Tax brackets, contribution limits
+          and state rules come from government publications, cited on the page with the date they
+          were checked. If a figure can&rsquo;t be verified, we leave it out and say so rather than
+          guess.
+        </li>
+        <li>
+          <strong>Test before publishing.</strong> The calculation code is checked automatically
+          against known correct results, and the numbers in every worked example are recalculated by
+          the same tests, so a guide can&rsquo;t drift from its calculator.
+        </li>
+        <li>
+          <strong>Review and update.</strong> When official figures change, we update the data and
+          the page&rsquo;s review date. Inflation rates update automatically from the BLS, ONS and
+          Statistics Canada when a new month is published. Every notable change is listed on our{" "}
+          <Link href="/updates">site updates</Link> page.
+        </li>
+      </ol>
+
+      <h2>Sources we rely on</h2>
+      <p>
+        US figures come from the IRS, the Social Security Administration, the Bureau of Labor
+        Statistics, the Consumer Financial Protection Bureau and state revenue and motor vehicle
+        departments. UK figures come from GOV.UK and HMRC publications and the Office for National
+        Statistics, and Canadian figures from the Canada Revenue Agency and Statistics Canada. Each
+        page links the specific sources it uses.
       </p>
 
       <h2>Important: estimates, not advice</h2>
@@ -71,7 +112,8 @@ export default function AboutPage() {
       <h2>Get in touch</h2>
       <p>
         Found a bug, a wrong number or have an idea for a new calculator? We&rsquo;d love to hear
-        from you on our <Link href="/contact">contact page</Link>.
+        from you on our <Link href="/contact">contact page</Link>. Corrections are fixed as soon as
+        they&rsquo;re confirmed and noted on the <Link href="/updates">updates page</Link>.
       </p>
     </ContentPage>
   );

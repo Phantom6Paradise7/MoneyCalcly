@@ -31,6 +31,14 @@ export default function ContactPage() {
         <li>Your device and browser, if something doesn&rsquo;t display correctly</li>
       </ul>
 
+      <h2>How we handle corrections</h2>
+      <p>
+        When you report a wrong figure, we check it against the official source or the standard
+        formula. If we got it wrong, we fix the calculator and its guide, update the page&rsquo;s
+        review date and note the change on our <Link href="/updates">site updates</Link> page. If
+        the figure is right, we&rsquo;ll explain where it comes from.
+      </p>
+
       <h2>Suggesting a calculator</h2>
       <p>
         Tell us what you were trying to work out and which country it applies to. Popular requests

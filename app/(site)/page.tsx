@@ -3,9 +3,11 @@ import Link from "next/link";
 import { CountryChips } from "@/components/home/CountryChips";
 import { HeroExample } from "@/components/home/HeroExample";
 import { ToolSearch, TrackToolClicks } from "@/components/home/ToolSearch";
+import { ArticleCard } from "@/components/guides/ArticleParts";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CountryBadge } from "@/components/ui/CountryBadge";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { getArticles, GUIDES_PATH } from "@/lib/articles";
 import { countryLinks, searchEntries } from "@/lib/search";
 import { absoluteUrl, pageOpenGraph, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import {
@@ -17,6 +19,8 @@ import {
   type Tool,
   toolPath,
 } from "@/lib/tools";
+import { UPDATES } from "@/lib/updates";
+import { formatDate } from "@/lib/utils/format";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -190,6 +194,57 @@ export default function Home() {
             </div>
           );
         })}
+      </section>
+
+      {/* Latest guides and site updates */}
+      <section className="border-t border-zinc-200">
+        <div className="container-page grid gap-12 py-14 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+              Latest guides
+            </h2>
+            <p className="mt-2 text-zinc-600">
+              In-depth answers to common money questions, with worked examples and official sources.
+            </p>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {getArticles()
+                .slice(0, 4)
+                .map((a) => (
+                  <li key={a.slug}>
+                    <ArticleCard article={a} />
+                  </li>
+                ))}
+            </ul>
+            <Link
+              href={GUIDES_PATH}
+              className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-strong"
+            >
+              All guides <Icon name="arrowRight" className="size-4" />
+            </Link>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl">
+              Recently updated
+            </h2>
+            <ul className="mt-6 space-y-5">
+              {UPDATES.slice(0, 4).map((u) => (
+                <li key={u.date + u.title} className="border-l-2 border-accent/30 pl-4">
+                  <p className="text-xs text-zinc-500">
+                    <time dateTime={u.date}>{formatDate(u.date)}</time>
+                  </p>
+                  <p className="mt-0.5 font-semibold text-zinc-900">{u.title}</p>
+                  <p className="mt-1 text-sm leading-6 text-zinc-600">{u.summary}</p>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/updates"
+              className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-strong"
+            >
+              All site updates <Icon name="arrowRight" className="size-4" />
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* Why + how we build, merged */}

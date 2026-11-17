@@ -6,6 +6,7 @@ import { Logo } from "./Logo";
 const infoLinks = [
   { href: "/guides", label: "Guides" },
   { href: "/about", label: "About us" },
+  { href: "/updates", label: "Site updates" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms of Use" },

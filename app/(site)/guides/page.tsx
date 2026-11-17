@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArticleCard } from "@/components/guides/ArticleParts";
 import { PageHero } from "@/components/layout/PageHero";
 import { breadcrumbJsonLd, JsonLd } from "@/components/seo/JsonLd";
@@ -46,6 +47,26 @@ export default function GuidesPage() {
             </li>
           ))}
         </ul>
+        <div className="prose-content mt-14 max-w-3xl">
+          <h2>How our guides are written</h2>
+          <p>
+            Each guide answers a question people ask when they make a money decision, such as how
+            much car they can afford or how much interest a mortgage costs. We work through real
+            examples with the same formulas our calculators use, and automated tests recalculate
+            every figure in a guide so it can&rsquo;t drift from the calculator.
+          </p>
+          <p>
+            Tax rules, limits and consumer protections come from official sources, such as the IRS,
+            the Consumer Financial Protection Bureau and the Federal Reserve, linked where we use
+            them. Interest rates in examples are illustrations, not current market rates. Each guide
+            shows the date it was last updated, and changes are listed on our{" "}
+            <Link href="/updates">site updates</Link> page.
+          </p>
+          <p>
+            Guides are for education, not personal financial advice. For decisions that matter,
+            check the figures with your lender, employer or a qualified professional.
+          </p>
+        </div>
       </div>
     </main>
   );

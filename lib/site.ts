@@ -66,10 +66,11 @@ export function pageOpenGraph(
  * "Last updated" line on the page and the sitemap lastmod: edit the date when the text changes.
  */
 export const STATIC_PAGES = {
-  "/about": "2026-11-01",
-  "/contact": "2026-11-01",
+  "/about": "2026-11-17",
+  "/contact": "2026-11-17",
   "/privacy-policy": "2026-11-01",
   "/terms": "2026-11-01",
+  "/updates": "2026-11-17",
 } as const;
 
 export type StaticPagePath = keyof typeof STATIC_PAGES;
