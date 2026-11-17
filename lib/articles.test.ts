@@ -62,7 +62,7 @@ describe("guides (content/guides/articles)", () => {
         expect(words).toBeLessThanOrEqual(1_800);
         expect(text).toMatch(/Worked example/);
         expect(text).not.toMatch(/^# /m);
-        expect(text).toMatch(/https:\/\/www\.(irs|consumerfinance|federalreserve)\.gov\//);
+        expect(text).toMatch(/https:\/\/www\.(irs|ssa|consumerfinance|federalreserve)\.gov\//);
         const main = getTool(a.relatedCalculators[0])!;
         expect(text).toContain(`](/${main.category}/${main.slug})`);
       });
@@ -224,5 +224,97 @@ describe("guide figures match the calculators", () => {
     );
     expect(text).toContain(`$${extraToPayOffIn(300_000, 6.5, 30, 15)!.extraMonthly}`);
     expect(text).toContain(fmt(totalInterest(300_000, 6.5, 180)));
+  });
+
+  it("2027-tax-brackets", () => {
+    const text = read("2027-tax-brackets");
+    // Rev. Proc. 2026-35 (2027) and the site's 2026 figures, bracket tops in order.
+    const rates = [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+    const y2027 = {
+      single: { sd: 16_600, tops: [12_800, 52_025, 109_125, 208_325, 264_550, 661_375] },
+      mfj: { sd: 33_200, tops: [25_600, 104_050, 218_250, 416_650, 529_100, 793_650] },
+      hoh: { sd: 24_925, tops: [18_250, 69_650, 109_100, 208_300, 264_550, 661_350] },
+    };
+    const y2026 = {
+      single: { sd: 16_100, tops: [12_400, 50_400, 105_700, 201_775, 256_225, 640_600] },
+      mfj: { sd: 32_200, tops: [24_800, 100_800, 211_400, 403_550, 512_450, 768_700] },
+      hoh: { sd: 24_150, tops: [17_700, 67_450, 105_700, 201_750, 256_200, 640_600] },
+    };
+    const tax = (y: { sd: number; tops: number[] }, wages: number) => {
+      const taxable = Math.max(0, wages - y.sd);
+      let t = 0;
+      let lo = 0;
+      rates.forEach((r, i) => {
+        const hi = y.tops[i] ?? Infinity;
+        if (taxable > lo) t += (Math.min(taxable, hi) - lo) * r;
+        lo = hi;
+      });
+      return Math.round(t * 100) / 100;
+    };
+    for (const y of Object.values(y2027)) {
+      expect(text).toContain(fmt(y.sd));
+      for (const top of y.tops) expect(text).toContain(fmt(top));
+    }
+    const rows: [keyof typeof y2027, number][] = [
+      ["single", 50_000],
+      ["single", 75_000],
+      ["single", 150_000],
+      ["hoh", 60_000],
+      ["mfj", 120_000],
+    ];
+    for (const [status, wages] of rows) {
+      const a = tax(y2026[status], wages);
+      const b = tax(y2027[status], wages);
+      expect(text, `${status} ${wages}`).toContain(`$${fmt(a)}`);
+      expect(text, `${status} ${wages}`).toContain(`$${fmt(b)}`);
+      expect(text, `${status} ${wages}`).toContain(`$${fmt(Math.round((a - b) * 100) / 100)} less`);
+    }
+    expect(text).toContain(`${((tax(y2027.single, 75_000) / 75_000) * 100).toFixed(2)}%`);
+    const taxable60k = 60_000 - y2027.single.sd;
+    expect(text).toContain(`$${fmt(taxable60k)}`);
+    expect(taxable60k).toBeGreaterThan(y2027.single.tops[0]);
+    expect(taxable60k).toBeLessThanOrEqual(y2027.single.tops[1]);
+  });
+
+  it("2027-401k-ira-contribution-limits", () => {
+    const text = read("2027-401k-ira-contribution-limits");
+    const [limit, catchUp, superCatchUp] = [25_500, 8_500, 11_750];
+    expect(text).toContain(fmt(limit + catchUp));
+    expect(text).toContain(fmt(limit + superCatchUp));
+    expect(text).toContain(fmt(7_500 + 1_100));
+    expect(text).toContain(`$${fmt(limit / 12)}`);
+    expect(text).toContain(`$${fmt(Math.round((limit / 26) * 100) / 100)}`);
+    expect(text).toContain(`$${fmt(Math.round(((limit + catchUp) / 12) * 100) / 100)}`);
+    expect(text).toContain(`${Math.round((limit / 85_000) * 100)}%`);
+    expect(text).toContain(`$${fmt(limit + 7_500)} in total`);
+  });
+
+  it("social-security-cola-2027", () => {
+    const text = read("social-security-cola-2027");
+    const cola = 0.036;
+    // SSA's after-COLA averages are its own estimates; each is within $1 of before × 1.036.
+    const averages: [number, number][] = [
+      [2_095, 2_170],
+      [3_238, 3_355],
+      [3_932, 4_074],
+      [1_936, 2_005],
+      [2_970, 3_077],
+      [1_642, 1_701],
+    ];
+    for (const [before, after] of averages) {
+      expect(text).toContain(`$${fmt(before)}`);
+      expect(text).toContain(`$${fmt(after)}`);
+      expect(Math.abs(before * (1 + cola) - after)).toBeLessThanOrEqual(1);
+    }
+    expect(text).toContain(`$${fmt(Math.round(2_000 * (1 + cola)))}`);
+    expect(text).toContain(`$${fmt(Math.round(2_000 * cola) * 12)}`);
+    const max2026 = Math.round(184_500 * 0.062 * 100) / 100;
+    const max2027 = Math.round(192_300 * 0.062 * 100) / 100;
+    expect(text).toContain(`$${fmt(max2026)}`);
+    expect(text).toContain(`$${fmt(max2027)}`);
+    expect(text).toContain(`$${fmt(Math.round((max2027 - max2026) * 100) / 100)}`);
+    expect(text).toContain(`$${fmt(Math.round(1_500 * (1 + cola)))}`);
+    expect(text).toContain(`$${fmt(80_000 * 0.062)}`);
+    expect(text).toContain(`$${fmt(80_000 * 0.0145)}`);
   });
 });

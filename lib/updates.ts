@@ -15,6 +15,17 @@ export interface SiteUpdate {
 export const UPDATES: SiteUpdate[] = [
   {
     date: "2026-11-17",
+    title: "Three guides to 2027's new tax and retirement figures",
+    summary:
+      "The IRS's 2027 tax brackets and standard deduction, the new 401(k) and IRA limits, and what the 3.6% Social Security COLA means, each from the official announcements with worked examples.",
+    links: [
+      ["2027 tax brackets", "/guides/2027-tax-brackets"],
+      ["2027 401(k) and IRA limits", "/guides/2027-401k-ira-contribution-limits"],
+      ["Social Security COLA 2027", "/guides/social-security-cola-2027"],
+    ],
+  },
+  {
+    date: "2026-11-17",
     title: "Site updates page and editorial process",
     summary:
       "Added this page so you can see what changed and when, and expanded the About page with how we research, test and update each calculator.",

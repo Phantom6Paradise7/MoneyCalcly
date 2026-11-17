@@ -9,4 +9,7 @@ export const articleContent: Record<string, () => Promise<{ default: MDXContent 
   "how-much-interest-will-i-pay-on-a-mortgage": () =>
     import("./how-much-interest-will-i-pay-on-a-mortgage.mdx"),
   "how-to-pay-off-mortgage-early": () => import("./how-to-pay-off-mortgage-early.mdx"),
+  "2027-tax-brackets": () => import("./2027-tax-brackets.mdx"),
+  "2027-401k-ira-contribution-limits": () => import("./2027-401k-ira-contribution-limits.mdx"),
+  "social-security-cola-2027": () => import("./social-security-cola-2027.mdx"),
 };
