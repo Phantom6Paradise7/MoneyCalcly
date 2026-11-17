@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   // Footer copyright year, fixed per build so every page stays fully static (no revalidate).
   env: { BUILD_YEAR: String(new Date().getFullYear()) },
+  experimental: { agentUpgrade: "security" },
   turbopack: {
     rules: {
       "*.css": {
