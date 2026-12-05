@@ -2,7 +2,7 @@ export const faqs = [
   {
     question: "How is federal income tax withheld from my paycheck?",
     answer:
-      "Your employer estimates your yearly wages from each paycheck, subtracts pre-tax deductions such as 401(k) contributions and the standard deduction for your filing status, applies the 2026 tax brackets, and spreads the result across your paychecks. The exact amount also depends on what you entered on Form W-4, such as other income, extra withholding or credits for dependents.",
+      "For steady wages and a basic Form W-4, the estimate annualizes pay, accounts for eligible pre-tax deductions, applies the 2026 federal thresholds and divides by the number of paychecks. An employer also uses your W-4 entries for multiple jobs, other income, credits and extra withholding.",
   },
   {
     question: "What are Social Security and Medicare taxes?",
@@ -22,7 +22,7 @@ export const faqs = [
   {
     question: "What's the difference between bi-weekly and semi-monthly pay?",
     answer:
-      "Bi-weekly pay comes every two weeks, so you get 26 paychecks a year, and two months a year have three paydays. Semi-monthly pay comes twice a month on set dates, so you get 24 paychecks a year, each slightly larger than a bi-weekly one for the same salary.",
+      "Bi-weekly pay comes every two weeks. This calculator assumes 26 paychecks per year, though some payroll calendars have 27. Semi-monthly pay comes twice a month on set dates, so you get 24 paychecks a year, each slightly larger than a bi-weekly one for the same salary.",
   },
   {
     question: "Which filing status should I choose?",
@@ -33,12 +33,12 @@ export const faqs = [
 
 ## How to use this paycheck calculator
 
-1. **Gross pay**: enter your salary for the year, or switch to pay per paycheck and enter the amount before any deductions.
+1. **Gross pay**: enter your salary for the year, or switch to pay per paycheck and enter the amount before any deductions. Use the [hourly to salary calculator](/salary/hourly-to-salary-calculator) if you only know your hourly wage.
 2. **Pay frequency**: weekly (52 paychecks), bi-weekly (26), semi-monthly (24) or monthly (12).
 3. **Filing status**: single, married filing jointly or head of household.
 4. **401(k) contribution**: the percentage of your gross pay you put into a traditional, pre-tax 401(k).
 5. **Health insurance**: the pre-tax premium taken out of each paycheck, as shown on your pay stub.
-6. **State**: choose your state to add state income tax and any state payroll taxes, or leave it on federal only.
+6. **State**: choose one of the eight supported states to add state income tax and any modeled state payroll taxes. For other states, federal only excludes state and local deductions.
 
 The results show your take-home pay per paycheck and for the year, with every deduction listed in both columns.
 
@@ -67,11 +67,11 @@ Each state page uses that state's official 2026 withholding tables and explains 
 
 </Callout>
 
-The calculator works out each amount for the whole year and divides it by the number of paychecks. That's how payroll withholding works too: your employer annualizes each paycheck to find the right bracket.
+The calculator spreads annual deductions evenly over the paychecks you enter. Its basic federal estimate assumes one job, steady pay and a Form W-4 with only filing status completed. The [IRS Publication 15-T withholding tables](https://www.irs.gov/publications/p15t) cover the additional entries and payroll methods an employer may use.
 
 ### 2026 standard deduction and tax brackets
 
-The 2026 standard deduction is **$16,100** for single filers, **$32,200** for married couples filing jointly and **$24,150** for heads of household. For a single filer, the brackets on taxable income are:
+Under [IRS Revenue Procedure 2025-32](https://www.irs.gov/irb/2025-45_IRB), the 2026 standard deduction is **$16,100** for single filers, **$32,200** for married couples filing jointly and **$24,150** for heads of household. For a single filer, the brackets on taxable income are:
 
 | Taxable income (single) | Rate |
 | ----------------------- | ---- |
@@ -101,24 +101,24 @@ Your state's income tax and payroll taxes would come out on top of this. Pick yo
 
 ## Pre-tax deductions: why they matter
 
-A traditional 401(k) contribution comes out before federal income tax, so every $100 you contribute costs you less than $100 of take-home pay. In the example, the $3,000 contribution is taxed at 12%, so it lowers federal income tax by $360 a year. It doesn't change Social Security or Medicare, which still apply to the money you put in your 401(k).
+A traditional 401(k) contribution comes out before federal income tax, so every $100 you contribute costs you less than $100 of take-home pay. In the example, the $3,000 contribution removes wages that would otherwise be taxed at 12%, reducing estimated federal income tax by $360 a year. It doesn't change Social Security or Medicare, which still apply to the money you put in your 401(k).
 
 Health, dental and vision premiums paid through a cafeteria plan (Section 125) are usually pre-tax for income tax and for Social Security and Medicare. Check your pay stub: pre-tax deductions are normally listed separately from after-tax ones.
 
-The 2026 limit on employee 401(k) contributions is **$24,500**, plus catch-up contributions from age 50. If your percentage would go over the limit, the calculator caps it and tells you.
+The [2026 IRS limit on regular employee 401(k) deferrals](https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits) is **$24,500**. The calculator caps contributions at this amount and excludes catch-up contributions.
 
 ## Social Security wage base and Additional Medicare Tax
 
-Social Security stops once your wages for the year reach **$184,500**. If you earn more, your paychecks get bigger later in the year when Social Security stops being withheld. The calculator spreads the yearly amount evenly, so it shows your average paycheck rather than that mid-year jump.
+For 2026, [Social Security withholding stops at **$184,500** in covered wages](https://www.irs.gov/taxtopics/tc751). If you earn more, your paychecks get bigger later in the year when Social Security stops being withheld. The calculator spreads the yearly amount evenly, so it shows your average paycheck rather than that mid-year jump.
 
 Medicare has no cap. Once your wages pass **$200,000** in a year, your employer withholds an extra 0.9% on the amount above it, whatever your filing status. The tax you finally owe uses a threshold that depends on filing status, so married couples may get some back, or owe more, when they file.
 
 ## Your W-4 and getting withholding right
 
-Form W-4 tells your employer how much federal tax to withhold. If you have a second job, a working spouse, large deductions or credits for children, your withholding may be quite different from this estimate. The IRS Tax Withholding Estimator on irs.gov can help you fill in your W-4 so your withholding is close to what you'll owe.
+Form W-4 tells your employer how much federal tax to withhold. If you have a second job, a working spouse, large deductions or credits for children, your withholding may be quite different from this estimate. The [IRS Tax Withholding Estimator](https://www.irs.gov/individuals/tax-withholding-estimator) can help you check whether to change your W-4.
 
 Too much withholding means a refund but smaller paychecks during the year. Too little can mean a tax bill, and possibly a penalty, when you file.
 
 ## What this calculator doesn't include
 
-The estimate doesn't include tax credits, other income, extra withholding from your W-4, after-tax deductions, Roth contributions, HSA or FSA contributions, bonuses and overtime, or most local income taxes. State pages note which state and local taxes are included. Your actual pay stub is the final word on what's withheld.
+The estimate doesn't include tax credits, other income, extra withholding from your W-4, after-tax deductions, Roth contributions, HSA or FSA contributions, bonuses and overtime, or most local income taxes. State pages note which state and local taxes are included. Use your pay stub to confirm what your employer withheld. For next year's federal thresholds, see the [2027 tax brackets and standard deduction](/guides/2027-tax-brackets).

@@ -1,12 +1,12 @@
 // US federal payroll taxes for 2026 (CLAUDE.md rule 4: official source + date checked).
 //
 // Income tax brackets and standard deduction: IRS Rev. Proc. 2025-32, section 4.01 tables 1-3
-// and section 4.03, https://www.irs.gov/pub/irs-drop/rp-25-32.pdf ; also the IRS news release
+// and section 4.14, https://www.irs.gov/pub/irs-drop/rp-25-32.pdf ; also the IRS news release
 // https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
 // Social Security wage base: SSA, https://www.ssa.gov/oact/cola/cbb.html
 // Social Security and Medicare rates, Additional Medicare Tax withholding threshold: IRS Topic 751,
 // https://www.irs.gov/taxtopics/tc751
-// Last checked: 2026-11-02. Update every autumn when the IRS and SSA publish next year's figures.
+// Federal inputs last checked: 2026-12-05.
 
 export type FilingStatus = "single" | "married" | "head";
 

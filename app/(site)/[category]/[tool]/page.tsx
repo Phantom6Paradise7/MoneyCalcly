@@ -96,7 +96,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
       />
 
       {/* 1. Breadcrumb + 2. H1 and intro */}
-      <PageHero crumbs={crumbs} title={tool.name} description={tool.intro}>
+      <PageHero crumbs={crumbs} title={tool.heading ?? tool.name} description={tool.intro}>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600">
           <li className="flex items-center gap-1.5">
             <Icon name="calendar" className="size-4 text-accent" />
@@ -138,6 +138,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
                 <li key={s.slug}>
                   <Link
                     href={statePagePath(tool.slug, s.slug)}
+                    prefetch={false}
                     className="block rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm font-medium text-zinc-800 hover:border-accent hover:text-accent"
                   >
                     {s.name}
@@ -174,7 +175,7 @@ export default async function ToolPage({ params }: PageProps<"/[category]/[tool]
               </p>
               <p className="mt-2 text-zinc-600">{tool.methodology}</p>
               <p className="mt-3 text-xs text-zinc-500">
-                Last reviewed <time dateTime={tool.updated}>{updated}</time>.{" "}
+                Updated <time dateTime={tool.updated}>{updated}</time>.{" "}
                 <Link href="/about" className="font-medium text-accent hover:underline">
                   Our process
                 </Link>

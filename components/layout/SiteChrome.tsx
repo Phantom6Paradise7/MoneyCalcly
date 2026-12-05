@@ -12,7 +12,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <Header />
-      <div id="main" className="flex flex-1 flex-col">
+      <div id="main" tabIndex={-1} className="flex flex-1 scroll-mt-20 flex-col">
         {children}
       </div>
       <Footer />

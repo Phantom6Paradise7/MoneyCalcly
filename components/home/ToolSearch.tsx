@@ -48,7 +48,7 @@ export function ToolSearch({ entries }: { entries: SearchEntry[] }) {
   const id = useId();
   const listId = `${id}-list`;
   const router = useRouter();
-  // The WebSite SearchAction URL (/?q=mortgage) pre-fills the box until the user types.
+  // A shared search URL (/?q=mortgage) pre-fills the box until the user types.
   const urlQuery = useSyncExternalStore(noSubscribe, readUrlQuery, () => "");
   const [typed, setTyped] = useState<string | null>(null);
   const query = typed ?? urlQuery;
@@ -67,14 +67,14 @@ export function ToolSearch({ entries }: { entries: SearchEntry[] }) {
   }
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
-    if (e.key === "ArrowDown") {
+    if (e.key === "ArrowDown" && results.length > 0) {
       e.preventDefault();
       setOpen(true);
       setActive((i) => Math.min(i + 1, results.length - 1));
-    } else if (e.key === "ArrowUp") {
+    } else if (e.key === "ArrowUp" && results.length > 0) {
       e.preventDefault();
       setActive((i) => Math.max(i - 1, 0));
-    } else if (e.key === "Enter") {
+    } else if (e.key === "Enter" && open) {
       const entry = results[active] ?? results[0];
       if (entry) {
         e.preventDefault();
@@ -110,10 +110,12 @@ export function ToolSearch({ entries }: { entries: SearchEntry[] }) {
           id={id}
           type="search"
           role="combobox"
-          aria-expanded={showList}
-          aria-controls={listId}
+          aria-expanded={showList && results.length > 0}
+          aria-controls={showList && results.length > 0 ? listId : undefined}
           aria-autocomplete="list"
-          aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
+          aria-activedescendant={
+            showList && active >= 0 && active < results.length ? `${listId}-${active}` : undefined
+          }
           autoComplete="off"
           placeholder="e.g. mortgage, paycheck"
           value={query}
@@ -128,41 +130,44 @@ export function ToolSearch({ entries }: { entries: SearchEntry[] }) {
           className="w-full rounded-xl border border-zinc-300 bg-white py-3 pr-4 pl-11 text-base text-zinc-900 shadow-sm placeholder:text-zinc-500 focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none"
         />
       </div>
-      {showList && (
+      {showList && results.length === 0 && (
+        <p
+          role="status"
+          className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-600 shadow-xl"
+        >
+          No calculators match &ldquo;{query.trim()}&rdquo;.
+        </p>
+      )}
+      {showList && results.length > 0 && (
         <ul
           id={listId}
           role="listbox"
           aria-label="Matching calculators"
           className="absolute inset-x-0 top-full z-30 mt-2 max-h-80 overflow-y-auto rounded-xl border border-zinc-200 bg-white p-1.5 shadow-xl"
         >
-          {results.length === 0 ? (
-            <li className="px-3 py-2.5 text-sm text-zinc-600" role="option" aria-selected={false}>
-              No calculators match &ldquo;{query.trim()}&rdquo;.
+          {results.map((r, i) => (
+            <li key={r.href} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
+              <Link
+                href={r.href}
+                prefetch={false}
+                tabIndex={-1}
+                // Keep focus in the input so onBlur doesn't close the list before the click.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  trackToolClick(r.slug, "search");
+                  setOpen(false);
+                }}
+                className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm ${
+                  i === active
+                    ? "bg-accent-soft text-accent-strong"
+                    : "text-zinc-800 hover:bg-zinc-50"
+                }`}
+              >
+                <span className="font-medium">{r.name}</span>
+                <span className="shrink-0 text-xs text-zinc-500">{r.detail}</span>
+              </Link>
             </li>
-          ) : (
-            results.map((r, i) => (
-              <li key={r.href} id={`${listId}-${i}`} role="option" aria-selected={i === active}>
-                <Link
-                  href={r.href}
-                  tabIndex={-1}
-                  // Keep focus in the input so onBlur doesn't close the list before the click.
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    trackToolClick(r.slug, "search");
-                    setOpen(false);
-                  }}
-                  className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm ${
-                    i === active
-                      ? "bg-accent-soft text-accent-strong"
-                      : "text-zinc-800 hover:bg-zinc-50"
-                  }`}
-                >
-                  <span className="font-medium">{r.name}</span>
-                  <span className="shrink-0 text-xs text-zinc-500">{r.detail}</span>
-                </Link>
-              </li>
-            ))
-          )}
+          ))}
         </ul>
       )}
     </div>

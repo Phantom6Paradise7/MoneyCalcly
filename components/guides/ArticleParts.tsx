@@ -85,6 +85,7 @@ export function ArticleCard({
   return (
     <Link
       href={articlePath(article.slug)}
+      prefetch={false}
       className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-accent/40"
     >
       <span className="flex items-center gap-1.5 text-xs font-medium text-accent">
@@ -108,7 +109,7 @@ export function RelatedGuides({ articles }: { articles: Article[] }) {
   return (
     <section aria-labelledby="related-guides" className="mt-14 max-w-3xl">
       <h2 id="related-guides" className="text-2xl font-bold tracking-tight text-zinc-900">
-        Guides
+        Related financial guides
       </h2>
       <ul className="mt-5 grid gap-4 sm:grid-cols-2">
         {articles.map((a) => (

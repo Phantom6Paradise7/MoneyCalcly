@@ -1,8 +1,8 @@
 // US paycheck estimate: federal income tax, FICA, state income tax, state payroll taxes and an
 // optional local tax, annualized and split per paycheck. Pure functions, no formatting.
 //
-// Income taxes follow each tax authority's annualized withholding method (see lib/data), so the
-// result estimates what's withheld, not the tax you'll owe when you file.
+// Federal income tax uses the basic 2026 standard withholding schedule for steady wages. Other
+// Form W-4 entries and the final Form 1040 calculation are outside the model.
 
 import {
   FEDERAL_BRACKETS,
@@ -92,7 +92,7 @@ export function scheduleTax(rows: ScheduleRow[], taxable: number): number {
   return row.base + (taxable - row.over) * row.rate;
 }
 
-/** Federal income tax withheld on annual wages (after pre-tax deductions). */
+/** Estimated annual federal withholding for steady wages and basic Form W-4 settings. */
 export function federalIncomeTax(wages: number, filing: FilingStatus): number {
   const taxable = Math.max(0, wages - FEDERAL_STANDARD_DEDUCTION[filing]);
   return roundCents(marginalTax(FEDERAL_BRACKETS[filing], taxable));

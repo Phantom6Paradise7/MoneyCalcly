@@ -14,6 +14,7 @@ export function ToolCard({
   return (
     <Link
       href={toolPath(tool)}
+      prefetch={false}
       className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-3">

@@ -12,17 +12,17 @@ export const faqs = [
   {
     question: "Is it better to pay the minimum or a fixed amount?",
     answer:
-      "A fixed amount is almost always better. Minimum payments usually shrink as your balance falls, which stretches the payoff over many years and adds interest. Paying the same fixed amount every month, ideally more than the minimum, clears the card much faster.",
+      "Pay at least the minimum shown on your statement by the due date. If you can afford a fixed amount above that minimum, you can compare how much sooner it clears the balance and how much interest it saves.",
   },
   {
     question: "Does this calculator account for new purchases?",
     answer:
-      "No. It assumes you stop using the card while you pay it off. New purchases add to the balance and push the payoff date back, so if you keep using the card, pay those purchases in full each month.",
+      "The model assumes no new purchases. If you carry a balance, check whether you still have a grace period on new purchases. New charges and interest can delay your payoff.",
   },
   {
     question: "How is credit card interest calculated?",
     answer:
-      "Most US card issuers charge interest using a daily periodic rate (the APR divided by 365) on your average daily balance. This calculator uses the APR divided by 12 on the monthly balance, which gives a very close estimate. Your statement shows the exact interest charged.",
+      "Many issuers use a daily periodic rate based on APR divided by 360 or 365. This calculator estimates interest monthly. Billing-cycle length, payment timing and different rates on the same card can change the interest you actually pay.",
   },
   {
     question: "Can a balance transfer help me pay off debt faster?",
@@ -34,7 +34,7 @@ export const faqs = [
 ## How to use this credit card payoff calculator
 
 1. **Card balance**: the amount you owe today. You'll find it on your latest statement or in your card's app.
-2. **APR**: your card's purchase APR, also on the statement. If you have a promotional rate, use that and remember when it ends.
+2. **APR**: use the rate for the balance you're paying off. If your statement lists purchase and cash advance balances at different rates, estimate each separately. Use a promotional APR only for the period it applies.
 3. **Choose how to pay it off**:
    - **A fixed monthly payment**: see how many months it takes, your debt-free date and the total interest.
    - **A set number of months**: see the monthly payment you need to be debt-free by then.
@@ -47,10 +47,10 @@ Each month, interest is charged on what you still owe, and your payment covers t
 
 <Callout type="formula" title="One month on a credit card">
 
-- **Interest this month** = balance × (APR ÷ 12)
-- **New balance** = balance + interest − payment
+- **Interest this month** = balance × (APR percent ÷ 100 ÷ 12), rounded to cents
+- **New balance** = the greater of zero and (balance + interest − payment)
 
-The process repeats until the balance reaches zero. The final payment is just what's left.
+The process repeats until the balance reaches zero. The final payment includes the remaining principal and that month's interest. The [CFPB explains how issuers calculate the daily periodic rate](https://www.consumerfinance.gov/ask-cfpb/what-is-a-daily-periodic-rate-on-a-credit-card-en-46/).
 
 </Callout>
 
@@ -93,16 +93,15 @@ Under the federal Credit CARD Act, card statements must show how long it would t
 
 ## Tips to pay off credit card debt faster
 
-- **Pay a fixed amount, not the minimum.** Set up an automatic payment for the same amount every month.
+- **Pay above the minimum if you can.** Check the minimum on each statement before setting a fixed payment.
 - **Stop adding to the balance.** Use a debit card or cash while you pay the card down.
 - **Ask for a lower APR.** Some issuers will reduce the rate for customers with a good payment history; it costs nothing to ask.
 - **Consider a 0% balance transfer.** Compare the transfer fee with the interest you'd save, and plan to pay it off before the offer ends.
 - **Put windfalls toward the card.** Tax refunds and bonuses applied to a high-APR balance save interest every following month.
-- **Have more than one card?** Use our debt snowball vs avalanche calculator to decide which to pay first.
 
 ## Paying off more than one card
 
-If you have balances on several cards, keep paying at least the minimum on every card so you avoid late fees, then put any extra money toward one card at a time. Paying the highest APR first saves the most interest; paying the smallest balance first gives quicker wins. Our debt snowball vs avalanche calculator compares both for your own cards.
+If you have balances on several cards, keep paying at least the minimum on every card so you avoid late fees, then put any extra money toward one card at a time. Paying the highest APR first saves the most interest; paying the smallest balance first gives quicker wins. The [debt snowball calculator](/debt/debt-snowball-calculator) compares both with your own balances and rates.
 
 ## How paying down a card affects your credit
 

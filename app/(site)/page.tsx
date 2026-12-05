@@ -9,7 +9,7 @@ import { CountryBadge } from "@/components/ui/CountryBadge";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { getArticles, GUIDES_PATH } from "@/lib/articles";
 import { countryLinks, searchEntries } from "@/lib/search";
-import { absoluteUrl, pageOpenGraph, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { absoluteUrl, pageOpenGraph, SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import {
   categoryPath,
   getActiveCategories,
@@ -22,11 +22,17 @@ import {
 import { UPDATES } from "@/lib/updates";
 import { formatDate } from "@/lib/utils/format";
 
+const title = "Free Financial Calculators & Money Tools";
+const description =
+  "Compare mortgage and loan payments, estimate U.S. take-home pay and plan credit card payoff. See the formulas and worked examples behind your results.";
+
 export const metadata: Metadata = {
+  title,
+  description,
   alternates: { canonical: "/" },
   openGraph: pageOpenGraph("/", {
-    title: `Free Money Calculators | ${SITE_NAME}`,
-    description: SITE_DESCRIPTION,
+    title: `${title} | ${SITE_NAME}`,
+    description,
     // A page's own openGraph replaces the root one, so keep the site-wide card.
     defaultImage: true,
   }),
@@ -59,6 +65,7 @@ function CompactToolCard({ tool }: { tool: Tool }) {
   return (
     <Link
       href={toolPath(tool)}
+      prefetch={false}
       data-tool-click={tool.slug}
       className="group flex h-full flex-col rounded-xl border border-zinc-200 bg-white px-4 py-3.5 transition-colors hover:border-accent/40 hover:bg-accent-soft/40"
     >
@@ -85,11 +92,6 @@ export default function Home() {
             name: SITE_NAME,
             url: absoluteUrl("/"),
             description: SITE_DESCRIPTION,
-            potentialAction: {
-              "@type": "SearchAction",
-              target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/?q={search_term_string}` },
-              "query-input": "required name=search_term_string",
-            },
           },
           {
             "@context": "https://schema.org",
@@ -109,12 +111,8 @@ export default function Home() {
         </div>
         <div className="relative container-page grid items-center gap-10 py-12 sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-accent/15 bg-white px-3 py-1 text-xs font-semibold text-accent">
-              <Icon name="shield" className="size-4" />
-              Free financial calculators
-            </p>
-            <h1 className="mt-5 min-h-[3lh] text-4xl font-extrabold tracking-tight text-balance text-zinc-900 sm:min-h-0 sm:text-5xl">
-              Make money decisions with <span className="text-accent">clear numbers</span>
+            <h1 className="text-4xl font-extrabold tracking-tight text-balance text-zinc-900 sm:text-5xl">
+              Free <span className="text-accent">financial calculators</span>
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-zinc-600">
               Work out loan, car and mortgage payments, take-home pay, savings and debt payoff in
@@ -152,9 +150,15 @@ export default function Home() {
       </section>
 
       {/* Calculators by category */}
-      <section id="calculators" className="container-page scroll-mt-20 py-14 sm:py-20">
+      <section
+        id="calculators"
+        aria-labelledby="calculators-title"
+        className="container-page scroll-mt-20 py-14 sm:py-20"
+      >
         <div className="max-w-2xl">
-          <h2 className="text-3xl font-bold tracking-tight text-zinc-900">Our calculators</h2>
+          <h2 id="calculators-title" className="text-3xl font-bold tracking-tight text-zinc-900">
+            Browse calculators by category
+          </h2>
           <p className="mt-3 text-lg text-zinc-600">
             Pick a calculator, enter your numbers and get an instant answer, with a guide that
             explains every step.

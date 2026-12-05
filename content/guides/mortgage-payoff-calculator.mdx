@@ -22,12 +22,12 @@ export const faqs = [
   {
     question: "Is there a penalty for paying off a mortgage early?",
     answer:
-      "Most US mortgages don't charge one, but some loans have a prepayment penalty, especially in the first few years. Check your loan documents or ask your servicer before making large extra payments.",
+      "Some loans charge a penalty if you pay off the loan or make a large lump-sum payment within a specified period. Check your loan documents or ask your servicer how the terms apply to the payment you're planning.",
   },
   {
     question: "Do bi-weekly payments pay off a mortgage faster?",
     answer:
-      "Paying half your monthly payment every two weeks adds up to 26 half-payments, or 13 full payments, a year: one extra payment annually. That's the same as adding one-twelfth of a payment to each monthly payment, which you can model with the extra monthly amount.",
+      "Paying half your monthly payment every two weeks adds up to 26 half-payments, or 13 full payments, a year: one extra payment annually. You can model the same annual extra amount by adding one-twelfth of your principal-and-interest payment each month. The exact savings depend on when your servicer credits the payments.",
   },
 ];
 
@@ -35,7 +35,7 @@ export const faqs = [
 
 1. **Choose what to work out.** "I know how much extra I can pay" shows your new payoff date and the interest you'd save. "I want to pay it off by a target" shows how much extra you'd need each month to finish in the number of years you choose.
 2. **Loan balance**: what you still owe, from your latest statement or your servicer's website.
-3. **Interest rate** and **years left**: also on your statement.
+3. **Interest rate** and **years left**: use the loan’s interest rate and remaining term from your statement. The interest rate is the input used for principal-and-interest calculations.
 4. **Extra each month** and **one-time payment**, or your **target** in years.
 
 You'll see your payoff date, the time and interest saved, and a chart of your balance year by year with and without extra payments.
@@ -44,14 +44,14 @@ You'll see your payoff date, the time and interest saved, and a chart of your ba
 
 <Callout type="formula" title="Month by month">
 
-- **Regular payment** = the standard fixed-rate formula on your balance, rate and years left; it doesn't change
-- **Each month:** interest = balance × rate ÷ 12; your payment and any extra reduce the balance after that interest
+- **Regular principal-and-interest payment** = balance × r ÷ [1 − (1 + r) raised to −n], where r is the annual loan interest rate as a decimal divided by 12, and n is the number of monthly payments left. At 0% interest, divide the balance by n.
+- **Monthly interest** = opening balance × r. Subtract interest from the scheduled payment to find the principal portion, then subtract that principal and any monthly extra from the balance.
 - **One-time payment** comes off the balance before the next payment
-- **Target mode:** the payment that clears the balance in your target time, minus your current payment
+- **Target mode** applies the same formula with fewer months, subtracts the regular payment and rounds the required extra up to a whole dollar.
 
 </Callout>
 
-Interest is charged on what you owe. Every extra dollar you pay lowers the balance, so the next month's interest is a little smaller and more of your regular payment goes to the principal. That effect builds month after month, which is why extra payments early in a loan have the biggest impact.
+The [CFPB's explanation of mortgage amortization](https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/) shows how a fixed payment splits into principal and interest. Every extra dollar you pay lowers the balance, so the next month's interest is a little smaller and more of your regular payment goes to the principal. That effect builds month after month, which is why extra payments early in a loan have the biggest impact.
 
 ### Worked example
 
@@ -79,14 +79,14 @@ For a new 30-year, $300,000 loan at 6.5%, paying it off in 15 years takes about 
 
 ## How much is left on my mortgage?
 
-Your monthly statement and your servicer's website show your current principal balance, the interest rate and usually the date of your final payment. Enter that balance and the years left in the calculator to see how long the loan has to run and how much interest is still to come. If you want an exact figure for paying the loan off in full, ask your servicer for a payoff quote: it includes interest up to the payoff date and any fees, so it's slightly different from the balance on your statement.
+Your monthly statement and your servicer's website show your current principal balance, the interest rate and usually the date of your final payment. Enter that balance and the years left in the calculator to see how long the loan has to run and how much interest is still to come. If you plan to close out the loan, [request a dated payoff statement from your servicer](https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/). It includes interest through the payoff date and any applicable fees.
 
 ## Before you pay extra
 
 - **Ask how extra payments are applied.** Make sure your servicer applies extra money to the principal, not to future payments. Many let you mark a payment "principal only".
-- **Check for a prepayment penalty.** Most US mortgages don't have one, but some do, particularly early in the loan.
+- **Check for a prepayment penalty.** The [CFPB explains when a penalty may apply](https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/), including some full payoffs and large lump sums.
 - **Keep an emergency fund.** Money paid into your home is hard to get back out quickly.
-- **Clear expensive debt first.** Credit cards usually charge far more interest than a mortgage, so paying them down first often saves more. Our [debt snowball calculator](/debt/debt-snowball-calculator) helps you plan.
+- **Clear expensive debt first.** Credit cards usually charge far more interest than a mortgage, so paying them down first often saves more. Use the [credit card payoff calculator](/debt/credit-card-payoff-calculator) to estimate interest on your card at the payment you can afford.
 - **Consider your retirement savings.** If your employer matches 401(k) contributions, getting the full match may be worth more than paying the mortgage early.
 
 ## Ways to pay extra
@@ -99,7 +99,7 @@ Your monthly statement and your servicer's website show your current principal b
 
 ## Paying extra vs investing
 
-Every extra dollar on your mortgage earns a guaranteed return equal to your interest rate, because it's interest you no longer pay. Investing might earn more or less than that, with more risk. Many people split the difference: they keep investing for retirement and add a modest extra payment to the mortgage. If you're in the UK, use our [mortgage overpayment calculator](/mortgage/mortgage-overpayment-calculator-uk) instead.
+Extra principal reduces future interest on a fixed-rate mortgage. Before comparing that saving with an investment, consider any prepayment fee, the effect of interest deductions you actually claim, and how easily you could access the money later. If you're in the UK, use our [mortgage overpayment calculator](/mortgage/mortgage-overpayment-calculator-uk) instead.
 
 ## What this calculator doesn't include
 

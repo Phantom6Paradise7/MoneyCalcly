@@ -22,8 +22,10 @@ export interface Category {
 export interface Tool {
   slug: string;
   category: CategorySlug;
-  /** Page H1 and card title, e.g. "Loan Calculator". */
+  /** Card title and default page heading, e.g. "Loan Calculator". */
   name: string;
+  /** Page heading when the card title omits context such as the country. */
+  heading?: string;
   /** <title> without the site name; with " | <site name>" it must stay ≤ 60 characters. */
   metaTitle: string;
   /** One-line blurb for compact cards (home page), ≤ 50 characters. */
@@ -62,7 +64,8 @@ export const categories: readonly Category[] = [
     label: "salary",
     name: "Salary",
     title: "Salary Calculators",
-    description: "Convert pay between hourly and yearly, overtime, raises and take-home pay.",
+    description:
+      "Compare hourly wages and annual salary, calculate overtime or a raise, and estimate take-home pay after taxes and payroll deductions.",
   },
   {
     slug: "savings",
@@ -177,14 +180,14 @@ export const tools: readonly Tool[] = [
     name: "Salary to Hourly Calculator",
     short: "Turn an annual salary into an hourly wage",
     keywords: ["hourly rate", "wage", "pay per hour"],
-    metaTitle: "Salary to Hourly Wage Calculator",
+    metaTitle: "Salary to Hourly Calculator: Gross Pay",
     description:
-      "Convert an annual salary to an hourly wage, plus daily, weekly, bi-weekly and monthly pay. Includes your hours, paid weeks and paid days off.",
+      "Divide your annual salary by your paid hours to find your gross hourly rate. Compare daily, weekly and monthly pay and account for paid time off.",
     intro:
       "Enter your annual salary and your working schedule to see what you earn per hour, day, week, paycheck and month, and how much each hour you actually work is worth once paid time off is counted.",
     methodology:
       "Hourly rate = salary ÷ (hours per week × paid weeks per year). Paid days off are paid but not worked, so they raise the rate per hour actually worked. Monthly pay is yearly ÷ 12; bi-weekly is two working weeks. Amounts are before tax.",
-    updated: "2026-11-01",
+    updated: "2026-12-05",
   },
   {
     slug: "hourly-to-salary-calculator",
@@ -192,14 +195,14 @@ export const tools: readonly Tool[] = [
     name: "Hourly to Salary Calculator",
     short: "Turn an hourly wage into a yearly salary",
     keywords: ["annual pay", "yearly income", "wage"],
-    metaTitle: "Hourly to Annual Salary Calculator",
+    metaTitle: "Hourly to Salary Calculator: Annual Pay",
     description:
-      "Convert an hourly wage to annual salary and see daily, weekly, bi-weekly and monthly pay, plus what your paid time off is worth.",
+      "Estimate annual gross pay from your hourly wage, weekly hours and paid weeks. See how unpaid time off changes your yearly income.",
     intro:
       "Enter your hourly wage and working schedule to see your yearly salary and pay for every period, along with the value of your paid days off and what you really earn per hour worked.",
     methodology:
       "Yearly pay = hourly wage × hours per week × paid weeks per year. Paid days off are included in pay and valued at your normal daily hours. Monthly pay is yearly ÷ 12; bi-weekly is two working weeks. Amounts are before tax.",
-    updated: "2026-11-01",
+    updated: "2026-12-05",
   },
   {
     slug: "overtime-calculator",
@@ -237,14 +240,14 @@ export const tools: readonly Tool[] = [
     name: "Credit Card Payoff Calculator",
     short: "How long to pay off a credit card",
     keywords: ["credit card debt", "minimum payment", "apr"],
-    metaTitle: "Credit Card Payoff Calculator",
+    metaTitle: "Credit Card Payoff & Interest Calculator",
     description:
-      "See how long it will take to pay off a credit card and how much interest you'll pay, or find the monthly payment to be debt-free by a set date.",
+      "Use your balance and APR to estimate months to payoff, total interest and the monthly payment needed to clear your credit card debt by a target date.",
     intro:
       "Enter your card balance and APR, then either a fixed monthly payment to see when you'll be debt-free, or a number of months to see the payment you need. If a payment can't keep up with the interest, the calculator tells you.",
     methodology:
-      "Interest is the APR ÷ 12 charged on the remaining balance each month, rounded to the cent, with no new purchases. Card issuers usually charge interest on the average daily balance, so real statements can differ slightly.",
-    updated: "2026-11-01",
+      "Each month, the estimate charges one-twelfth of the annual rate on the remaining balance, rounded to the cent. It assumes a fixed APR and no new purchases or fees. Issuers may calculate interest daily.",
+    updated: "2026-12-05",
   },
   {
     slug: "debt-snowball-calculator",
@@ -357,7 +360,7 @@ export const tools: readonly Tool[] = [
   {
     slug: "mortgage-payoff-calculator",
     category: "mortgage",
-    name: "Mortgage Payoff Calculator",
+    name: "Mortgage Early Payoff Calculator",
     short: "Pay off your mortgage early with extra payments",
     keywords: [
       "pay off mortgage early",
@@ -367,14 +370,14 @@ export const tools: readonly Tool[] = [
       "lump sum",
       "how much extra",
     ],
-    metaTitle: "Mortgage Payoff Calculator: Pay Off Early",
+    metaTitle: "Mortgage Early Payoff Calculator",
     description:
-      "See when your mortgage will be paid off with extra monthly payments or a lump sum, how much interest you'll save, or the extra needed to pay it off sooner.",
+      "Estimate how much time and interest extra principal payments could save on your fixed-rate mortgage. Compare a monthly amount, lump sum or payoff target.",
     intro:
       "Enter your loan balance, rate and years left, then an extra monthly payment or a one-time payment to see your new payoff date and the interest you'd save. Or pick a target, like 15 years, to see how much extra you'd need to pay each month.",
     methodology:
       "Your regular principal and interest payment comes from the standard fixed-rate formula and stays the same; extra payments go to the principal, so the loan ends sooner. Interest is charged monthly on the remaining balance at your rate, assumed fixed. The target mode finds the payment that clears the balance in the time you choose.",
-    updated: "2026-11-15",
+    updated: "2026-12-05",
   },
   {
     slug: "mortgage-calculator-uk",
@@ -479,17 +482,26 @@ export const tools: readonly Tool[] = [
     slug: "paycheck-calculator",
     category: "salary",
     name: "Paycheck Calculator",
+    heading: "U.S. Paycheck Calculator",
     short: "US take-home pay per paycheck after tax",
-    keywords: ["take home pay", "net pay", "salary after tax", "w-4", "withholding"],
-    metaTitle: "Paycheck Calculator 2026: Take-Home Pay",
+    keywords: [
+      "take home pay",
+      "net pay",
+      "salary after tax",
+      "us tax",
+      "federal income tax",
+      "w-4",
+      "withholding",
+    ],
+    metaTitle: "U.S. Paycheck Calculator 2026 After Tax",
     description:
-      "Estimate your 2026 take-home pay per paycheck after federal tax, Social Security, Medicare, state tax, 401(k) and health insurance.",
+      "Estimate 2026 U.S. take-home pay after federal income tax, Social Security, Medicare and pre-tax deductions. Add taxes for one of eight supported states.",
     intro:
-      "Enter your pay, how often you're paid, your filing status and any pre-tax 401(k) or health insurance to see what each paycheck takes home, with every deduction per paycheck and for the year. Pick your state for state taxes too.",
+      "Estimate 2026 take-home pay from a regular U.S. employee paycheck. Enter gross pay, pay frequency, filing status and pre-tax deductions. Choose a supported state to include state taxes or use the federal-only estimate.",
     methodology:
-      "Uses the 2026 federal brackets and standard deduction (IRS Rev. Proc. 2025-32), Social Security at 6.2% up to $184,500 (SSA) and Medicare at 1.45% plus 0.9% over $200,000 (IRS), checked 2 November 2026. State taxes follow each state's official 2026 withholding method. Pay is annualized, so a single paycheck can differ slightly.",
+      "Estimates federal withholding for steady wages using 2026 IRS brackets and the standard deduction. It calculates employee Social Security and Medicare separately, then divides annual totals by the number of paychecks. Form W-4 adjustments can change actual withholding.",
     country: "US",
-    updated: "2026-11-02",
+    updated: "2026-12-05",
   },
 ];
 
@@ -514,8 +526,8 @@ export type PaycheckState = (typeof paycheckStates)[number];
 /** Tools shown first for each category on the home page (up to 3; the rest are on the category page). */
 export const HOME_FEATURED: Record<CategorySlug, string[]> = {
   loans: ["loan-calculator", "car-loan-calculator", "personal-loan-calculator"],
-  mortgage: ["mortgage-calculator", "rent-vs-buy-calculator", "mortgage-calculator-uk"],
-  salary: ["paycheck-calculator", "take-home-pay-calculator-uk", "salary-to-hourly-calculator"],
+  mortgage: ["mortgage-calculator", "mortgage-payoff-calculator", "mortgage-calculator-uk"],
+  salary: ["paycheck-calculator", "salary-to-hourly-calculator", "hourly-to-salary-calculator"],
   savings: ["compound-interest-calculator", "401k-calculator", "savings-goal-calculator"],
   debt: ["credit-card-payoff-calculator", "debt-snowball-calculator"],
 };
