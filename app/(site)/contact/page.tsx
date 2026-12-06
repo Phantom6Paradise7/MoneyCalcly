@@ -26,7 +26,8 @@ export default function ContactPage() {
       <h2>Reporting a problem</h2>
       <p>If a calculator gives a result that looks wrong, please include:</p>
       <ul>
-        <li>The page address (you can copy the link; it includes the numbers you entered)</li>
+        <li>The calculator name or its clean page address, without a shared calculation</li>
+        <li>Made-up numbers that reproduce the issue</li>
         <li>The result you expected and where that number came from</li>
         <li>Your device and browser, if something doesn&rsquo;t display correctly</li>
       </ul>

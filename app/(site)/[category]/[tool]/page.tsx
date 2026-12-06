@@ -37,7 +37,7 @@ export async function generateMetadata({
   const tool = getToolInCategory(category, slug);
   if (!tool) return NOT_FOUND_METADATA;
   return {
-    title: tool.metaTitle,
+    title: tool.absoluteMetaTitle ? { absolute: tool.metaTitle } : tool.metaTitle,
     description: tool.description,
     alternates: { canonical: toolPath(tool) },
     openGraph: pageOpenGraph(toolPath(tool), {

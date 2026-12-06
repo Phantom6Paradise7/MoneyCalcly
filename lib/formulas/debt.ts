@@ -51,10 +51,9 @@ export function payoffWithPayment(
   if (![balance, apr, payment].every(Number.isFinite) || balance < 0 || apr < 0 || payment <= 0) {
     return null;
   }
-  const r = monthlyRate(apr);
-  let b = roundCents(balance);
-  const firstInterest = roundCents(b * r);
-  if (b > 0 && payment <= firstInterest) {
+  const fixedPayment = roundCents(payment);
+  const firstInterest = roundCents(roundCents(balance) * monthlyRate(apr));
+  if (balance > 0 && fixedPayment <= firstInterest) {
     return {
       status: "payment-too-low",
       monthlyInterest: firstInterest,
@@ -62,12 +61,30 @@ export function payoffWithPayment(
     };
   }
 
+  return simulateCardPayoff(balance, apr, () => fixedPayment);
+}
+
+/** Illustrative declining minimum: $35 or interest plus 1% of opening principal, whichever is higher. */
+export function payoffWithIllustrativeMinimum(balance: number, apr: number): PayoffResult | null {
+  if (![balance, apr].every(Number.isFinite) || balance < 0 || apr < 0) return null;
+  return simulateCardPayoff(balance, apr, (principal, interest) =>
+    Math.max(35, roundCents(interest + principal * 0.01)),
+  );
+}
+
+function simulateCardPayoff(
+  balance: number,
+  apr: number,
+  payment: (principal: number, interest: number) => number,
+): PayoffResult {
+  const r = monthlyRate(apr);
+  let b = roundCents(balance);
   const schedule: AmortizationRow[] = [];
   let interestSum = 0;
   while (b > 0) {
     if (schedule.length >= MAX_MONTHS) return { status: "too-long", maxMonths: MAX_MONTHS };
     const interest = roundCents(b * r);
-    const paid = Math.min(roundCents(payment), roundCents(b + interest));
+    const paid = Math.min(payment(b, interest), roundCents(b + interest));
     const principal = roundCents(paid - interest);
     b = roundCents(b - principal);
     interestSum = roundCents(interestSum + interest);

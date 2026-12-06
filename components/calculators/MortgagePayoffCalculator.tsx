@@ -5,11 +5,13 @@ import { CHART_COLORS } from "@/components/ui/chartConfig";
 import { NumberInput } from "@/components/ui/NumberInput";
 import { ResultCard } from "@/components/ui/ResultCard";
 import { Select } from "@/components/ui/Select";
+import { yearlySummary } from "@/lib/formulas/loan";
 import { extraToPayOffIn } from "@/lib/formulas/mortgagePayoff";
 import { overpayment } from "@/lib/formulas/ukMortgageTools";
 import { formatCurrency } from "@/lib/utils/format";
 import { defaultValues, type ParamValues } from "@/lib/utils/searchParams";
 import { addMonths, formatDuration, formatYearMonth, type YearMonth } from "@/lib/utils/yearMonth";
+import { AmortizationTable } from "./AmortizationTable";
 import { CalculatorShell, inRange } from "./CalculatorShell";
 import { LazyStackedColumnChart } from "./LazyChart";
 import { useToday } from "./useToday";
@@ -259,6 +261,12 @@ function PayoffView({
             formatAxis={axisMoney}
           />
         </section>
+      )}
+      {r && (
+        <AmortizationTable
+          years={yearlySummary(r.scheduleWith)}
+          csvFilename="mortgage-payoff.csv"
+        />
       )}
     </CalculatorShell>
   );

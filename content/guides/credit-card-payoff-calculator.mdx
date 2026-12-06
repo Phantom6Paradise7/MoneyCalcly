@@ -67,6 +67,20 @@ The process repeats until the balance reaches zero. The final payment includes t
 
 As the balance falls, less of each payment goes to interest and more goes to the balance, so progress speeds up in the later months.
 
+## Monthly payments for $3,000, $5,000, and $10,000
+
+These estimates use an illustrative **24% APR**, monthly interest on the remaining balance, and no new charges or fees. The target payments are rounded to cents. The last payment can differ slightly.
+
+| Starting balance | About 12 months | About 24 months | Time at $300/month | Interest at $300/month |
+| ---------------- | --------------: | --------------: | -----------------: | ---------------------: |
+| $3,000           |   $283.68/month |   $158.61/month |          12 months |                $381.10 |
+| $5,000           |   $472.80/month |   $264.36/month |          21 months |              $1,143.33 |
+| $10,000          |   $945.60/month |   $528.71/month |          56 months |              $6,644.21 |
+
+To compare payments, enter your normal amount and add an optional extra each month. The interest saved compares the same starting balance and APR. Expand a year to see the monthly breakdown, or download the schedule as a CSV.
+
+If you pay every two weeks, multiply a biweekly contribution by 26 and divide by 12 for the equivalent monthly budget. That conversion keeps the annual amount equal. The calculator applies payments monthly, so it does not predict the interest effect of the earlier biweekly posting dates. Check your statement for the minimum due in each billing cycle.
+
 ## How much difference a bigger payment makes
 
 Here is the same $6,000 balance at 22.99% APR with different fixed payments:
@@ -93,11 +107,21 @@ Under the federal Credit CARD Act, card statements must show how long it would t
 
 ## Tips to pay off credit card debt faster
 
+Start with a realistic payment budget and note every due date. The [credit card debt strategy guide](/guides/how-to-pay-off-credit-card-debt) shows how to split one budget across cards and choose where any extra goes.
+
 - **Pay above the minimum if you can.** Check the minimum on each statement before setting a fixed payment.
 - **Stop adding to the balance.** Use a debit card or cash while you pay the card down.
 - **Ask for a lower APR.** Some issuers will reduce the rate for customers with a good payment history; it costs nothing to ask.
 - **Consider a 0% balance transfer.** Compare the transfer fee with the interest you'd save, and plan to pay it off before the offer ends.
 - **Put windfalls toward the card.** Tax refunds and bonuses applied to a high-APR balance save interest every following month.
+
+## Minimum payment vs. a fixed amount
+
+For a $5,000 balance at 24% APR, the illustrative minimum starts at $150 and falls with the balance. Under that model, it takes 201 months and costs $8,441.70 in interest. A fixed $300 takes 21 months and costs $1,143.33. Read the [minimum-versus-fixed payment guide](/guides/credit-card-minimum-vs-fixed-payments) for the full assumptions and how to use your actual statement.
+
+### Check a fixed credit card payment in Excel
+
+For a $5,000 balance at 24% APR and a $300 end-of-month payment, use `=NPER(24%/12,-300,5000)`. Round the result up to count payment months. To estimate the payment for a 24-month target, use `=-PMT(24%/12,24,5000)`. These formulas assume a constant rate, no new purchases or fees, and an affordable payment above the monthly interest. The calculator's CSV exports the modeled month-by-month schedule, including the smaller final payment.
 
 ## Paying off more than one card
 

@@ -30,6 +30,7 @@ export function defaultValues<S extends ParamSchema>(schema: S): ParamValues<S> 
 export function readParams<S extends ParamSchema>(
   params: ReadableParams,
   schema: S,
+  { localDraft = false }: { localDraft?: boolean } = {},
 ): ParamValues<S> {
   const out: Record<string, unknown> = {};
   for (const [key, spec] of Object.entries(schema)) {
@@ -39,10 +40,8 @@ export function readParams<S extends ParamSchema>(
     if (spec.type === "number") {
       const n = Number(raw);
       const inRange =
-        Number.isFinite(n) &&
-        (spec.min === undefined || n >= spec.min) &&
-        (spec.max === undefined || n <= spec.max);
-      if (inRange) out[key] = n;
+        (spec.min === undefined || n >= spec.min) && (spec.max === undefined || n <= spec.max);
+      if (Number.isFinite(n) && (localDraft || inRange)) out[key] = n;
     } else if (spec.type === "enum") {
       if (spec.values.includes(raw)) out[key] = raw;
     } else if (spec.pattern.test(raw)) {

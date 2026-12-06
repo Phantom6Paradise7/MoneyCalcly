@@ -37,7 +37,7 @@ describe("tool registry", () => {
 
   it("keeps every full page title at 60 characters or less", () => {
     for (const t of tools) {
-      const title = `${t.metaTitle} | ${SITE_NAME}`;
+      const title = t.absoluteMetaTitle ? t.metaTitle : `${t.metaTitle} | ${SITE_NAME}`;
       expect(title.length, title).toBeLessThanOrEqual(60);
     }
   });

@@ -1,13 +1,17 @@
 "use client";
 
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import { CHART_COLORS } from "@/components/ui/chartConfig";
 import { Callout } from "@/components/ui/Callout";
 import { DonutChart } from "@/components/ui/DonutChart";
 import { NumberInput } from "@/components/ui/NumberInput";
 import { ResultCard } from "@/components/ui/ResultCard";
 import { Select } from "@/components/ui/Select";
-import { paymentForMonths, payoffWithPayment } from "@/lib/formulas/debt";
+import {
+  paymentForMonths,
+  payoffWithIllustrativeMinimum,
+  payoffWithPayment,
+} from "@/lib/formulas/debt";
 import { yearlySummary, type AmortizationRow } from "@/lib/formulas/loan";
 import { formatCurrency } from "@/lib/utils/format";
 import { defaultValues, type ParamValues } from "@/lib/utils/searchParams";
@@ -73,16 +77,28 @@ function CreditCardPayoffView({
   onChange: (patch: Partial<Values>) => void;
 }) {
   const { balance, apr, mode, payment, months } = values;
+  const [extra, setExtra] = useState(0);
+  const [showMinimum, setShowMinimum] = useState(false);
+  const fixed = payment + extra;
   const baseValid = inRange(balance, LIMITS.balance) && inRange(apr, LIMITS.apr);
   const byPayment =
-    mode === "payment" && baseValid && inRange(payment, LIMITS.payment)
-      ? payoffWithPayment(balance, apr, payment)
+    mode === "payment" &&
+    baseValid &&
+    inRange(payment, LIMITS.payment) &&
+    inRange(extra, { min: 0, max: LIMITS.payment.max })
+      ? payoffWithPayment(balance, apr, fixed)
       : null;
   const byMonths =
     mode === "months" && baseValid && inRange(months, LIMITS.months) && Number.isInteger(months)
       ? paymentForMonths(balance, apr, months)
       : null;
 
+  const baseline =
+    extra > 0 && byPayment?.status === "ok" ? payoffWithPayment(balance, apr, payment) : null;
+  const minimum =
+    mode === "payment" && showMinimum && baseValid
+      ? payoffWithIllustrativeMinimum(balance, apr)
+      : null;
   let results: ReactNode = null;
   let schedule: AmortizationRow[] = [];
 
@@ -91,7 +107,7 @@ function CreditCardPayoffView({
       <Callout type="note" title="This payment won't pay off the card">
         <p>
           Your balance is charged about <strong>{money(byPayment.monthlyInterest)}</strong> in
-          interest this month, so a payment of {money(payment)} never reduces it. Pay more than{" "}
+          interest this month, so a payment of {money(fixed)} never reduces it. Pay more than{" "}
           {money(byPayment.monthlyInterest)} a month, ideally much more, to start paying it down.
         </p>
       </Callout>
@@ -119,6 +135,13 @@ function CreditCardPayoffView({
           <ResultCard label="Total interest" value={money(byPayment.totalInterest)} />
           <ResultCard label="Total paid" value={money(byPayment.totalPaid)} />
         </div>
+        {baseline?.status === "ok" && (
+          <ResultCard
+            label="Interest saved with extra payments"
+            value={money(baseline.totalInterest - byPayment.totalInterest)}
+            detail={`${baseline.months - byPayment.months} fewer monthly payments`}
+          />
+        )}
         <CostBreakdown balance={balance} interest={byPayment.totalInterest} />
       </>
     );
@@ -144,7 +167,11 @@ function CreditCardPayoffView({
   return (
     <CalculatorShell
       title="Your card"
-      onReset={() => onChange(defaultValues(schema))}
+      onReset={() => {
+        onChange(defaultValues(schema));
+        setExtra(0);
+        setShowMinimum(false);
+      }}
       inputs={
         <>
           <NumberInput
@@ -171,16 +198,38 @@ function CreditCardPayoffView({
             onChange={(next) => onChange({ mode: next })}
           />
           {mode === "payment" ? (
-            <NumberInput
-              label="Monthly payment"
-              prefix="$"
-              suffix="/mo"
-              decimals={2}
-              value={payment}
-              onChange={(v) => onChange({ payment: v })}
-              hint="Assumes no new purchases on the card"
-              {...LIMITS.payment}
-            />
+            <>
+              <NumberInput
+                label="Monthly payment"
+                prefix="$"
+                suffix="/mo"
+                decimals={2}
+                value={payment}
+                onChange={(v) => onChange({ payment: v })}
+                hint="Assumes no new purchases on the card"
+                {...LIMITS.payment}
+              />
+              <NumberInput
+                label="Extra monthly payment"
+                prefix="$"
+                suffix="/mo"
+                decimals={2}
+                min={0}
+                max={LIMITS.payment.max}
+                hint="This comparison amount stays in this browser session."
+                value={extra}
+                onChange={setExtra}
+              />
+              <label className="flex items-center gap-2 text-sm text-zinc-700">
+                <input
+                  type="checkbox"
+                  checked={showMinimum}
+                  onChange={(event) => setShowMinimum(event.target.checked)}
+                  className="size-4 accent-accent"
+                />
+                Compare with an estimated declining minimum
+              </label>
+            </>
           ) : (
             <NumberInput
               label="Pay it off in"
@@ -196,7 +245,33 @@ function CreditCardPayoffView({
       results={results}
       invalidMessage="Enter your balance, APR and a payment or number of months within the allowed ranges."
     >
-      {schedule.length > 0 && <AmortizationTable years={yearlySummary(schedule)} />}
+      {mode === "payment" && showMinimum && minimum && (
+        <Callout type="note" title="Illustrative minimum payment comparison">
+          <p>
+            The model uses the greater of $35 or 1% of the opening balance plus monthly interest,
+            capped at the amount due. Your card agreement and statement govern your actual minimum.
+          </p>
+          {minimum.status === "ok" ? (
+            <p>
+              The modeled minimum starts at {money(minimum.schedule[0]?.payment ?? 0)}. It takes{" "}
+              <strong>{formatDuration(minimum.months)}</strong> and costs{" "}
+              <strong>{money(minimum.totalInterest)}</strong> in interest.
+              {byPayment?.status === "ok" && (
+                <>
+                  {" "}
+                  Your fixed payment takes <strong>{formatDuration(byPayment.months)}</strong> and
+                  costs <strong>{money(byPayment.totalInterest)}</strong> in interest.
+                </>
+              )}
+            </p>
+          ) : (
+            <p>The minimum-payment scenario exceeds the model’s 100-year limit.</p>
+          )}
+        </Callout>
+      )}
+      {schedule.length > 0 && (
+        <AmortizationTable years={yearlySummary(schedule)} csvFilename="credit-card-payoff.csv" />
+      )}
     </CalculatorShell>
   );
 }

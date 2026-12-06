@@ -28,6 +28,8 @@ export interface Tool {
   heading?: string;
   /** <title> without the site name; with " | <site name>" it must stay ≤ 60 characters. */
   metaTitle: string;
+  /** Use the supplied title verbatim instead of applying the root site template. */
+  absoluteMetaTitle?: boolean;
   /** One-line blurb for compact cards (home page), ≤ 50 characters. */
   short: string;
   /** Extra search terms for the home page search box (lowercase). */
@@ -89,15 +91,37 @@ export const tools: readonly Tool[] = [
     category: "loans",
     name: "Loan Calculator",
     short: "Monthly payment and total interest for any loan",
-    keywords: ["loan payment", "amortization", "interest", "emi"],
-    metaTitle: "Loan Calculator: Payment & Amortization",
+    keywords: ["loan payment", "amortization", "loan calc", "interest", "emi"],
+    metaTitle: "Loan Payment Calculator & Amortization",
     description:
       "Calculate your monthly loan payment, total interest and full amortization schedule. Free loan calculator for any amount, rate and term.",
     intro:
       "Enter a loan amount, interest rate and term to see your monthly payment, how much interest you'll pay in total, and how each payment splits between principal and interest over the life of the loan.",
     methodology:
       "Uses the standard amortization formula for fixed-rate loans with monthly payments and monthly compounding. Fees, insurance and taxes are not included.",
-    updated: "2026-11-01",
+    updated: "2026-12-06",
+  },
+  {
+    slug: "loan-payoff-calculator",
+    category: "loans",
+    name: "Loan Payoff Calculator",
+    short: "Compare regular and early payoff for a loan",
+    keywords: [
+      "early loan payoff",
+      "auto loan payoff",
+      "extra principal",
+      "lump sum",
+      "payoff date",
+    ],
+    metaTitle: "Loan Payoff Calculator – Extra Payments & Interest Savings",
+    absoluteMetaTitle: true,
+    description:
+      "Compare scheduled and early loan payoff dates, interest savings and monthly schedules with extra principal. Model personal and auto loans.",
+    intro:
+      "Enter your remaining balance and interest rate, then add an extra monthly or one-time principal payment. Compare payoff timing, interest, and both schedules for an existing fixed-rate loan.",
+    methodology:
+      "Estimates interest each month on the opening balance at the contract rate divided by 12. The lump sum reduces principal before the first modeled month. A one-time fee reduces net savings.",
+    updated: "2026-12-06",
   },
   {
     slug: "mortgage-calculator",
@@ -107,27 +131,27 @@ export const tools: readonly Tool[] = [
     keywords: ["home loan", "house", "piti", "pmi", "mortgage payment"],
     metaTitle: "Mortgage Calculator with Taxes & PMI",
     description:
-      "Estimate your monthly mortgage payment with property tax, home insurance, PMI and HOA dues. See the full breakdown and amortization schedule.",
+      "Estimate your monthly home loan payment, including property tax, homeowners insurance, PMI and HOA dues. Compare costs and see the amortization schedule.",
     intro:
       "Enter the home price, your down payment and the interest rate to see your full monthly housing payment: principal and interest plus property tax, insurance, PMI and HOA dues, with a year-by-year amortization schedule.",
     methodology:
       "Principal and interest use the standard fixed-rate amortization formula with monthly compounding. Yearly tax, insurance, PMI and HOA amounts are divided by 12. The PMI end date assumes automatic cancellation at 78% of the original home price. Closing costs are not included.",
-    updated: "2026-11-01",
+    updated: "2026-12-06",
   },
   {
     slug: "car-loan-calculator",
     category: "loans",
     name: "Car Loan Calculator",
     short: "Car payment with sales tax and trade-in",
-    keywords: ["auto loan", "vehicle", "car finance", "trade-in"],
+    keywords: ["auto loan", "car loan interest", "vehicle", "car finance", "trade-in"],
     metaTitle: "Car Loan Calculator with Tax & Trade-In",
     description:
-      "Work out your monthly car payment including sales tax, down payment and trade-in value. See total interest, total cost and the amortization schedule.",
+      "Calculate monthly car payments and total loan interest. Compare down payments, sales tax, trade-in value and the full amortization schedule.",
     intro:
       "Enter the vehicle price, your down payment, trade-in value, sales tax and APR to see your monthly car payment, how much you'll finance, the total interest and what the car really costs you over the loan.",
     methodology:
       "Amount financed = price + sales tax − down payment − trade-in. The payment uses the standard fixed-rate amortization formula with monthly compounding. Registration, title, dealer fees and add-ons are not included.",
-    updated: "2026-11-01",
+    updated: "2026-12-06",
   },
   {
     slug: "compound-interest-calculator",
@@ -172,7 +196,7 @@ export const tools: readonly Tool[] = [
       "Check today's official inflation rate, then enter an amount, the rate you expect and a number of years to see what the same spending will cost in the future, and what your money will be worth in today's dollars.",
     methodology:
       "Applies one constant annual inflation rate: future cost = amount × (1 + rate)^years and purchasing power = amount ÷ (1 + rate)^years. The rate starts at the latest US CPI inflation from the BLS; latest rates come from the BLS, ONS and Statistics Canada releases.",
-    updated: "2026-11-03",
+    updated: "2026-12-05",
   },
   {
     slug: "salary-to-hourly-calculator",
@@ -240,29 +264,29 @@ export const tools: readonly Tool[] = [
     name: "Credit Card Payoff Calculator",
     short: "How long to pay off a credit card",
     keywords: ["credit card debt", "minimum payment", "apr"],
-    metaTitle: "Credit Card Payoff & Interest Calculator",
+    metaTitle: "Credit Card Payoff Calculator & Schedule",
     description:
-      "Use your balance and APR to estimate months to payoff, total interest and the monthly payment needed to clear your credit card debt by a target date.",
+      "Compare fixed and extra credit card payments, estimate interest and payoff time, or calculate a target payment. Download the monthly schedule as a CSV.",
     intro:
       "Enter your card balance and APR, then either a fixed monthly payment to see when you'll be debt-free, or a number of months to see the payment you need. If a payment can't keep up with the interest, the calculator tells you.",
     methodology:
       "Each month, the estimate charges one-twelfth of the annual rate on the remaining balance, rounded to the cent. It assumes a fixed APR and no new purchases or fees. Issuers may calculate interest daily.",
-    updated: "2026-12-05",
+    updated: "2026-12-06",
   },
   {
     slug: "debt-snowball-calculator",
     category: "debt",
     name: "Debt Snowball vs Avalanche Calculator",
-    short: "Compare debt snowball and avalanche plans",
-    keywords: ["avalanche", "pay off debt", "debt payoff plan"],
+    short: "Compare payoff plans for multiple cards and debts",
+    keywords: ["avalanche", "multiple credit cards", "pay off debt", "debt payoff plan"],
     metaTitle: "Debt Snowball vs Avalanche Calculator",
     description:
-      "Compare the debt snowball and debt avalanche methods for your own debts: payoff date, total interest, interest saved and the order each debt is paid off.",
+      "Compare snowball and avalanche payoff for multiple credit cards or debts. See the debt-free date, total interest, and order each account is paid off.",
     intro:
       "List your debts with their balances, APRs and minimum payments, add any extra you can pay each month, and compare paying the smallest balance first (snowball) with paying the highest rate first (avalanche).",
     methodology:
       "Each month every debt is charged APR ÷ 12 interest, all minimums are paid, and the extra plus any freed-up minimums goes to the target debt. The total monthly payment stays the same until every debt is paid. Amounts are rounded to the cent.",
-    updated: "2026-11-01",
+    updated: "2026-12-06",
   },
   {
     slug: "personal-loan-calculator",
@@ -363,6 +387,7 @@ export const tools: readonly Tool[] = [
     name: "Mortgage Early Payoff Calculator",
     short: "Pay off your mortgage early with extra payments",
     keywords: [
+      "home loan payoff calculator",
       "pay off mortgage early",
       "extra payments",
       "payoff date",
@@ -370,14 +395,14 @@ export const tools: readonly Tool[] = [
       "lump sum",
       "how much extra",
     ],
-    metaTitle: "Mortgage Early Payoff Calculator",
+    metaTitle: "Mortgage Payoff Calculator: Extra Payment",
     description:
-      "Estimate how much time and interest extra principal payments could save on your fixed-rate mortgage. Compare a monthly amount, lump sum or payoff target.",
+      "See how extra principal or a lump sum changes your fixed-rate mortgage payoff date. Compare interest savings and download a monthly amortization schedule.",
     intro:
       "Enter your loan balance, rate and years left, then an extra monthly payment or a one-time payment to see your new payoff date and the interest you'd save. Or pick a target, like 15 years, to see how much extra you'd need to pay each month.",
     methodology:
       "Your regular principal and interest payment comes from the standard fixed-rate formula and stays the same; extra payments go to the principal, so the loan ends sooner. Interest is charged monthly on the remaining balance at your rate, assumed fixed. The target mode finds the payment that clears the balance in the time you choose.",
-    updated: "2026-12-05",
+    updated: "2026-12-06",
   },
   {
     slug: "mortgage-calculator-uk",
@@ -512,8 +537,8 @@ export const tools: readonly Tool[] = [
  */
 export const paycheckStates = [
   { slug: "california", name: "California", updated: "2026-11-02" },
-  { slug: "texas", name: "Texas", updated: "2026-11-02" },
-  { slug: "florida", name: "Florida", updated: "2026-11-02" },
+  { slug: "texas", name: "Texas", updated: "2026-12-05" },
+  { slug: "florida", name: "Florida", updated: "2026-12-05" },
   { slug: "new-york", name: "New York", updated: "2026-11-02" },
   { slug: "pennsylvania", name: "Pennsylvania", updated: "2026-11-02" },
   { slug: "illinois", name: "Illinois", updated: "2026-11-02" },

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { trackEvent } from "@/lib/tracking";
+import { trackToolClick } from "@/lib/tracking";
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 
 export interface SearchEntry {
@@ -36,11 +36,6 @@ export function searchTools(entries: SearchEntry[], query: string): SearchEntry[
     .filter((e) => words.every((w) => e.terms.includes(w)))
     .sort((a, b) => score(a) - score(b))
     .slice(0, MAX_RESULTS);
-}
-
-/** Records a click on a tool link in GA4 (skipped when GA isn't loaded or tracking is off). */
-export function trackToolClick(slug: string, source: string) {
-  trackEvent("tool_click", { slug, source });
 }
 
 /** "Find a calculator…" combobox: filters tools client-side and lists matches in a dropdown. */

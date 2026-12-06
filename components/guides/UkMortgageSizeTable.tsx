@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { calculatorShareHref } from "@/lib/calculator-sharing";
 import { calculateMonthlyPayment } from "@/lib/formulas/loan";
 import { formatCurrency } from "@/lib/utils/format";
 
@@ -23,7 +23,7 @@ export function ukMortgageHref(loan: number, rate: number, years = EXAMPLE_YEARS
     years: String(years),
     sdlt: "none",
   });
-  return `/mortgage/mortgage-calculator-uk?${q}`;
+  return calculatorShareHref("/mortgage/mortgage-calculator-uk", q);
 }
 
 /**
@@ -57,7 +57,7 @@ export function UkMortgageSizeTable() {
           {MORTGAGE_SIZES.map((loan) => (
             <tr key={loan}>
               <th scope="row" className="font-medium">
-                <Link href={ukMortgageHref(loan, 4.5)}>{gbp(loan, 0)}</Link>
+                <a href={ukMortgageHref(loan, 4.5)}>{gbp(loan, 0)}</a>
               </th>
               {EXAMPLE_RATES.map((r) => (
                 <td key={r} className="text-right tabular-nums">

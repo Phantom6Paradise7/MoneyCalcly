@@ -14,6 +14,7 @@ export interface Guide {
 // One guide per tool slug: content/guides/<slug>.mdx exporting `faqs`.
 export const guides: Record<string, () => Promise<Guide>> = {
   "loan-calculator": () => import("./loan-calculator.mdx") as Promise<Guide>,
+  "loan-payoff-calculator": () => import("./loan-payoff-calculator.mdx") as Promise<Guide>,
   "mortgage-calculator": () => import("./mortgage-calculator.mdx") as Promise<Guide>,
   "car-loan-calculator": () => import("./car-loan-calculator.mdx") as Promise<Guide>,
   "compound-interest-calculator": () =>

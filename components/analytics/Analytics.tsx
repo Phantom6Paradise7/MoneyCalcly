@@ -1,20 +1,28 @@
 "use client";
 
-import { GoogleAnalytics } from "@next/third-parties/google";
-import { useEffect, useSyncExternalStore } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import Script from "next/script";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 import {
   isTrackingDisabled,
+  measurePageView,
   NO_TRACK_EVENT,
+  NO_TRACK_PARAM,
   parseNoTrackParam,
   setTrackingDisabled,
+  syncTrackingOptOut,
 } from "@/lib/tracking";
 
 function subscribe(onChange: () => void) {
-  window.addEventListener(NO_TRACK_EVENT, onChange);
-  window.addEventListener("storage", onChange);
+  const update = () => {
+    syncTrackingOptOut();
+    onChange();
+  };
+  window.addEventListener(NO_TRACK_EVENT, update);
+  window.addEventListener("storage", update);
   return () => {
-    window.removeEventListener(NO_TRACK_EVENT, onChange);
-    window.removeEventListener("storage", onChange);
+    window.removeEventListener(NO_TRACK_EVENT, update);
+    window.removeEventListener("storage", update);
   };
 }
 
@@ -27,14 +35,17 @@ const getServerSnapshot = () => "unknown" as const;
  * ?no_track param on every page. While opted out, a small "Tracking off" badge shows.
  */
 export function Analytics({ gaId }: { gaId?: string }) {
+  const pathname = usePathname();
+  const noTrack = useSearchParams().get(NO_TRACK_PARAM);
   const state = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  useEffect(() => {
+  // Apply URL opt-out and queue a sanitized config before next/script loads the tag.
+  useLayoutEffect(() => {
     const { value, cleanUrl } = parseNoTrackParam(window.location.href);
     if (value) setTrackingDisabled(value === "1");
-    // Drop the param so the URL isn't shared or indexed with it.
     if (cleanUrl !== null) window.history.replaceState(window.history.state, "", cleanUrl);
-  }, []);
+    if (gaId) measurePageView(gaId);
+  }, [gaId, pathname, noTrack, state]);
 
   if (state === "off") {
     return (
@@ -51,5 +62,12 @@ export function Analytics({ gaId }: { gaId?: string }) {
       </button>
     );
   }
-  return state === "on" && gaId ? <GoogleAnalytics gaId={gaId} /> : null;
+  return state === "on" && noTrack !== "1" && gaId ? (
+    <Script
+      id="clear-money-ga4"
+      strategy="afterInteractive"
+      referrerPolicy="origin"
+      src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+    />
+  ) : null;
 }

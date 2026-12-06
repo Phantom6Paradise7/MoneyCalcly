@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { AD_SLOTS, ADSENSE_CLIENT, type AdPosition } from "@/lib/ads";
+import { AD_SLOTS, ADSENSE_CLIENT, ADSENSE_DELIVERY_ENABLED, type AdPosition } from "@/lib/ads";
 
 declare global {
   interface Window {
@@ -21,7 +21,7 @@ export function AdSlot({ position }: { position: AdPosition }) {
   const pushed = useRef(false);
 
   useEffect(() => {
-    if (!ADSENSE_CLIENT || !slot || pushed.current) return;
+    if (!ADSENSE_DELIVERY_ENABLED || !ADSENSE_CLIENT || !slot || pushed.current) return;
     pushed.current = true;
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
@@ -30,6 +30,7 @@ export function AdSlot({ position }: { position: AdPosition }) {
     }
   }, [slot]);
 
+  if (!ADSENSE_DELIVERY_ENABLED) return null;
   if (!ADSENSE_CLIENT || !slot) {
     if (process.env.NODE_ENV !== "development") return null;
     return (

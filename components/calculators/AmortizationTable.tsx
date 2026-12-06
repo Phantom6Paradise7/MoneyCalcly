@@ -9,9 +9,13 @@ const cell = "px-2 py-2 text-right whitespace-nowrap sm:px-3";
 /** Yearly summary rows; each year expands to show its monthly payments. */
 export function AmortizationTable({
   years,
+  title = "Amortization schedule",
+  csvFilename,
   formatMoney = (n: number) => formatCurrency(n),
 }: {
   years: AmortizationYear[];
+  title?: string;
+  csvFilename?: string;
   /** Currency formatting for the cells (defaults to US dollars). */
   formatMoney?: (n: number) => string;
 }) {
@@ -27,12 +31,28 @@ export function AmortizationTable({
     });
   }
 
+  function downloadSchedule() {
+    if (!csvFilename) return;
+    const rows = years.flatMap((year) =>
+      year.months.map(({ month, payment, principal, interest, balance }) =>
+        [month, ...[payment, principal, interest, balance].map((amount) => amount.toFixed(2))].join(
+          ",",
+        ),
+      ),
+    );
+    const csv = ["Month,Payment,Principal,Interest,Balance", ...rows].join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = csvFilename;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   return (
     <div>
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
-          Amortization schedule
-        </h2>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-xl font-semibold tracking-tight text-zinc-900">{title}</h2>
         <button
           type="button"
           onClick={() => setOpen(allOpen ? new Set() : new Set(years.map((y) => y.year)))}
@@ -41,6 +61,15 @@ export function AmortizationTable({
           {allOpen ? "Collapse all" : "Expand all"}
         </button>
       </div>
+      {csvFilename && (
+        <button
+          type="button"
+          onClick={downloadSchedule}
+          className="mt-2 rounded-md px-2 py-1 text-sm font-medium text-accent hover:bg-accent-soft"
+        >
+          Download schedule (CSV)
+        </button>
+      )}
       <p className="mt-1 text-sm text-zinc-600">
         Select a year to see each monthly payment split into principal and interest.
       </p>
@@ -48,7 +77,7 @@ export function AmortizationTable({
         className="mt-3 max-h-[32rem] overflow-auto rounded-xl border border-zinc-200"
         tabIndex={0}
         role="region"
-        aria-label="Amortization schedule"
+        aria-label={title}
       >
         <table className="w-full border-collapse text-sm tabular-nums">
           <thead className="sticky top-0 z-10 bg-zinc-50 text-zinc-600">

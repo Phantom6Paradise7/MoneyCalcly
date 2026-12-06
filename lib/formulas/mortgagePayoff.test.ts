@@ -63,3 +63,20 @@ describe("overpayment in dollars (US payoff examples)", () => {
     expect(r.interestSaved).toBe(36_982.45);
   });
 });
+
+it("reconciles the monthly schedule after a lump sum and extra principal", () => {
+  const r = overpayment({
+    balance: 250_000,
+    annualRate: 6.5,
+    remainingYears: 25,
+    monthlyOverpayment: 100,
+    lumpSum: 10_000,
+  })!;
+  const rows = r.scheduleWith;
+  const cents = (amount: number) => Math.round(amount * 100);
+  expect(rows).toHaveLength(r.monthsWith);
+  expect(rows[0].interest).toBe(1300);
+  expect(rows.at(-1)?.balance).toBe(0);
+  expect(rows.reduce((sum, row) => sum + cents(row.principal), 0)).toBe(24_000_000);
+  expect(rows.reduce((sum, row) => sum + cents(row.interest), 0)).toBe(cents(r.interestWith));
+});

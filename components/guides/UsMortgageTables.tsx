@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { calculatorShareHref } from "@/lib/calculator-sharing";
 import { calculateMonthlyPayment, loanForPayment, totalInterest } from "@/lib/formulas/loan";
 import { formatCurrency } from "@/lib/utils/format";
 
@@ -25,7 +25,7 @@ export function usMortgageHref(loan: number, rate = 6.5, term: 15 | 30 = 30) {
     tax: "0",
     ins: "0",
   });
-  return `/mortgage/mortgage-calculator?${q}`;
+  return calculatorShareHref("/mortgage/mortgage-calculator", q);
 }
 
 function TableShell({
@@ -68,7 +68,7 @@ export function UsMortgageAmountTable() {
         {US_LOAN_AMOUNTS.map((loan) => (
           <tr key={loan}>
             <th scope="row" className="font-medium">
-              <Link href={usMortgageHref(loan)}>{usd(loan, 0)}</Link>
+              <a href={usMortgageHref(loan)}>{usd(loan, 0)}</a>
             </th>
             {US_EXAMPLE_RATES.map((r) => (
               <td key={r} className="text-right tabular-nums">
@@ -110,7 +110,7 @@ export function UsMortgageInterestTable() {
         {US_INTEREST_AMOUNTS.map((loan) => (
           <tr key={loan}>
             <th scope="row" className="font-medium">
-              <Link href={usMortgageHref(loan)}>{usd(loan, 0)}</Link>
+              <a href={usMortgageHref(loan)}>{usd(loan, 0)}</a>
             </th>
             <td className="text-right tabular-nums">
               {usd(calculateMonthlyPayment(loan, 6.5, 360))}

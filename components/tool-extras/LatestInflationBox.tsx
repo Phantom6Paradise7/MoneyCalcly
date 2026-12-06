@@ -38,7 +38,7 @@ export function LatestInflationBox() {
         ))}
       </ul>
       <p className="mt-3 text-xs text-zinc-500">
-        Annual CPI inflation from each official release, updated automatically. Last updated{" "}
+        Rates use the latest available 12-month CPI comparison for each country. Last updated{" "}
         <time dateTime={INFLATION_LAST_UPDATED}>{formatDate(INFLATION_LAST_UPDATED)}</time>.
       </p>
     </section>

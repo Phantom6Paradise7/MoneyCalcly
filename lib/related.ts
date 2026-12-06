@@ -16,15 +16,23 @@ export const RELATED_COUNT = 6;
 export const RELATED: Record<string, RelatedLinks> = {
   // ---- Loans
   "loan-calculator": {
-    sameCategory: ["personal-loan-calculator", "car-loan-calculator", "student-loan-calculator"],
+    sameCategory: ["loan-payoff-calculator", "personal-loan-calculator", "car-loan-calculator"],
     otherCategories: [
       "mortgage-calculator",
       "credit-card-payoff-calculator",
       "debt-snowball-calculator",
     ],
   },
+  "loan-payoff-calculator": {
+    sameCategory: ["loan-calculator", "car-loan-calculator", "personal-loan-calculator"],
+    otherCategories: [
+      "mortgage-payoff-calculator",
+      "credit-card-payoff-calculator",
+      "debt-snowball-calculator",
+    ],
+  },
   "car-loan-calculator": {
-    sameCategory: ["loan-calculator", "personal-loan-calculator", "student-loan-calculator"],
+    sameCategory: ["loan-payoff-calculator", "loan-calculator", "personal-loan-calculator"],
     otherCategories: [
       "paycheck-calculator",
       "savings-goal-calculator",
@@ -32,7 +40,7 @@ export const RELATED: Record<string, RelatedLinks> = {
     ],
   },
   "personal-loan-calculator": {
-    sameCategory: ["loan-calculator", "student-loan-calculator", "car-loan-calculator"],
+    sameCategory: ["loan-payoff-calculator", "loan-calculator", "car-loan-calculator"],
     otherCategories: [
       "credit-card-payoff-calculator",
       "debt-snowball-calculator",

@@ -1,7 +1,12 @@
 // UK mortgage tools: remortgage comparison and overpayments. Pure functions, amounts in pounds,
 // money rounded to whole pence like the other loan formulas.
 
-import { amortizationSchedule, calculateMonthlyPayment, roundCents } from "./loan";
+import {
+  amortizationSchedule,
+  calculateMonthlyPayment,
+  roundCents,
+  type AmortizationRow,
+} from "./loan";
 
 // ---- Remortgage -----------------------------------------------------------------------------
 
@@ -137,6 +142,8 @@ export interface OverpaymentResult {
   /** Overpayments in the first 12 months as a percent of today's balance. */
   firstYearOverpaymentPercent: number;
   years: OverpaymentYear[];
+  /** Monthly payments after applying any lump sum at time zero. */
+  scheduleWith: AmortizationRow[];
 }
 
 /** Month-by-month balance with optional overpayments; interest rounded to pence each month. */
@@ -145,8 +152,9 @@ function simulate(balance: number, annualRate: number, payment: number, extra: n
   let owed = balance;
   let interest = 0;
   let months = 0;
-  const balances: number[] = [];
+  const schedule: AmortizationRow[] = [];
   while (owed > 0 && months < 1_200) {
+    const opening = owed;
     const monthInterest = roundCents(owed * r);
     interest += monthInterest;
     owed = roundCents(Math.max(0, owed + monthInterest - payment - extra));
@@ -154,9 +162,16 @@ function simulate(balance: number, annualRate: number, payment: number, extra: n
     // amortizationSchedule, instead of adding an extra month.
     if (owed > 0 && owed < payment * 0.005) owed = 0;
     months++;
-    balances.push(owed);
+    const principal = roundCents(opening - owed);
+    schedule.push({
+      month: months,
+      principal,
+      interest: monthInterest,
+      payment: roundCents(principal + monthInterest),
+      balance: owed,
+    });
   }
-  return { months, interest: roundCents(interest), balances };
+  return { months, interest: roundCents(interest), schedule };
 }
 
 export function overpayment(input: OverpaymentInput): OverpaymentResult | null {
@@ -191,8 +206,8 @@ export function overpayment(input: OverpaymentInput): OverpaymentResult | null {
     const i = Math.min(y * 12, without.months) - 1;
     years.push({
       year: y,
-      balanceWithout: without.balances[i] ?? 0,
-      balanceWith: withExtra.balances[Math.min(y * 12, withExtra.months) - 1] ?? 0,
+      balanceWithout: without.schedule[i]?.balance ?? 0,
+      balanceWith: withExtra.schedule[Math.min(y * 12, withExtra.months) - 1]?.balance ?? 0,
     });
   }
   for (const y of years) if (y.year * 12 > withExtra.months) y.balanceWith = 0;
@@ -207,5 +222,6 @@ export function overpayment(input: OverpaymentInput): OverpaymentResult | null {
     interestSaved: roundCents(without.interest - withExtra.interest),
     firstYearOverpaymentPercent: ((lumpSum + monthlyOverpayment * 12) / balance) * 100,
     years,
+    scheduleWith: withExtra.schedule,
   };
 }

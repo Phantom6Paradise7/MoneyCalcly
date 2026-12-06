@@ -63,15 +63,15 @@ export const pennsylvania: UsState = {
   sources: [
     {
       label: "PA Department of Revenue: personal income tax rates",
-      url: "https://www.pa.gov/en/agencies/revenue/resources/tax-rates/personal-income-tax-rates.html",
+      url: "https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates",
     },
     {
       label: "PA PIT Guide: Gross Compensation",
-      url: "https://www.pa.gov/en/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation.html",
+      url: "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation",
     },
     {
       label: "PA Labor & Industry: UC tax yearly highlights",
-      url: "https://www.pa.gov/en/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/yearly-tax-highlights.html",
+      url: "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/yearly-tax-highlights",
     },
     {
       label: "DCED: local income tax information and rate lookup",

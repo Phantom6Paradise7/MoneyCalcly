@@ -50,6 +50,17 @@ describe("inflation updater parsers", () => {
     expect(() => parseBls({ status: "REQUEST_NOT_PROCESSED" })).toThrow();
   });
 
+  it("BLS: uses the prior comparable month when the newest one lacks a year-ago index", () => {
+    const data = [{ year: "2026", period: "M10", value: "337.511" }, ...bls.Results.series[0].data];
+    expect(parseBls({ ...bls, Results: { series: [{ data }] } })).toEqual({
+      period: "2026-09",
+      rate: 3.7,
+    });
+    expect(() => parseBls({ ...bls, Results: { series: [{ data: data.slice(0, 1) }] } })).toThrow(
+      "no comparable 12-month CPI data",
+    );
+  });
+
   it("ONS: annual rate as published, release date in UK time", () => {
     expect(parseOns(ons)).toEqual({ period: "2026-09", rate: 3.5, released: "2026-10-21" });
   });
@@ -63,7 +74,7 @@ describe("inflation updater parsers", () => {
     expect(annualChange(100, 100)).toBe(0);
     expect(localDate("2026-10-20T23:00:00.000Z", "Europe/London")).toBe("2026-10-21");
     expect(statCanDailyUrls("2026-10-19")[0]).toBe(
-      "https://www150.statcan.gc.ca/daily-quotidien/261019/dq261019a-eng.htm",
+      "https://www150.statcan.gc.ca/n1/daily-quotidien/261019/dq261019a-eng.htm",
     );
   });
 });

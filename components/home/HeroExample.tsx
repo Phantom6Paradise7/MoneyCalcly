@@ -6,6 +6,7 @@ import { NumberInput } from "@/components/ui/NumberInput";
 import { Icon } from "@/components/ui/Icon";
 import { calculateMonthlyPayment, isValidLoan, totalInterest } from "@/lib/formulas/loan";
 import { formatCurrency } from "@/lib/utils/format";
+import { calculatorShareHref } from "@/lib/calculator-sharing";
 
 const LIMITS = {
   amount: { min: 0, max: 10_000_000 },
@@ -89,7 +90,7 @@ export function HeroExample({
         </p>
       </div>
       <Link
-        href={`${href}?${query}`}
+        href={calculatorShareHref(href, query)}
         data-tool-click="loan-calculator"
         className="group mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-strong"
       >

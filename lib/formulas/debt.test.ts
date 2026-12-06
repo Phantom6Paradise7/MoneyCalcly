@@ -3,6 +3,7 @@ import {
   MAX_MONTHS,
   payoffPriority,
   payoffWithPayment,
+  payoffWithIllustrativeMinimum,
   paymentForMonths,
   personalLoan,
   planDebtPayoff,
@@ -246,5 +247,36 @@ describe("student loan with extra payments", () => {
     expect(studentLoan(0, 6.5, 10, 100)).toBeNull();
     expect(studentLoan(30_000, 6.5, 10, -50)).toBeNull();
     expect(studentLoan(30_000, -1, 10, 0)).toBeNull();
+  });
+});
+
+describe("illustrative declining card minimum", () => {
+  it("matches a separate cent-by-cent calculation for $5,000 at 24%", () => {
+    const r = payoffWithIllustrativeMinimum(5_000, 24);
+    expect(r?.status).toBe("ok");
+    if (r?.status !== "ok") throw new Error("Expected payoff");
+    expect(r.schedule[0]).toEqual({
+      month: 1,
+      payment: 150,
+      principal: 50,
+      interest: 100,
+      balance: 4950,
+    });
+    expect(r.schedule[1].payment).toBe(148.5);
+    expect(r.months).toBe(201);
+    expect(r.totalInterest).toBe(8_441.7);
+    expect(r.schedule.at(-1)?.balance).toBe(0);
+    expect(payoffWithPayment(5_000, 24, 300)).toMatchObject({
+      months: 21,
+      totalInterest: 1_143.33,
+    });
+  });
+  it("caps the final payment at the balance due, and rejects invalid inputs", () => {
+    expect(payoffWithIllustrativeMinimum(20, 0)).toMatchObject({
+      months: 1,
+      totalPaid: 20,
+      totalInterest: 0,
+    });
+    expect(payoffWithIllustrativeMinimum(20, -1)).toBeNull();
   });
 });

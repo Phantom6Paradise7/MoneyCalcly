@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   }),
 };
 
-const trustPoints = ["100% free", "No sign-up", "Nothing you type is stored"];
+const trustPoints = ["100% free", "No sign-up", "Shareable results"];
 
 const principles: { icon: IconName; title: string; text: string }[] = [
   {

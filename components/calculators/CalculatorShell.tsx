@@ -1,8 +1,20 @@
 "use client";
 
-import { useContext, useId, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useContext, useId, type ReactNode } from "react";
+import { REENTER_CALCULATOR_PARAM } from "@/lib/calculator-sharing";
 import { CalculatorActions } from "./CalculatorActions";
 import { EmbedContext } from "./EmbedContext";
+
+function LegacyLinkNotice() {
+  const search = useSearchParams();
+  if (search.get(REENTER_CALCULATOR_PARAM) !== "1") return null;
+  return (
+    <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-zinc-800">
+      Values from older calculator links are no longer loaded. Please re-enter your values.
+    </p>
+  );
+}
 
 /**
  * Shared calculator card: inputs on the left, results on the right (stacked on mobile), with
@@ -11,6 +23,7 @@ import { EmbedContext } from "./EmbedContext";
 export function CalculatorShell({
   title,
   onReset,
+  showCopyLink,
   inputs,
   results,
   invalidMessage = "Enter values within the allowed ranges to see your results.",
@@ -18,6 +31,7 @@ export function CalculatorShell({
 }: {
   title: string;
   onReset: () => void;
+  showCopyLink?: boolean;
   inputs: ReactNode;
   results: ReactNode | null;
   invalidMessage?: string;
@@ -38,8 +52,11 @@ export function CalculatorShell({
             <h2 id={titleId} className="text-lg font-semibold text-zinc-900">
               {title}
             </h2>
-            <CalculatorActions onReset={onReset} />
+            <CalculatorActions onReset={onReset} showCopyLink={showCopyLink} />
           </div>
+          <Suspense fallback={null}>
+            <LegacyLinkNotice />
+          </Suspense>
           {inputs}
         </form>
 

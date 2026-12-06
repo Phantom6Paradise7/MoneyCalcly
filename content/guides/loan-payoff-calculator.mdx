@@ -1,0 +1,69 @@
+export const faqs = [
+  {
+    question: "How do I calculate my early loan payoff?",
+    answer:
+      "Use your remaining principal, contractual interest rate, and remaining term or regular principal-and-interest payment. Enter any extra monthly principal or one-time payment to compare how much sooner the modeled balance reaches zero.",
+  },
+  {
+    question: "Can I use this calculator to pay off a car loan?",
+    answer:
+      "Yes, as a monthly estimate for an existing fixed-rate auto loan. Confirm whether your loan accrues interest daily, how the lender applies extra payments, and whether there are any fees. Ask the lender for a payoff quote as of your intended payment date.",
+  },
+  {
+    question: "Which balance should I enter?",
+    answer:
+      "Use the unpaid principal at the start of the period, rather than the original amount you borrowed or the sum of all remaining installments. A payoff quote can include accrued interest and fees, so it may exceed the unpaid principal.",
+  },
+  {
+    question: "Does the calculator use interest rate or APR?",
+    answer:
+      "It uses the contractual annual interest rate for monthly accrual. A disclosed APR may also reflect finance charges and can be different from that rate. Check your agreement for the rate used to calculate interest.",
+  },
+  {
+    question: "What happens if I make a one-time principal payment?",
+    answer:
+      "The model applies the lump sum before the first scheduled month and keeps the regular payment the same. If the lump sum equals the balance, it models immediate principal payoff. Confirm the actual amount due and payment instructions with the lender.",
+  },
+  {
+    question: "How does the early payment fee affect savings?",
+    answer:
+      "The optional fee is treated as a one-time out-of-pocket cost. It reduces net savings without adding to principal. If it exceeds the estimated interest savings, the result shows negative net savings.",
+  },
+  {
+    question: "Will paying extra change next month's required payment?",
+    answer:
+      "The model assumes the contractual payment stays the same and that additional payments reduce principal. Your lender may handle extra payments or due dates differently, so check your agreement and confirm where the money goes.",
+  },
+];
+
+## Start with the loan you already have
+
+Find the unpaid principal on a recent statement or in your lender's account portal. This is the amount still borrowed. The purchase price, original loan amount, and total of your remaining payments tell you different things. Even if you remember how much you financed, the current balance reflects the principal you've already paid down. Use a balance for the period you want the estimate to begin, especially if a payment is in progress and has not posted yet.
+
+Choose **remaining term** to estimate the regular payment from your balance, rate, and months left. If you know your actual **monthly principal and interest payment**, enter it instead. That option is useful if you've already paid extra or your statement's regular payment differs from the payment implied by the remaining term. Exclude unrelated add-ons that the lender bills separately. If you are still shopping for a loan, use the [loan payment calculator](/loans/loan-calculator) or the [auto purchase calculator](/loans/car-loan-calculator) to compare financing amounts and scheduled payments.
+
+Enter the **annual interest rate used to accrue interest**, expressed as a percentage. A disclosed APR can include certain financing charges. Enter 6 for 6%, and choose the first modeled payment date if you want calendar dates. For a fixed-rate home loan, the [mortgage payoff calculator](/mortgage/mortgage-payoff-calculator) provides a mortgage-specific view and guidance on how a servicer may handle additional principal.
+
+## How the comparison works
+
+The scheduled plan calculates interest monthly at the contract rate divided by 12. The model rounds that month's interest to cents, subtracts it from the payment to find the portion applied to principal, and carries the new balance forward. For the accelerated plan, it first reduces principal by any immediate lump sum and then adds the extra amount to each regular installment. The last payment is adjusted to close the modeled balance. In term mode this also accounts for small rounding differences from the scheduled payment.
+
+The schedule uses monthly periods. Dates keep the first payment's day when possible and use the last day of shorter months. A first payment on January 31 means February 28 or 29, followed by March 31. The dates label installments without changing interest for longer or shorter months. The displayed time saved is the difference between the number of installments in the two plans. With no extra principal, the two schedules match. If a regular payment cannot reduce the opening balance or would keep the loan open beyond the calculator's 600-month limit, check the balance, rate, and entered payment.
+
+### Worked example
+
+Suppose you owe $20,000 at a fixed 6% annual rate with 48 monthly payments left. The modeled scheduled payment is about $469.70. Now suppose you can put $1,000 toward principal before the next month and pay an extra $100 each month. The accelerated plan ends in about 37 months instead of 48 and saves about $708 in interest before any fee. These are hypothetical amounts, with every extra payment applied to principal as assumed.
+
+If you want to test only the monthly extra, set the lump sum to zero. To see the effect of the lump sum alone, restore it and set the extra monthly amount to zero. Compare the total interest and how far the payoff date moves in each case. An earlier lump sum lowers the starting balance for every following month. A recurring extra amount may be easier to budget for if you want to keep more cash available today.
+
+If your lender charges an early payment fee, enter the amount to compare net savings. For example, a hypothetical $150 fee would reduce about $708 of interest savings to about $558. The fee is treated as cash paid separately. If your lender instead adds an amount to what you owe, this model does not capitalize it or estimate any interest on it.
+
+## Auto loan payoff
+
+For an existing auto loan, start with the amount of principal you still owe and the regular amount the lender applies to principal and interest. A car loan payoff estimate is different from a purchase calculation, which starts with the vehicle price, down payment, and trade-in. If your goal is to sell the vehicle or settle the loan on a particular day, request a dated payoff quote directly from the lender rather than sending the amount shown in this estimate.
+
+For simple-interest loans, interest can accrue daily or monthly. If your contract uses daily accrual, the number of days between payments and the date a payment posts can change the exact interest charged. Some contracts instead use precomputed interest, with different implications for paying early. Check how your lender treats extra money and whether a separate principal-only instruction is needed. Ask whether an early payment fee or other contract term applies before relying on projected savings. [CFPB on simple and precomputed auto interest](https://www.consumerfinance.gov/ask-cfpb/whats-the-difference-between-a-simple-interest-rate-and-precomputed-interest-on-an-auto-loan-en-841/), [CFPB on auto loan prepayment terms](https://www.consumerfinance.gov/ask-cfpb/can-i-prepay-my-loan-at-any-time-without-penalty-en-843/).
+
+## Read the schedules and download a copy
+
+The balance chart compares what you'd still owe after the marked payment months. Open a year in either amortization table to find the payment, principal, interest and remaining balance for each month. Both tables have their own CSV download. The accelerated schedule begins after any upfront principal payment, so its monthly principal adds up to the original balance less the lump sum. A separate fee is also outside the monthly tables. The calculator keeps inputs in the current browser tab and the downloads are generated there.

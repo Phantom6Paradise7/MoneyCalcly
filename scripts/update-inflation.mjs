@@ -39,18 +39,24 @@ export function plausible(rate) {
 export function parseBls(json) {
   if (json.status !== "REQUEST_SUCCEEDED") throw new Error(`BLS status ${json.status}`);
   const points = (json.Results?.series?.[0]?.data ?? []).filter(
-    (d) => /^M(0[1-9]|1[0-2])$/.test(d.period) && Number.isFinite(Number(d.value)),
+    (d) =>
+      /^M(0[1-9]|1[0-2])$/.test(d.period) &&
+      Number.isFinite(Number(d.value)) &&
+      Number(d.value) > 0,
   );
-  const latest = points[0];
-  if (!latest) throw new Error("BLS returned no monthly data");
-  const yearAgo = points.find(
-    (d) => d.period === latest.period && Number(d.year) === Number(latest.year) - 1,
-  );
-  if (!yearAgo) throw new Error(`BLS has no index for ${latest.period} ${latest.year - 1}`);
-  return {
-    period: `${latest.year}-${latest.period.slice(1)}`,
-    rate: annualChange(Number(latest.value), Number(yearAgo.value)),
-  };
+  // BLS returns newest first. Some months have no year-ago index, so use the latest valid pair.
+  for (const point of points) {
+    const yearAgo = points.find(
+      (d) => d.period === point.period && Number(d.year) === Number(point.year) - 1,
+    );
+    if (yearAgo) {
+      return {
+        period: `${point.year}-${point.period.slice(1)}`,
+        rate: annualChange(Number(point.value), Number(yearAgo.value)),
+      };
+    }
+  }
+  throw new Error("BLS returned no comparable 12-month CPI data");
 }
 
 /** ONS time series JSON for D7G7 → { period, rate, released }. */
@@ -90,7 +96,8 @@ export function parseStatCan(json) {
 export function statCanDailyUrls(released) {
   const yymmdd = released.slice(2).replaceAll("-", "");
   return ["a", "b", "c", "d", "e"].map(
-    (slot) => `https://www150.statcan.gc.ca/daily-quotidien/${yymmdd}/dq${yymmdd}${slot}-eng.htm`,
+    (slot) =>
+      `https://www150.statcan.gc.ca/n1/daily-quotidien/${yymmdd}/dq${yymmdd}${slot}-eng.htm`,
   );
 }
 
@@ -129,13 +136,14 @@ const sources = {
     const version = key ? "v2" : "v1";
     const body = { seriesid: ["CUUR0000SA0"], startyear: String(year - 2), endyear: year };
     if (key) body.registrationkey = key;
-    return parseBls(
+    const figure = parseBls(
       await getJson(`https://api.bls.gov/publicAPI/${version}/timeseries/data/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       }),
     );
+    return { ...figure, url: "https://data.bls.gov/timeseries/CUUR0000SA0" };
   },
   async UK() {
     return parseOns(

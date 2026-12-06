@@ -31,7 +31,8 @@ describe("tool content", () => {
       const { faqBlock, body } = readGuide(tool.slug);
 
       it("has a title ≤ 60 and a description ≤ 155 characters", () => {
-        expect(`${tool.metaTitle} | ${SITE_NAME}`.length).toBeLessThanOrEqual(60);
+        const title = tool.absoluteMetaTitle ? tool.metaTitle : `${tool.metaTitle} | ${SITE_NAME}`;
+        expect(title.length).toBeLessThanOrEqual(60);
         expect(tool.description.length, tool.description).toBeLessThanOrEqual(155);
         expect(tool.description.length).toBeGreaterThanOrEqual(110);
       });

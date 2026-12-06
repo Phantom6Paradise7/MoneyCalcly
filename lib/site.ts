@@ -3,7 +3,7 @@ export const SITE_NAME = "ClearMoney Calcs";
 export const SITE_DOMAIN = "clearmoneycalcs.com";
 
 export const SITE_DESCRIPTION =
-  "Free, simple calculators for loans, mortgages, salary, savings and debt. No sign-up, no data stored.";
+  "Free calculators for loans, mortgages, salary, savings and debt, with worked examples and explanations of how your results are calculated.";
 
 /** Who runs the site, shown on the About page (AdSense reviewers look for this). */
 export const SITE_OWNER = { name: "Sourav", role: "a web developer", location: "Bangladesh" };
@@ -68,7 +68,7 @@ export function pageOpenGraph(
 export const STATIC_PAGES = {
   "/about": "2026-11-17",
   "/contact": "2026-11-17",
-  "/privacy-policy": "2026-11-01",
+  "/privacy-policy": "2026-12-05",
   "/terms": "2026-11-01",
   "/updates": "2026-11-17",
 } as const;

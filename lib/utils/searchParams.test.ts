@@ -27,6 +27,12 @@ describe("search param helpers", () => {
     expect(readParams(new URLSearchParams("amount=2000000"), schema).amount).toBe(20000);
   });
 
+  it("retains a finite out-of-range local draft so input and formula validation can show the error", () => {
+    const value = new URLSearchParams("amount=-1&unit=weeks");
+    expect(readParams(value, schema, { localDraft: true })).toEqual({ amount: -1, unit: "years" });
+    expect(readParams(value, schema)).toEqual(defaultValues(schema));
+  });
+
   it("omits defaults and invalid numbers when serializing", () => {
     expect(toQueryString({ amount: 20000, unit: "years" }, schema)).toBe("");
     expect(toQueryString({ amount: 7500, unit: "months" }, schema)).toBe(

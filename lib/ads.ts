@@ -1,4 +1,5 @@
-// AdSense configuration. Everything is optional: with no env vars, no ad code is loaded.
+// Publisher verification remains available while ad delivery is paused.
+export const ADSENSE_DELIVERY_ENABLED = false;
 
 /** Publisher ID, e.g. "ca-pub-1234567890123456". */
 export const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() || undefined;

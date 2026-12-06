@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
 import { Callout } from "@/components/ui/Callout";
+import { isCalculatorFragment } from "@/lib/calculator-sharing";
 import { nodeText, slugify } from "@/lib/utils/slugify";
 
 const components: MDXComponents = {
@@ -15,9 +16,9 @@ const components: MDXComponents = {
       {children}
     </h3>
   ),
-  // Internal links use client-side navigation; external ones open normally.
+  // Calculator presets use native anchors so same-page clicks trigger hashchange.
   a: ({ href = "", children, ...props }) =>
-    href.startsWith("/") ? (
+    href.startsWith("/") && !isCalculatorFragment(href.match(/#.*$/)?.[0] ?? "") ? (
       <Link href={href} {...props}>
         {children}
       </Link>

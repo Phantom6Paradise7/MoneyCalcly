@@ -24,21 +24,31 @@ export default function PrivacyPolicyPage() {
 
       <h2>Information you enter into calculators</h2>
       <p>
-        Calculations happen in your browser. The numbers you type (loan amounts, salaries, rates)
-        are not sent to or stored on our servers. Your inputs may appear in the page address so you
-        can bookmark or share a result; anyone you share that link with will see those numbers.
+        Calculations happen in your browser. Some tools keep your inputs in the current browser
+        history entry so you can refresh or navigate back without losing them. Your browser may
+        retain that entry or restore it with a saved session. Reset the calculator to clear its
+        current draft, and clear browser history or session data as needed on a shared device.
+        When you choose Copy link, the link includes your inputs in the fragment after the # symbol.
+        Browsers omit the fragment from HTTP requests. Anyone with the full link can read the inputs,
+        including people you share it with and services where you paste it.
+      </p>
+      <p>
+        Older links may include inputs as query parameters. The browser sends those values in the
+        first request, and the hosting provider or its upstream systems may log that address. We
+        cannot confirm how long all hosting systems retain it. The site redirects to a cleaned
+        address, discards the old inputs, and asks you to enter them again. This does not erase the
+        original link from browser history, messages, or any existing hosting logs. If you have an
+        older link, open the calculator from the site navigation and enter the values manually.
       </p>
 
       <h2>Information collected automatically</h2>
       <p>
-        Like most websites, our hosting provider records standard technical information such as IP
-        address, browser type, pages visited and the time of a visit. This is used to keep the site
-        secure and running.
+        Our hosting provider may process technical information such as IP address, browser type,
+        request addresses and visit times to deliver and secure the site.
       </p>
       <p>
-        We use Google Analytics to understand which pages are used and how visitors find us. Google
-        Analytics uses cookies to collect information such as pages viewed, approximate location and
-        device type. We do not use it to identify you personally. You can opt out with the{" "}
+        Google Analytics is paused. You can record your tracking opt-out for this browser by adding{" "}
+        <code>no_track=1</code> to a page URL, or use the{" "}
         <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">
           Google Analytics opt-out browser add-on
         </a>
@@ -47,9 +57,8 @@ export default function PrivacyPolicyPage() {
 
       <h2>Advertising and cookies</h2>
       <p>
-        We use Google AdSense to show ads, which keeps the site free. Third-party vendors, including
-        Google, use cookies to serve ads based on your prior visits to this website or other
-        websites.
+        Google AdSense is paused. If advertising resumes, ad vendors including Google may use
+        cookies to serve ads based on visits to this site or other websites.
       </p>
       <ul>
         <li>
@@ -84,9 +93,9 @@ export default function PrivacyPolicyPage() {
         </li>
       </ul>
       <p>
-        Visitors in the European Economic Area, the UK and Switzerland will be asked for consent
-        before personalised ads or non-essential cookies are used, through a consent message
-        certified by Google. If you decline, you may still see non-personalised ads.
+        If advertising resumes, visitors in the European Economic Area, the UK and Switzerland will
+        be asked for consent before personalised ads or non-essential cookies are used, through a
+        consent message certified by Google. If you decline, you may still see non-personalised ads.
       </p>
 
       <h2>Managing cookies</h2>
@@ -99,9 +108,9 @@ export default function PrivacyPolicyPage() {
       <p>
         Depending on where you live (for example under the GDPR in Europe or the CCPA/CPRA in
         California), you may have the right to access, correct or delete personal information and to
-        opt out of its sale or sharing for targeted advertising. Because we do not collect names,
-        emails or calculator inputs, most requests will concern data held by Google; you can manage
-        that through the links above. For anything else, contact us.
+        opt out of its sale or sharing for targeted advertising. Our calculators do not ask for
+        names or email addresses. You can manage data held by Google through the links above. For
+        anything else, contact us.
       </p>
 
       <h2>Children</h2>

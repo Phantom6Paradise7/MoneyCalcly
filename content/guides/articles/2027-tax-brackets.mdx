@@ -1,15 +1,25 @@
 ---
 title: 2027 Tax Brackets and Standard Deduction
-description: The IRS's 2027 federal tax brackets and standard deduction for every filing status, with examples of what changes for single filers and married couples.
+description: Use the 2027 federal income tax calculator to compare 2026 and 2027 brackets, standard deductions and example tax bills on $50,000, $75,000 and $100,000.
 date: 2026-11-17
-updated: 2026-11-17
+updated: 2026-12-05
 category: salary
 relatedCalculator: [paycheck-calculator, raise-calculator]
 ---
 
-The IRS has published the federal income tax figures for 2027. The seven tax rates stay the same, from 10% to 37%, but the income ranges for each bracket and the standard deduction rise with inflation. For most people that means slightly less federal income tax on the same income. This guide lists the 2027 brackets and standard deduction for every filing status, shows what the changes mean in dollars, and explains how brackets actually work.
+import { FederalTaxComparison } from "@/components/calculators/FederalTaxComparison";
+
+For 2027, the standard deduction is **$16,600 for single filers** and **$33,200 for married couples filing jointly**. The head-of-household deduction is **$24,925**.
+
+The IRS has published the federal income tax figures for 2027. The seven tax rates stay the same, from 10% to 37%, but the income ranges for each bracket and the standard deduction rise with inflation. For most people that means slightly less federal income tax on the same income. This guide lists the 2027 brackets and standard deduction for three common filing statuses, shows what the changes mean in dollars, and explains how brackets actually work.
 
 All figures come from [IRS Revenue Procedure 2026-35](https://www.irs.gov/pub/irs-drop/rp-26-35.pdf), released with the IRS announcement of the [tax year 2027 inflation adjustments](https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts). They apply to income earned in 2027, which you'll report on the tax return you file in 2028. Your 2026 return, filed in 2027, still uses the 2026 figures.
+
+## 2027 federal income tax calculator
+
+Compare regular federal income tax before credits for 2026 and 2027. Enter ordinary income after any pre-tax adjustments but before the standard deduction. The estimate uses the basic standard deduction and excludes itemized or special deductions, credits, capital gains, payroll taxes, and state taxes. Inputs stay in the calculator and are not added to the page URL.
+
+<FederalTaxComparison />
 
 ## 2027 standard deduction
 
@@ -65,7 +75,7 @@ The rate applies only to taxable income inside each range, after the standard de
 
 ## How tax brackets actually work
 
-A common misunderstanding is that moving into a higher bracket means all your income is taxed at the higher rate. It isn't. The US uses **marginal** rates: each rate applies only to the income that falls inside its range. A raise that pushes you into the 22% bracket means only the part above $52,025 of taxable income (for a single filer) is taxed at 22%. Your take-home pay always goes up when your income goes up.
+A common misunderstanding is that moving into a higher bracket means all your income is taxed at the higher rate. It isn't. The US uses **marginal** rates: each rate applies only to the income that falls inside its range. A raise that pushes you into the 22% bracket means only the part above $52,025 of taxable income (for a single filer) is taxed at 22%. This bracket change alone can’t lower your pay after federal income tax. Credits, benefits, and other deductions can affect the actual result.
 
 That's also why your **effective tax rate**, your total income tax divided by your income, is much lower than your top bracket.
 
@@ -87,13 +97,14 @@ The same $75,000 in 2026 meant taxable income of $58,900 and **$7,670** of feder
 
 Because the brackets and standard deduction rise, the same income is taxed a little less. Here's federal income tax on the same wages in both years, assuming the standard deduction and no credits:
 
-| Situation                        | 2026 tax | 2027 tax  | Difference   |
-| -------------------------------- | -------- | --------- | ------------ |
-| Single, $50,000                  | $3,820   | $3,752    | $68 less     |
-| Single, $75,000                  | $7,670   | $7,389.50 | $280.50 less |
-| Single, $150,000                 | $24,734  | $24,375   | $359 less    |
-| Head of household, $60,000       | $3,948   | $3,844    | $104 less    |
-| Married filing jointly, $120,000 | $10,040  | $9,904    | $136 less    |
+| Situation                        | 2026 tax | 2027 tax   | Difference   |
+| -------------------------------- | -------- | ---------- | ------------ |
+| Single, $50,000                  | $3,820   | $3,752     | $68 less     |
+| Single, $75,000                  | $7,670   | $7,389.50  | $280.50 less |
+| Single, $100,000                 | $13,170  | $12,889.50 | $280.50 less |
+| Single, $150,000                 | $24,734  | $24,375    | $359 less    |
+| Head of household, $60,000       | $3,948   | $3,844     | $104 less    |
+| Married filing jointly, $120,000 | $10,040  | $9,904     | $136 less    |
 
 If your pay rises in 2027, part of the raise will be taxed, but the inflation adjustments keep "bracket creep" in check: a raise that only keeps pace with inflation shouldn't push more of your income into a higher bracket.
 
@@ -111,7 +122,7 @@ Retirement account limits are announced separately; see our guide to [2027 401(k
 
 Employers use the IRS's withholding tables to work out how much federal tax to take from each paycheck. When the 2027 tables take effect, most people will see slightly less federal tax withheld from the same pay. Your actual withholding also depends on your Form W-4, other income and credits.
 
-Our [paycheck calculator](/salary/paycheck-calculator) currently uses the 2026 figures, which apply to paychecks in 2026; we'll update it for 2027 at the start of the year. To see how a raise changes your pay, try the [raise calculator](/salary/raise-calculator).
+The [U.S. paycheck calculator](/salary/paycheck-calculator) estimates **2026** employee withholding. The IRS’s 2027 withholding materials were still listed as drafts when this guide was updated. Use the tool above for a 2027 federal income tax estimate and the final [IRS employer withholding publication](https://www.irs.gov/publications/p15t) for the applicable payroll year. To see how a raise changes your pay, try the [raise calculator](/salary/raise-calculator).
 
 ## Ways to lower your taxable income
 
