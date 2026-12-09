@@ -56,6 +56,7 @@ export function AmortizationTable({
         <button
           type="button"
           onClick={() => setOpen(allOpen ? new Set() : new Set(years.map((y) => y.year)))}
+          aria-expanded={allOpen}
           className="rounded-md px-2 py-1 text-sm font-medium text-accent hover:bg-accent-soft"
         >
           {allOpen ? "Collapse all" : "Expand all"}
