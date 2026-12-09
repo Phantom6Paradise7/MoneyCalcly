@@ -58,7 +58,9 @@ See [CLAUDE.md](CLAUDE.md) for architecture conventions, checking current implem
 
 Bug reports, accessibility improvements, tests and sourced financial data corrections are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
-**License pending:** Public visibility alone does not grant unrestricted reuse rights. Confirm licensing with the maintainer before reuse or code contributions.
+## License
+
+Project-owned software is available under the [MIT License](LICENSE). Third-party dependencies and materials retain their respective licenses; the license does not grant trademark rights.
 
 ## Project status
 
