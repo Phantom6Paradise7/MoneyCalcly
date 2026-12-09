@@ -1,0 +1,32 @@
+{
+  "name": "@clearmoneycalcs/finance",
+  "version": "0.1.0",
+  "description": "Pure TypeScript personal finance calculation utilities",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sksourav06/MoneyCalcly.git",
+    "directory": "packages/finance"
+  },
+  "homepage": "https://clearmoneycalcs.com/",
+  "publishConfig": {
+    "access": "public"
+  }
+}
