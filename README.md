@@ -1,54 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ClearMoney Calcs
 
-## Getting Started
+Free educational personal-finance calculators and guides for loans, mortgages, credit cards, salary, savings and debt.
 
-First, run the development server:
+**Website:** https://clearmoneycalcs.com/
+
+## Project purpose
+
+ClearMoney Calcs helps people explore financial scenarios with interactive calculators, worked examples and explanations. It is for education and planning, not individualized financial or tax advice.
+
+- Pure TypeScript calculation functions and Vitest tests.
+- Interactive calculator interfaces and MDX educational guides.
+- Next.js App Router, React, TypeScript and Tailwind CSS.
+- Documented financial regression tests and privacy reviews.
+
+Calculator inputs can be sensitive. Shared links may disclose values to recipients. Historical local privacy checks do not certify production hosting or tracking behavior.
+
+## Getting started
+
+Use a Node.js version compatible with Next.js 16 and npm.
 
 ```bash
+git clone https://github.com/Sksourav06/MoneyCalcly.git
+cd MoneyCalcly
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit http://localhost:3000. If needed, copy .env.example to .env.local and use test values; never commit credentials or real financial inputs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## IndexNow (faster indexing on Bing and other engines)
-
-After a deploy that adds or changes pages, tell IndexNow which URLs changed:
+## Quality checks
 
 ```bash
-npm run indexnow -- /loans/new-tool-calculator /loans   # only the new or updated pages
-npm run indexnow                                       # every page in the sitemap
-npm run indexnow -- --dry-run                          # show the URLs, send nothing
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run format:check
 ```
 
-- Run it **after** the deploy is live: the script first checks that
-  `https://clearmoneycalcs.com/<key>.txt` returns the key (`INDEXNOW_KEY` in `lib/site.ts`,
-  file in `public/`) and stops if it doesn't.
-- Submit only new or changed URLs. Don't resubmit unchanged pages repeatedly; that can lead to
-  `429 Too many requests`.
-- The full list comes from the same registry as `app/sitemap.ts`, and a test keeps them identical.
-- Google doesn't use IndexNow; submit `sitemap.xml` in Google Search Console instead.
+Financial changes should include independently verified expected values, rounding checks and edge cases such as zero interest.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| app/ | Pages, routing and metadata |
+| components/calculators/ | Interactive calculator interfaces |
+| lib/formulas/ | Calculation logic and tests |
+| lib/data/ | Financial source data |
+| content/ | Educational guides |
+| docs/ | Historical audits and release checklists |
+| .github/workflows/ | Repository automation |
+
+See [CLAUDE.md](CLAUDE.md) for architecture conventions, checking current implementation where historical instructions differ.
+
+## Contributing
+
+Bug reports, accessibility improvements, tests and sourced financial data corrections are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+**License pending:** Public visibility alone does not grant unrestricted reuse rights. Confirm licensing with the maintainer before reuse or code contributions.
+
+## Project status
+
+Historical local validation is documented in [docs/production-readiness-v4.md](docs/production-readiness-v4.md). Production readiness and adoption must be verified independently.
+
+## IndexNow
+
+After a production deployment, submit only new or changed URLs:
+
+```bash
+npm run indexnow -- /loans/new-tool-calculator /loans
+npm run indexnow -- --dry-run
+```
+
+The script verifies the live key file first. Avoid repeated submissions of unchanged URLs. Google uses the sitemap rather than IndexNow.
