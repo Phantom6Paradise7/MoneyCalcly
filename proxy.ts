@@ -18,7 +18,9 @@ function isCalculatorPath(pathname: string): boolean {
 function decodedCalculatorPath(pathname: string): string | null {
   if (!pathname.includes("%")) return null;
   try {
-    const segments = pathname.split("/").map((segment) => decodeURIComponent(segment).toLowerCase());
+    const segments = pathname
+      .split("/")
+      .map((segment) => decodeURIComponent(segment).toLowerCase());
     if (segments.some((segment) => segment.includes("/"))) return null;
     const decoded = segments.join("/");
     return isCalculatorPath(decoded) ? decoded : null;
@@ -38,7 +40,10 @@ export function proxy(request: NextRequest) {
   destination.pathname = target ?? pathname;
   destination.search = url.search;
   if (url.search && isCalculatorPath(destination.pathname)) {
-    const { kept, discarded } = calculatorQuery(url.searchParams, request.headers.get("rsc") === "1");
+    const { kept, discarded } = calculatorQuery(
+      url.searchParams,
+      request.headers.get("rsc") === "1",
+    );
     if (discarded) {
       // The hosting layer has already received the original URL. Keep it out of the redirect.
       destination.search = kept.toString();

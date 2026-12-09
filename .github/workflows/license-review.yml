@@ -1,0 +1,27 @@
+name: License evidence
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Inspect exact locked format package
+        run: |
+          node -e 'const p = require("./node_modules/format/package.json"); if (p.version !== "0.2.2") process.exit(1); console.log(JSON.stringify(p, null, 2))'
+          find node_modules/format -maxdepth 2 -type f -print
+          find node_modules/format -maxdepth 2 -type f \( -iname '*license*' -o -iname '*copying*' -o -iname '*readme*' -o -iname '*.js' \) -exec sh -c 'echo "=== $1 ==="; head -n 100 "$1"' sh {} \;

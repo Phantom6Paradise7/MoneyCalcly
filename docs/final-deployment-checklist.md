@@ -7,13 +7,13 @@ Prepared December 6, 2026. Keep the release on hold until the owner confirms pla
 - [ ] Verify the hosting plan under **Vercel → team Settings → Billing → Plan**. Hobby is for personal, non-commercial use. For the intended commercial and advertising-supported site, record a commercial-eligible plan or host. A paid plan does not establish query redaction or upstream retention. Keep ads paused on the initial release. [Vercel Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines#commercial-usage)
 - [ ] Review **Vercel → project → Settings → Environment Variables**, including team-shared variables linked to the Production target. Record variable names and expected states with values redacted as needed.
 
-  | Production setting | Expected |
-  | --- | --- |
-  | `NEXT_PUBLIC_SITE_URL` | `https://clearmoneycalcs.com` |
-  | `GA4_VERIFIED_STREAM_ID`, `NEXT_PUBLIC_GA_ID` | Unset |
-  | `NEXT_PUBLIC_ADSENSE_CLIENT` | Retain the approved publisher ID for the verification meta tag and `/ads.txt` |
-  | `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_TOP`, `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_BOTTOM` | Unset or blank |
-  | Build and runtime | Standard Next.js production build. Preserve production CSP and `Referrer-Policy: no-referrer`. |
+  | Production setting                                                          | Expected                                                                                       |
+  | --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+  | `NEXT_PUBLIC_SITE_URL`                                                      | `https://clearmoneycalcs.com`                                                                  |
+  | `GA4_VERIFIED_STREAM_ID`, `NEXT_PUBLIC_GA_ID`                               | Unset                                                                                          |
+  | `NEXT_PUBLIC_ADSENSE_CLIENT`                                                | Retain the approved publisher ID for the verification meta tag and `/ads.txt`                  |
+  | `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_TOP`, `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_BOTTOM` | Unset or blank                                                                                 |
+  | Build and runtime                                                           | Standard Next.js production build. Preserve production CSP and `Referrer-Policy: no-referrer`. |
 
 - [ ] Review project and team integrations, Vercel Web Analytics, Speed Insights, routing and the production branch. Expect no added tracking, error forwarding, or telemetry injectors. Check the Git integration and the inflation workflow for any path that can trigger an earlier deployment. Record the exact approved source revision and build configuration.
 - [ ] Confirm the exact source revision has passed the production build, repository lint, automated tests, financial regression tests, synthetic Chrome privacy checks, and a complete 64-URL crawl. Retain the local test evidence.

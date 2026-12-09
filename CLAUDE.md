@@ -67,8 +67,7 @@ public/                      ads.txt, static assets
    values, NaN). Every formula file has a `*.test.ts` with at least 5 cases against known
    correct values.
 3. **Calculators are client components; pages are server components.** A calculator
-   component (`"use client"`) owns inputs and state, calls formulas, and syncs inputs to URL
-   query params (shareable links) with sensible defaults. Everything else stays server-rendered.
+   component (`"use client"`) owns inputs and state, calls formulas, and uses the current privacy-preserving URL state implementation. Do not put private financial values in request query strings. Review the current code and privacy reports before changing sharing behavior. Everything else stays server-rendered.
 4. **Country-specific data** (tax bands, contribution limits, rates) goes in `lib/data/` with
    a comment giving the official source URL and the date it was checked. Never invent numbers.
    Exception: `lib/data/inflation-latest.json` is refreshed by `scripts/update-inflation.mjs` from
@@ -119,10 +118,6 @@ public/                      ads.txt, static assets
   (`app/ads.txt/route.ts`; do not add a `public/ads.txt`).
 - `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_TOP`, `NEXT_PUBLIC_ADSENSE_SLOT_TOOL_BOTTOM`: ad unit IDs for the
   two `AdSlot` positions on tool pages (optional; empty = slot renders nothing).
-- `NEXT_PUBLIC_GA_ID`: optional override. GA4 (`@next/third-parties`) uses `G-723RPSNM9P` from
-  `lib/analytics.ts` automatically in Vercel production builds (`VERCEL_ENV=production`) and is
-  off in local dev and previews. Visiting any page with `?no_track=1` turns GA off in that browser
-  (localStorage `cmc_no_track`, "Tracking off" badge); `?no_track=0` turns it back on. Send GA events
-  only through `trackEvent` in `lib/tracking.ts`, which respects the opt-out.
+- GA4 and AdSense activation must follow the current privacy controls and documented release checks. Do not enable tracking or ad delivery merely by adding environment variables; verify the current implementation and production privacy evidence first.
 
 All `NEXT_PUBLIC_*` values are baked in at build time: redeploy after changing them.
