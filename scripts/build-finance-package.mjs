@@ -60,10 +60,11 @@ const tarball = resolve(stage, packed[0].filename);
 const consumer = join(work, "consumer");
 mkdirSync(consumer);
 writeFileSync(join(consumer, "package.json"), '{"private":true}');
-execFileSync(npm, ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball], {
-  cwd: consumer,
-  stdio: "inherit",
-});
+execFileSync(
+  npm,
+  ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", tarball],
+  { cwd: consumer, stdio: "inherit" },
+);
 cpSync(join(root, "packages/finance/smoke.cjs"), join(consumer, "smoke.cjs"));
 execFileSync(process.execPath, [join(consumer, "smoke.cjs")], { stdio: "inherit" });
 console.log("Verified package tarball:", tarball);
