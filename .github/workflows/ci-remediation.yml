@@ -1,0 +1,40 @@
+name: Prepare CI remediation patch
+
+on:
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'docs/open-source-readiness-2026-12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Apply compatible dependency fixes
+        run: npm audit fix --ignore-scripts
+        continue-on-error: true
+      - name: Format reported files
+        run: |
+          npx --no-install prettier --write 'app/(site)/privacy-policy/page.tsx' components/calculators/CalculatorShell.tsx components/calculators/useUrlState.ts docs/cloudflare-compatibility-report.md docs/cloudflare-migration-plan.md docs/final-deployment-checklist.md docs/final-release-risk-assessment.md docs/hosting-cost-comparison.md proxy.ts README.md scripts/check-v4-privacy.mjs
+      - name: Export reviewable patch
+        run: |
+          git diff --binary > "$RUNNER_TEMP/ci-remediation.patch"
+          git diff --stat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-remediation-patch
+          path: ${{ runner.temp }}/ci-remediation.patch
+          retention-days: 3
+      - run: npm audit --audit-level=high
