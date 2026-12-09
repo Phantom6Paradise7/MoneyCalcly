@@ -10,7 +10,10 @@ function LegacyLinkNotice() {
   const search = useSearchParams();
   if (search.get(REENTER_CALCULATOR_PARAM) !== "1") return null;
   return (
-    <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-zinc-800">
+    <p
+      role="status"
+      className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-zinc-800"
+    >
       Values from older calculator links are no longer loaded. Please re-enter your values.
     </p>
   );

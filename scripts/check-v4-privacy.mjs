@@ -314,8 +314,11 @@ try {
   await fragment("/salary/paycheck-calculator/texas", "Gross pay per year", "pay", "627491");
   await fragment("/loans/car-loan-calculator/texas", "Vehicle price", "price", "817441");
   await fragment(
-    "/debt/debt-snowball-calculator", "Name", "debts",
-    "V4SyntheticCard~636017~19~65000", "V4SyntheticCard",
+    "/debt/debt-snowball-calculator",
+    "Name",
+    "debts",
+    "V4SyntheticCard~636017~19~65000",
+    "V4SyntheticCard",
   );
 
   stage = "client-side legacy cleanup";
@@ -327,9 +330,11 @@ try {
 
   stage = "guide preset fragment";
   await send("Page.navigate", { url: origin + "/mortgage/mortgage-calculator-uk" });
-  await waitFor('Boolean(document.querySelector(\'a[href*="#calc=price%3D75000"]\'))');
-  await evaluate('document.querySelector(\'a[href*="#calc=price%3D75000"]\').click()');
-  await waitFor('!location.hash && [...document.querySelectorAll("main input")].some(e=>e.value.replaceAll(",","")==="75000")');
+  await waitFor("Boolean(document.querySelector('a[href*=\"#calc=price%3D75000\"]'))");
+  await evaluate("document.querySelector('a[href*=\"#calc=price%3D75000\"]').click()");
+  await waitFor(
+    '!location.hash && [...document.querySelectorAll("main input")].some(e=>e.value.replaceAll(",","")==="75000")',
+  );
   report.checks.push(stage);
 
   stage = "editable hero fragment";

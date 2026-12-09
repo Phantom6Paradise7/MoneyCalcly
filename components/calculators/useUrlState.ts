@@ -67,7 +67,9 @@ export function useUrlState<S extends ParamSchema>(schema: S) {
       const { discarded } = calculatorQuery(current.searchParams);
       const entry = incoming
         ? toQueryString(readParams(incoming, schema), schema).slice(1)
-        : discarded ? "" : storedCalculatorParams(history.state, pathname);
+        : discarded
+          ? ""
+          : storedCalculatorParams(history.state, pathname);
       writeEntry(pathname, entry, address);
     });
     return () => {

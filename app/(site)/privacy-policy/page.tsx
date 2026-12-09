@@ -27,10 +27,10 @@ export default function PrivacyPolicyPage() {
         Calculations happen in your browser. Some tools keep your inputs in the current browser
         history entry so you can refresh or navigate back without losing them. Your browser may
         retain that entry or restore it with a saved session. Reset the calculator to clear its
-        current draft, and clear browser history or session data as needed on a shared device.
-        When you choose Copy link, the link includes your inputs in the fragment after the # symbol.
-        Browsers omit the fragment from HTTP requests. Anyone with the full link can read the inputs,
-        including people you share it with and services where you paste it.
+        current draft, and clear browser history or session data as needed on a shared device. When
+        you choose Copy link, the link includes your inputs in the fragment after the # symbol.
+        Browsers omit the fragment from HTTP requests. Anyone with the full link can read the
+        inputs, including people you share it with and services where you paste it.
       </p>
       <p>
         Older links may include inputs as query parameters. The browser sends those values in the

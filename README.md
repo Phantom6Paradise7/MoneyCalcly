@@ -42,15 +42,15 @@ Financial changes should include independently verified expected values, roundin
 
 ## Repository structure
 
-| Path | Purpose |
-| --- | --- |
-| app/ | Pages, routing and metadata |
-| components/calculators/ | Interactive calculator interfaces |
-| lib/formulas/ | Calculation logic and tests |
-| lib/data/ | Financial source data |
-| content/ | Educational guides |
-| docs/ | Historical audits and release checklists |
-| .github/workflows/ | Repository automation |
+| Path                    | Purpose                                  |
+| ----------------------- | ---------------------------------------- |
+| app/                    | Pages, routing and metadata              |
+| components/calculators/ | Interactive calculator interfaces        |
+| lib/formulas/           | Calculation logic and tests              |
+| lib/data/               | Financial source data                    |
+| content/                | Educational guides                       |
+| docs/                   | Historical audits and release checklists |
+| .github/workflows/      | Repository automation                    |
 
 See [CLAUDE.md](CLAUDE.md) for architecture conventions, checking current implementation where historical instructions differ.
 
