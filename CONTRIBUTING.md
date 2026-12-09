@@ -2,7 +2,7 @@
 
 Bug reports, financial accuracy improvements, tests, documentation and accessibility fixes are welcome.
 
-Before contributing code, confirm licensing with the maintainer; an explicit repository license has not yet been selected. Check existing issues and discuss substantial changes first. Never include real financial inputs, credentials or private URLs.
+By submitting code, you agree to license your contribution under the project's [MIT License](LICENSE). Submit only material you have the right to contribute. Check existing issues and discuss substantial changes first. Never include real financial inputs, credentials or private URLs.
 
 ## Setup
 
